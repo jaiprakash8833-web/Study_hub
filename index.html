@@ -2512,19 +2512,27 @@ const banks = {
 </script>
  
 <style>
+
 #sh-recent-btn{
   position:fixed;
-  bottom:82px;
-  right:20px;
+  bottom:90px;
+  right:14px;
   z-index:10000;
+  width:52px;
+  height:52px;
+  padding:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
   background:#D4A72C;
   color:#061426;
-  border:0;
-  border-radius:30px;
-  padding:13px 17px;
-  font-weight:bold;
+  border:2px solid #00D9FF;
+  border-radius:50%;
+  font-size:23px;
   cursor:pointer;
-}
+  box-shadow:0 4px 14px #0008;
+  }
+  
 #sh-recent-panel{
   display:none;
   position:fixed;
@@ -2559,7 +2567,7 @@ const banks = {
 }
 </style>
 
-<button id="sh-recent-btn">🕘 Recently Viewed</button>
+<button id="sh-recent-btn" title="Recently Viewed Notes">🕘</button>
 
 <div id="sh-recent-panel">
   <h3 style="color:#00D9FF;">🕘 Recently Viewed Notes</h3>
