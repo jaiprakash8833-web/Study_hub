@@ -2510,6 +2510,161 @@ const banks = {
 
 })();
 </script>
+ 
+<style>
+#sh-recent-btn{
+  position:fixed;
+  bottom:82px;
+  right:20px;
+  z-index:10000;
+  background:#D4A72C;
+  color:#061426;
+  border:0;
+  border-radius:30px;
+  padding:13px 17px;
+  font-weight:bold;
+  cursor:pointer;
+}
+#sh-recent-panel{
+  display:none;
+  position:fixed;
+  bottom:140px;
+  right:12px;
+  width:min(340px,calc(100% - 24px));
+  max-height:65vh;
+  overflow:auto;
+  z-index:10001;
+  background:#0D2035;
+  color:#EAF6FF;
+  border:2px solid #00D9FF;
+  border-radius:16px;
+  padding:15px;
+  box-shadow:0 8px 30px #0008;
+}
+.sh-recent-item{
+  background:#061426;
+  border:1px solid #00D9FF55;
+  border-radius:10px;
+  padding:12px;
+  margin:9px 0;
+}
+.sh-recent-item button{
+  background:#00D9FF;
+  color:#061426;
+  border:0;
+  padding:7px 12px;
+  border-radius:8px;
+  font-weight:bold;
+  margin-top:8px;
+}
+</style>
+
+<button id="sh-recent-btn">🕘 Recently Viewed</button>
+
+<div id="sh-recent-panel">
+  <h3 style="color:#00D9FF;">🕘 Recently Viewed Notes</h3>
+  <div id="sh-recent-list"></div>
+  <button id="sh-recent-clear">Clear History</button>
+  <button id="sh-recent-close">Close</button>
+</div>
+
+<script>
+(function(){
+  const KEY="study_hub_recent_notes_v1";
+  const panel=document.getElementById("sh-recent-panel");
+  const list=document.getElementById("sh-recent-list");
+
+  function getHistory(){
+    try{
+      return JSON.parse(localStorage.getItem(KEY)||"[]");
+    }catch(e){
+      return [];
+    }
+  }
+
+  function saveHistory(){
+    const heading=document.getElementById("heading");
+    if(!heading)return;
+
+    const entry={
+      className:currentClass,
+      subject:currentSubject,
+      title:heading.textContent,
+      time:Date.now()
+    };
+
+    let history=getHistory();
+    history=history.filter(x=>
+      !(x.className===entry.className &&
+        x.subject===entry.subject)
+    );
+
+    history.unshift(entry);
+    localStorage.setItem(KEY,JSON.stringify(history.slice(0,15)));
+    showHistory();
+  }
+
+  function showHistory(){
+    const history=getHistory();
+
+    if(!history.length){
+      list.innerHTML="<p>Abhi koi notes viewed nahi kiye gaye.</p>";
+      return;
+    }
+
+    list.innerHTML=history.map((item,index)=>`
+      <div class="sh-recent-item">
+        <strong>${item.title}</strong>
+        <p>${new Date(item.time).toLocaleString()}</p>
+        <button data-open="${index}">Open Notes</button>
+      </div>
+    `).join("");
+
+    list.querySelectorAll("[data-open]").forEach(btn=>{
+      btn.onclick=()=>{
+        const item=getHistory()[Number(btn.dataset.open)];
+        if(!item)return;
+
+        currentClass=item.className;
+        currentSubject=item.subject;
+        render();
+        panel.style.display="none";
+        document.getElementById("notes").scrollIntoView({
+          behavior:"smooth"
+        });
+      };
+    });
+  }
+
+  document.getElementById("sh-recent-btn").onclick=()=>{
+    showHistory();
+    panel.style.display="block";
+  };
+
+  document.getElementById("sh-recent-close").onclick=()=>{
+    panel.style.display="none";
+  };
+
+  document.getElementById("sh-recent-clear").onclick=()=>{
+    if(confirm("Clear all recently viewed history?")){
+      localStorage.removeItem(KEY);
+      showHistory();
+    }
+  };
+
+  const notes=document.getElementById("notes");
+  const observer=new MutationObserver(()=>{
+    saveHistory();
+  });
+
+  observer.observe(notes,{
+    childList:true,
+    subtree:true
+  });
+
+  saveHistory();
+})();
+</script>
   
 </body>
 </html>
