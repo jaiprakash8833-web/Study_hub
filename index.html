@@ -582,6 +582,204 @@ function shResetDashboardGoals() {
   shUpdateDashboardGoals();
 })();
   </script>
+ 
+<style>
+#sh-smart-search {
+  max-width:850px;
+  margin:20px auto;
+  padding:18px;
+  background:#0D2035;
+  border:1px solid #00D9FF55;
+  border-radius:18px;
+  color:#EAF6FF;
+}
+#sh-smart-search h2 {
+  color:#00D9FF;
+  margin:0 0 8px;
+}
+#sh-smart-search p {
+  color:#A8BDCC;
+  font-size:13px;
+}
+#sh-search-input {
+  width:100%;
+  padding:15px;
+  border-radius:12px;
+  border:1px solid #00D9FF66;
+  background:#061426;
+  color:#EAF6FF;
+  font-size:15px;
+  outline:none;
+  margin-top:10px;
+}
+#sh-search-input:focus {
+  border-color:#00D9FF;
+  box-shadow:0 0 10px #00D9FF33;
+}
+#sh-search-results {
+  margin-top:14px;
+}
+.sh-search-result {
+  display:block;
+  width:100%;
+  text-align:left;
+  padding:14px;
+  margin:9px 0;
+  background:#173A57;
+  color:#EAF6FF;
+  border:1px solid #00D9FF33;
+  border-radius:12px;
+  cursor:pointer;
+}
+.sh-search-result strong {
+  display:block;
+  color:#00D9FF;
+  margin-bottom:5px;
+}
+.sh-search-result small {
+  color:#A8BDCC;
+}
+.sh-search-empty {
+  padding:12px;
+  color:#A8BDCC;
+  text-align:center;
+}
+</style>
+
+<section id="sh-smart-search">
+  <h2>🔍 Smart Search</h2>
+  <p>Search chapters, topics and quick revision notes.</p>
+
+  <input
+    type="search"
+    id="sh-search-input"
+    placeholder="Search e.g. Cell, Motion, Democracy..."
+    autocomplete="off"
+  >
+
+  <div id="sh-search-results">
+    <div class="sh-search-empty">
+      Start typing to find your notes.
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+
+  const searchInput =
+    document.getElementById("sh-search-input");
+
+  const resultsBox =
+    document.getElementById("sh-search-results");
+
+  if(!searchInput || !resultsBox) return;
+
+  function searchStudyHub(){
+
+    const query =
+      searchInput.value.trim().toLowerCase();
+
+    resultsBox.innerHTML = "";
+
+    if(query.length < 2){
+      resultsBox.innerHTML =
+        '<div class="sh-search-empty">Type at least 2 letters to search.</div>';
+      return;
+    }
+
+    const results = [];
+
+    Object.keys(data).forEach(className => {
+
+      Object.keys(data[className]).forEach(subjectName => {
+
+        data[className][subjectName].forEach(note => {
+
+          const title = String(note[0]);
+          const description = String(note[1]);
+
+          if(
+            title.toLowerCase().includes(query) ||
+            description.toLowerCase().includes(query)
+          ){
+
+            results.push({
+              className,
+              subjectName,
+              title,
+              description
+            });
+
+          }
+
+        });
+
+      });
+
+    });
+
+    if(results.length === 0){
+      resultsBox.innerHTML =
+        '<div class="sh-search-empty">No matching notes found. Try another keyword.</div>';
+      return;
+    }
+
+    resultsBox.innerHTML =
+      '<p>Found ' + results.length + ' result(s)</p>';
+
+    results.slice(0,30).forEach((item,index) => {
+
+      const button = document.createElement("button");
+      button.className = "sh-search-result";
+
+      const title = document.createElement("strong");
+      title.textContent = item.title;
+
+      const info = document.createElement("small");
+      info.textContent =
+        item.className + " • " + item.subjectName;
+
+      button.appendChild(title);
+      button.appendChild(info);
+
+      button.addEventListener("click", function(){
+
+        currentClass = item.className;
+        currentSubject = item.subjectName;
+
+        render();
+
+        const notes = document.getElementById("notes");
+
+        if(notes){
+          notes.scrollIntoView({
+            behavior:"smooth",
+            block:"start"
+          });
+        }
+
+      });
+
+      resultsBox.appendChild(button);
+
+    });
+
+    if(results.length > 30){
+      const more = document.createElement("div");
+      more.className = "sh-search-empty";
+      more.textContent =
+        "Showing first 30 results. Try a more specific keyword.";
+      resultsBox.appendChild(more);
+    }
+
+  }
+
+  searchInput.addEventListener("input", searchStudyHub);
+
+})();
+</script>
+  
   
 <h2>Choose your class</h2>
 <div class="classes" id="classes"></div>
