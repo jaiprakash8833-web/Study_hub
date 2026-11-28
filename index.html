@@ -2240,6 +2240,276 @@ const banks = {
 })();
   </script>
   
+
+<style>
+#sh-bookmark-float {
+  position:fixed;
+  right:16px;
+  bottom:85px;
+  z-index:9998;
+  background:#00D9FF;
+  color:#061426;
+  border:0;
+  border-radius:50px;
+  padding:14px 18px;
+  font-weight:bold;
+  box-shadow:0 4px 18px #0008;
+  cursor:pointer;
+}
+#sh-bookmark-panel {
+  display:none;
+  position:fixed;
+  z-index:9999;
+  left:5%;
+  right:5%;
+  bottom:145px;
+  max-height:60vh;
+  overflow-y:auto;
+  background:#0D2035;
+  color:#EAF6FF;
+  border:1px solid #00D9FF;
+  border-radius:18px;
+  padding:17px;
+  box-shadow:0 8px 30px #0009;
+}
+#sh-bookmark-panel h3 {
+  color:#00D9FF;
+  margin-top:0;
+}
+.sh-bookmark-item {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding:12px;
+  margin:9px 0;
+  background:#173A57;
+  border-radius:12px;
+}
+.sh-bookmark-item button {
+  background:#00D9FF;
+  color:#061426;
+  border:0;
+  border-radius:8px;
+  padding:8px 10px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.sh-save-note {
+  display:block;
+  margin-top:12px;
+  padding:9px 12px;
+  border:1px solid #00D9FF66;
+  border-radius:9px;
+  background:#173A57;
+  color:#00D9FF;
+  cursor:pointer;
+  font-weight:bold;
+}
+.sh-bookmark-close {
+  float:right;
+  background:#173A57;
+  color:#EAF6FF;
+  border:0;
+  padding:7px 12px;
+  border-radius:8px;
+}
+</style>
+
+<button id="sh-bookmark-float" type="button">
+  ⭐ My Bookmarks
+</button>
+
+<div id="sh-bookmark-panel">
+  <button class="sh-bookmark-close" id="sh-bookmark-close">
+    Close ✕
+  </button>
+  <h3>⭐ My Saved Notes</h3>
+  <div id="sh-bookmark-list">
+    No bookmarks saved yet.
+  </div>
+</div>
+
+<script>
+(function(){
+
+  const STORAGE_KEY = "study_hub_saved_bookmarks_v1";
+
+  const notesBox = document.getElementById("notes");
+  const panel = document.getElementById("sh-bookmark-panel");
+  const list = document.getElementById("sh-bookmark-list");
+
+  if(!notesBox || !panel || !list) return;
+
+  function getBookmarks(){
+    try {
+      const saved = JSON.parse(
+        localStorage.getItem(STORAGE_KEY) || "[]"
+      );
+      return Array.isArray(saved) ? saved : [];
+    } catch(error) {
+      return [];
+    }
+  }
+
+  function saveBookmarks(items){
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      return true;
+    } catch(error) {
+      alert("Bookmarks save nahi ho paaye. Browser storage check karein.");
+      return false;
+    }
+  }
+
+  function showBookmarks(){
+
+    const items = getBookmarks();
+    list.innerHTML = "";
+
+    if(items.length === 0){
+      list.textContent = "Abhi koi Note save nahi hai.";
+      return;
+    }
+
+    items.forEach((item,index)=>{
+
+      const row = document.createElement("div");
+      row.className = "sh-bookmark-item";
+
+      const info = document.createElement("div");
+
+      const title = document.createElement("strong");
+      title.textContent = item.title;
+
+      const details = document.createElement("div");
+      details.style.color = "#A8BDCC";
+      details.style.fontSize = "12px";
+      details.textContent = item.cls + " • " + item.subject;
+
+      info.appendChild(title);
+      info.appendChild(details);
+
+      const actions = document.createElement("div");
+
+      const open = document.createElement("button");
+      open.textContent = "Open";
+      open.addEventListener("click",()=>{
+        currentClass = item.cls;
+        currentSubject = item.subject;
+        render();
+        panel.style.display = "none";
+
+        setTimeout(()=>{
+          notesBox.scrollIntoView({
+            behavior:"smooth",
+            block:"start"
+          });
+        },100);
+      });
+
+      const remove = document.createElement("button");
+      remove.textContent = "✕";
+      remove.style.marginLeft = "5px";
+      remove.addEventListener("click",()=>{
+        const updated = getBookmarks();
+        updated.splice(index,1);
+        if(saveBookmarks(updated)){
+          showBookmarks();
+          decorateNotes();
+        }
+      });
+
+      actions.appendChild(open);
+      actions.appendChild(remove);
+
+      row.appendChild(info);
+      row.appendChild(actions);
+      list.appendChild(row);
+
+    });
+  }
+
+  function decorateNotes(){
+
+    notesBox.querySelectorAll(".topic").forEach(topic=>{
+
+      if(topic.querySelector(".sh-save-note")) return;
+
+      const heading = topic.querySelector("strong, h2, h3");
+
+      if(!heading) return;
+
+      const title = heading.textContent.trim();
+
+      if(!title) return;
+
+      const button = document.createElement("button");
+      button.className = "sh-save-note";
+      button.type = "button";
+
+      const key = currentClass + "|" + currentSubject + "|" + title;
+
+      const saved = getBookmarks().some(item=>item.key === key);
+
+      button.textContent = saved ? "⭐ Saved" : "☆ Save Bookmark";
+
+      button.addEventListener("click",()=>{
+
+        let items = getBookmarks();
+
+        const existing = items.findIndex(item=>item.key === key);
+
+        if(existing >= 0){
+          items.splice(existing,1);
+          button.textContent = "☆ Save Bookmark";
+        } else {
+          items.push({
+            key:key,
+            title:title,
+            cls:currentClass,
+            subject:currentSubject
+          });
+          button.textContent = "⭐ Saved";
+        }
+
+        if(saveBookmarks(items)){
+          showBookmarks();
+        }
+
+      });
+
+      topic.appendChild(button);
+
+    });
+  }
+
+  document.getElementById("sh-bookmark-float")
+    .addEventListener("click",()=>{
+      showBookmarks();
+      panel.style.display =
+        panel.style.display === "block" ? "none" : "block";
+    });
+
+  document.getElementById("sh-bookmark-close")
+    .addEventListener("click",()=>{
+      panel.style.display = "none";
+    });
+
+  const observer = new MutationObserver(()=>{
+    decorateNotes();
+  });
+
+  observer.observe(notesBox,{
+    childList:true,
+    subtree:true
+  });
+
+  decorateNotes();
+  showBookmarks();
+
+})();
+</script>
   
 </body>
 </html>
