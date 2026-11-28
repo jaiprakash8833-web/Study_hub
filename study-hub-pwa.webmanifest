@@ -1,0 +1,21 @@
+
+{
+  "id": "./",
+  "name": "Study_Hub - Quick Revision Notes",
+  "short_name": "Study_Hub",
+  "description": "Class 6 to 10 quick revision notes and learning tools.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#061426",
+  "theme_color": "#061426",
+  "icons": [
+    {
+      "src": "./study-hub-pwa-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
