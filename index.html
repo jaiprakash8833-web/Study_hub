@@ -788,7 +788,15 @@ function shResetDashboardGoals() {
 <section class="card" aria-live="polite">
 <h3 id="heading">Science: Quick Notes</h3>
 <p class="small" id="intro">Choose a class and subject to explore revision notes.</p>
+
+<div id="sh-text-size" style="display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:12px 0;">
+  <span style="color:#A8BDCC;">Text Size:</span>
+  <button id="sh-font-minus" style="background:#0D2035;color:#00D9FF;border:1px solid #00D9FF;border-radius:8px;padding:8px 14px;font-weight:bold;">A−</button>
+  <button id="sh-font-plus" style="background:#00D9FF;color:#061426;border:0;border-radius:8px;padding:8px 14px;font-weight:bold;">A+</button>
+  <button id="sh-font-reset" style="background:#0D2035;color:white;border:1px solid #ffffff55;border-radius:8px;padding:8px 12px;">Reset</button>
+</div>
 <div id="notes"></div>
+  
 </section>
 </main>
 <footer>Made for learning • study_hub</footer>
@@ -2713,6 +2721,45 @@ const banks = {
   window.addEventListener("load",updateProgress);
 
   updateProgress();
+})();
+</script>
+
+<script>
+(function(){
+  const KEY="study_hub_font_size";
+  const notes=document.getElementById("notes");
+  let size=Number(localStorage.getItem(KEY))||16;
+
+  function applySize(){
+    notes.querySelectorAll(".topic").forEach(topic=>{
+      topic.querySelectorAll("p,li").forEach(el=>{
+        el.style.fontSize=size+"px";
+      });
+    });
+    localStorage.setItem(KEY,size);
+  }
+
+  document.getElementById("sh-font-plus").onclick=()=>{
+    size=Math.min(24,size+1);
+    applySize();
+  };
+
+  document.getElementById("sh-font-minus").onclick=()=>{
+    size=Math.max(12,size-1);
+    applySize();
+  };
+
+  document.getElementById("sh-font-reset").onclick=()=>{
+    size=16;
+    applySize();
+  };
+
+  new MutationObserver(applySize).observe(notes,{
+    childList:true,
+    subtree:true
+  });
+
+  applySize();
 })();
 </script>
   
