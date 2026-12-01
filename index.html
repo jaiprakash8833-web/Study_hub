@@ -273,25 +273,478 @@ window.addEventListener("load",function(){
 });
 </script>
 
-<div style="text-align:center;padding:15px;">
-<img src="file_000000002bf4821186a176092ef3ab6a.png"
-alt="Study Hub Logo"
-style="width:130px;max-width:80%;border-radius:50%;">
-</div>
 
-<header><h1>study_hub</h1><p>Class 6 to 10 • Quick Revision Notes</p></header>
-  
-<section class="hero">
-<h2>Welcome to Study_Hub</h2>
+<style>
+/* STUDY_HUB PREMIUM ROBOT HOMEPAGE */
+#sh-home {
+  max-width:1500px;
+  margin:10px auto 25px;
+  padding:0 14px;
+  color:#EAF6FF;
+  font-family:Arial,Helvetica,sans-serif;
+}
+#sh-home * {box-sizing:border-box}
+#sh-home .home-panel {
+  position:relative;
+  overflow:hidden;
+  padding:20px 22px 25px;
+  border:1px solid #00D9FF55;
+  border-radius:30px;
+  background:
+    radial-gradient(ellipse at 75% 40%,#073c65 0%,transparent 40%),
+    linear-gradient(120deg,#020c20,#061b36 65%,#031329);
+  box-shadow:0 15px 45px #0009;
+}
+#sh-home .home-panel:before {
+  content:"";
+  position:absolute;
+  width:350px;
+  height:350px;
+  right:-170px;
+  top:100px;
+  border:1px solid #00D9FF33;
+  border-radius:50%;
+  box-shadow:0 0 50px #00D9FF22;
+}
+#sh-home .home-nav {
+  position:relative;
+  z-index:3;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+  padding:4px 5px 22px;
+  border-bottom:1px solid #00D9FF33;
+}
+#sh-home .brand {
+  font-size:27px;
+  font-weight:900;
+  color:white;
+  letter-spacing:-1px;
+}
+#sh-home .brand span {color:#00D9FF}
+#sh-home .nav-links {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:20px;
+}
+#sh-home .nav-links a {
+  color:#EAF6FF;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:bold;
+}
+#sh-home .nav-links a:hover {color:#00D9FF}
+#sh-home .nav-links .login {
+  color:#061426;
+  background:#FFBD28;
+  padding:12px 23px;
+  border-radius:12px;
+}
+#sh-home .home-content {
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  align-items:center;
+  gap:10px;
+  padding:35px 10px 15px;
+}
+#sh-home .home-tag {
+  display:inline-block;
+  border:2px solid #00D9FF;
+  border-radius:30px;
+  padding:10px 16px;
+  color:#00E5FF;
+  font-size:13px;
+  font-weight:bold;
+  letter-spacing:.5px;
+  box-shadow:0 0 15px #00D9FF22;
+}
+#sh-home .home-text h2 {
+  margin:20px 0 17px;
+  color:#fff;
+  font-family:Georgia,serif;
+  font-size:clamp(34px,5.1vw,66px);
+  line-height:1.06;
+  letter-spacing:-1.5px;
+}
+#sh-home .home-text h2 span {color:#FFBD28}
+#sh-home .home-text p {
+  max-width:520px;
+  color:#B7D8EE;
+  font-size:17px;
+  line-height:1.5;
+}
+#sh-home .home-search {
+  display:flex;
+  max-width:590px;
+  margin-top:25px;
+  padding:5px;
+  background:#fff;
+  border-radius:17px;
+  box-shadow:0 8px 25px #00D9FF22;
+}
+#sh-home .home-search input {
+  flex:1;
+  min-width:0;
+  border:0;
+  outline:0;
+  padding:13px;
+  font-size:15px;
+  color:#14263a;
+  background:transparent;
+}
+#sh-home .home-search button {
+  border:0;
+  border-radius:12px;
+  padding:13px 20px;
+  background:#FFBD28;
+  color:#101820;
+  font-weight:bold;
+  font-size:14px;
+  cursor:pointer;
+}
+#sh-home .robot-area {
+  position:relative;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:390px;
+  perspective:900px;
+}
+#sh-home .orbit {
+  position:absolute;
+  width:300px;
+  height:300px;
+  border:2px solid #00D9FF99;
+  border-radius:50%;
+  transform:rotate(-25deg) scaleY(.55);
+  box-shadow:0 0 20px #00D9FF44;
+}
+#sh-home .orbit.two {
+  width:360px;
+  height:360px;
+  border-color:#FFBD2877;
+  transform:rotate(45deg) scaleY(.48);
+}
+#sh-home .robot {
+  position:relative;
+  width:190px;
+  height:285px;
+  z-index:2;
+  animation:shFloat 3s ease-in-out infinite;
+  filter:drop-shadow(0 12px 22px #00D9FF55);
+}
+#sh-home .robot-head {
+  position:absolute;
+  top:12px;
+  left:30px;
+  width:130px;
+  height:112px;
+  border-radius:48% 48% 40% 40%;
+  background:linear-gradient(145deg,#fff 5%,#dffaff 42%,#80b9cc 100%);
+  border:5px solid #eaffff;
+  box-shadow:inset -10px -10px 18px #397d9455,0 0 28px #00D9FF88;
+}
+#sh-home .robot-visor {
+  position:absolute;
+  left:10px;
+  right:10px;
+  top:39px;
+  height:38px;
+  border-radius:25px;
+  background:linear-gradient(90deg,#182a55,#07162f);
+  border:2px solid #b8faff;
+  display:flex;
+  justify-content:space-evenly;
+  align-items:center;
+  box-shadow:0 0 12px #00D9FF;
+}
+#sh-home .eye {
+  width:11px;
+  height:11px;
+  border-radius:50%;
+  background:#00F0FF;
+  box-shadow:0 0 12px #00F0FF;
+}
+#sh-home .antenna {
+  position:absolute;
+  width:35px;
+  height:9px;
+  top:-16px;
+  left:43px;
+  border-radius:10px;
+  background:#00E5FF;
+  box-shadow:0 0 15px #00E5FF;
+  transform:rotate(10deg);
+}
+#sh-home .robot-neck {
+  position:absolute;
+  top:120px;
+  left:78px;
+  width:35px;
+  height:16px;
+  background:#789eaf;
+}
+#sh-home .robot-body {
+  position:absolute;
+  top:130px;
+  left:42px;
+  width:106px;
+  height:112px;
+  border-radius:32px 32px 40px 40px;
+  border:4px solid #eaffff;
+  background:linear-gradient(140deg,#fff,#bdebf0 60%,#6099ad);
+  box-shadow:inset -10px -10px 18px #417b8d66,0 0 20px #00D9FF66;
+}
+#sh-home .robot-core {
+  position:absolute;
+  top:30px;
+  left:29px;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  border:7px solid #00D9FF;
+  background:#16476b;
+  box-shadow:0 0 18px #00D9FF;
+}
+#sh-home .arm {
+  position:absolute;
+  top:151px;
+  width:48px;
+  height:22px;
+  border-radius:20px;
+  background:linear-gradient(#fff,#80bdca);
+  border:2px solid #eaffff;
+}
+#sh-home .arm.left {left:0;transform:rotate(22deg)}
+#sh-home .arm.right {right:0;transform:rotate(-22deg)}
+#sh-home .hand {
+  position:absolute;
+  top:143px;
+  width:25px;
+  height:27px;
+  border-radius:12px;
+  background:#e9ffff;
+}
+#sh-home .hand.left {left:-13px}
+#sh-home .hand.right {right:-13px}
+#sh-home .leg {
+  position:absolute;
+  top:237px;
+  width:28px;
+  height:40px;
+  border-radius:9px 9px 15px 15px;
+  background:linear-gradient(130deg,#fff,#8ebac9);
+  border:2px solid #eaffff;
+}
+#sh-home .leg.left {left:59px;transform:rotate(8deg)}
+#sh-home .leg.right {right:59px;transform:rotate(-8deg)}
+#sh-home .robot-platform {
+  position:absolute;
+  bottom:12px;
+  width:220px;
+  height:28px;
+  border:3px solid #00D9FF;
+  border-radius:50%;
+  box-shadow:0 0 20px #00D9FF, inset 0 0 15px #00D9FF;
+}
+@keyframes shFloat {
+  0%,100% {transform:translateY(0) rotateY(-5deg)}
+  50% {transform:translateY(-13px) rotateY(5deg)}
+}
+#sh-home .features-title {
+  position:relative;
+  z-index:2;
+  margin:15px 0 13px;
+  color:white;
+  font: bold 29px Georgia,serif;
+}
+#sh-home .features-title span {color:#00D9FF}
+#sh-home .feature-grid {
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:15px;
+}
+#sh-home .feature-card {
+  display:flex;
+  align-items:center;
+  gap:15px;
+  min-width:0;
+  padding:17px;
+  border:2px solid #00CFFF;
+  border-radius:19px;
+  background:linear-gradient(130deg,#092847,#04172d);
+  color:#fff;
+  text-decoration:none;
+  transition:.25s;
+}
+#sh-home .feature-card:hover {
+  transform:translateY(-5px);
+  box-shadow:0 0 22px #00D9FF44;
+}
+#sh-home .feature-icon {font-size:39px}
+#sh-home .feature-card strong {
+  display:block;
+  color:#00E5FF;
+  font-size:16px;
+  margin-bottom:7px;
+}
+#sh-home .feature-card small {
+  color:#d4e6f5;
+  font-size:12px;
+  line-height:1.5;
+}
+@media(max-width:750px) {
+  #sh-home .home-panel {padding:16px}
+  #sh-home .home-nav {justify-content:center}
+  #sh-home .nav-links {justify-content:center;gap:13px}
+  #sh-home .home-content {
+    grid-template-columns:1fr;
+    text-align:center;
+    padding-top:27px;
+  }
+  #sh-home .home-text h2 {font-size:39px}
+  #sh-home .home-text p {margin-left:auto;margin-right:auto}
+  #sh-home .home-search {margin-left:auto;margin-right:auto}
+  #sh-home .robot-area {min-height:330px}
+  #sh-home .feature-grid {grid-template-columns:1fr}
+  #sh-home .features-title {font-size:25px}
+}
+@media(max-width:380px) {
+  #sh-home .home-search button {padding:11px;font-size:12px}
+  #sh-home .home-search input {font-size:12px}
+  #sh-home .home-text h2 {font-size:33px}
+  #sh-home .nav-links {gap:10px}
+}
+</style>
 
-<p>Your Learning Journey Starts Here.</p>
+<section id="sh-home">
+ <div class="home-panel">
 
-<p>Learn • Explore • Grow • Achieve</p>
+  <nav class="home-nav">
+   <div class="brand">🎓 Study_<span>Hub</span></div>
+   <div class="nav-links">
+    <a href="#sh-home">⌂ Home</a>
+    <a href="#classes">▣ Classes</a>
+    <a href="#sh-smart-search">⌕ Search</a>
+    <a href="#sh-quiz-section">🏆 Quiz</a>
+    <a href="#sh-home-features">ⓘ Features</a>
+    <a href="#login" class="login">♟ Login</a>
+   </div>
+  </nav>
 
-<a href="#classes" class="explore-btn">
-Explore Notes →
-</a>
+  <div class="home-content">
+   <div class="home-text">
+    <div class="home-tag">🚀 CLASS 6–10 · LEARN · EXPLORE · ACHIEVE</div>
+
+    <h2>
+     We Play and <span>Learn</span><br>
+     Who Said <span>Education</span><br>
+     is Boring?!
+    </h2>
+
+    <p>
+     Make learning exciting with Study_Hub.
+     Explore quick revision notes, practise quizzes
+     and learn something new every day.
+    </p>
+
+    <div class="home-search">
+     <input id="sh-home-search-input" type="search"
+       placeholder="Search for Notes, Chapters...">
+     <button type="button" onclick="shHomeSearch()">Search Now →</button>
+    </div>
+   </div>
+
+   <div class="robot-area">
+    <div class="orbit"></div>
+    <div class="orbit two"></div>
+
+    <div class="robot">
+     <div class="antenna"></div>
+     <div class="robot-head">
+      <div class="robot-visor">
+       <span class="eye"></span>
+       <span class="eye"></span>
+      </div>
+     </div>
+     <div class="robot-neck"></div>
+     <div class="arm left"></div>
+     <div class="arm right"></div>
+     <div class="hand left"></div>
+     <div class="hand right"></div>
+     <div class="robot-body">
+      <div class="robot-core"></div>
+     </div>
+     <div class="leg left"></div>
+     <div class="leg right"></div>
+    </div>
+    <div class="robot-platform"></div>
+   </div>
+  </div>
+
+  <div id="sh-home-features">
+   <h3 class="features-title">Our Features <span>⟶</span></h3>
+
+   <div class="feature-grid">
+    <a href="#classes" class="feature-card">
+     <span class="feature-icon">📚</span>
+     <span>
+      <strong>Quick Revision Notes</strong>
+      <small>Explore Classes 6–10</small>
+     </span>
+    </a>
+
+    <a href="#sh-quiz-section" class="feature-card">
+     <span class="feature-icon">🏆</span>
+     <span>
+      <strong>Quiz Battle</strong>
+      <small>Practice and test your knowledge</small>
+     </span>
+    </a>
+
+    <a href="#study-hub-ai" class="feature-card">
+     <span class="feature-icon">🤖</span>
+     <span>
+      <strong>Study_Hub AI</strong>
+      <small>Your AI learning assistant</small>
+     </span>
+    </a>
+   </div>
+  </div>
+
+ </div>
 </section>
+
+<script>
+function shHomeSearch() {
+ const input = document.getElementById("sh-home-search-input");
+ const oldSearch = document.getElementById("sh-search-input");
+
+ if (!input.value.trim()) {
+  input.focus();
+  return;
+ }
+
+ if (oldSearch) {
+  oldSearch.value = input.value;
+  oldSearch.dispatchEvent(new Event("input", {bubbles:true}));
+
+  document.getElementById("sh-smart-search")
+   ?.scrollIntoView({behavior:"smooth",block:"center"});
+ } else {
+  document.getElementById("classes")
+   ?.scrollIntoView({behavior:"smooth"});
+ }
+}
+     </script>
+      
 <main>
   
 <style>
