@@ -1448,39 +1448,120 @@ document.getElementById("notes").innerHTML += `
   }
   }
 render();
-</script><section style="text-align:center;padding:25px;background:linear-gradient(135deg,#102b46,#153d59);border:1px solid #00D9FF55;border-radius:20px;margin:20px;color:#EAF6FF;">
 
-<h2 style="color:#00D9FF;">STUDY HUB</h2>
-<h3>About Developer</h3>
+<section id="about-us" style="text-align:center;padding:30px 18px;background:linear-gradient(135deg,#102b46,#153d59);border:1px solid #00D9FF55;border-radius:20px;margin:20px;color:#EAF6FF;">
 
-<div style="display:flex;justify-content:center;flex-wrap:wrap;gap:15px;">
+<style>
+#about-us .team-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:16px;
+  max-width:950px;
+  margin:25px auto;
+}
+#about-us .team-card{
+  background:#0D2035;
+  border:1px solid #00D9FF55;
+  border-radius:16px;
+  padding:20px 12px;
+}
+#about-us .team-avatar{
+  width:85px;
+  height:85px;
+  border-radius:50%;
+  margin:0 auto 12px;
+  background:linear-gradient(135deg,#00D9FF,#D4A72C);
+  color:#061426;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:34px;
+  font-weight:800;
+  border:3px solid #EAF6FF;
+}
+#about-us .team-card h3{
+  color:#00D9FF;
+  margin:8px 0;
+}
+#about-us .team-card p{
+  color:#cbd5e1;
+  margin:5px 0;
+}
+#about-us .founder-photos{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:15px;
+}
+#about-us .founder-photos img{
+  width:150px;
+  height:190px;
+  object-fit:cover;
+  border-radius:16px;
+  border:2px solid #00D9FF;
+}
+</style>
 
-<img src="IMG-20260824-WA0056.jpg"
-style="width:150px;height:200px;object-fit:cover;border-radius:18px;">
+<h2 style="color:#00D9FF;font-size:30px;">ABOUT US</h2>
 
-<img src="IMG_20260921_164205_123.webp"
-style="width:150px;height:200px;object-fit:cover;border-radius:18px;">
+<p style="max-width:650px;margin:10px auto;color:#cbd5e1;">
+Study_Hub is a learning platform created to make studying easier,
+simpler and more exciting for students.
+</p>
+
+<h2 style="color:#00D9FF;margin-top:28px;">Meet Our Team</h2>
+
+<div class="team-grid">
+
+  <div class="team-card">
+    <div class="founder-photos">
+      <img src="IMG-20260824-WA0056.jpg" alt="Yatharth Yadav">
+      <img src="IMG_20260921_164205_123.webp" alt="Yatharth Yadav">
+    </div>
+    <h3>Yatharth Yadav</h3>
+    <p>Founder &amp; Developer</p>
+    <p>Building Study_Hub with a vision to make learning easier.</p>
+    <p>Instagram:
+      <a href="https://www.instagram.com/Its_yatharth_yaduvanshi/"
+      target="_blank" rel="noopener"
+      style="color:#00D9FF;text-decoration:none;">
+      @Its_yatharth_yaduvanshi</a>
+    </p>
+  </div>
+
+  <div class="team-card">
+    <div class="team-avatar">H</div>
+    <h3>Hardik Yadav</h3>
+    <p>Co-Founder</p>
+  </div>
+
+  <div class="team-card">
+    <div class="team-avatar">U</div>
+    <h3>Umang Yadav</h3>
+    <p>Co-Founder</p>
+  </div>
+
+  <div class="team-card">
+    <div class="team-avatar">R</div>
+    <h3>Rajveer Singh</h3>
+    <p>Team Member</p>
+  </div>
+
+  <div class="team-card">
+    <div class="team-avatar">S</div>
+    <h3>Satyam Yadav</h3>
+    <p>Team Member</p>
+  </div>
+
+  <div class="team-card">
+    <div class="team-avatar">M</div>
+    <h3>Mayank Yadav</h3>
+    <p>Team Member</p>
+  </div>
 
 </div>
-
-<h2 style="color:#00D9FF;">Yatharth Yadav</h2>
-
-<h3 style="color:white;">Founder &amp; Developer</h3>
-
-<p style="color:#cbd5e1;">
-Building Study_Hub with a vision to make learning easier.
-</p>
-
-<p style="color:white;">
-Instagram:
-<a href="https://www.instagram.com/Its_yatharth_yaduvanshi/"
-target="_blank"
-style="color:#00D9FF;text-decoration:none;font-weight:bold;">
-@Its_yatharth_yaduvanshi
-</a>
-</p>
-
 </section>
+  
 <style>
   
 #study-ai-btn{
