@@ -23,13 +23,20 @@
 } 
 
 *{box-sizing:border-box}
-body{
-margin:0;
-font-family:Arial,Helvetica,sans-serif;
-background:linear-gradient(135deg,#020817,#071B33,#061426);
-color:#EAF6FF;
-} 
 
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:Arial,Helvetica,sans-serif;
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(0,217,255,.15), transparent 32%),
+    radial-gradient(ellipse at 88% 35%, rgba(35,105,180,.16), transparent 38%),
+    radial-gradient(ellipse at 50% 100%, rgba(0,217,255,.08), transparent 45%),
+    linear-gradient(135deg,#020817 0%,#061426 48%,#071b33 100%);
+  background-attachment:fixed;
+  color:#EAF6FF;
+  }
+  
 header{
 background:linear-gradient(135deg,#071B33,#102E4D);
 color:white;
