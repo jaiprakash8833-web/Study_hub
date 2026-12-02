@@ -336,7 +336,22 @@ box-shadow:0 0 30px #00D9FF;
 </div>
  
 <script>
+let percent = 0;
 
+let loadingTimer = setInterval(function(){
+  percent = Math.min(percent + 1, 100);
+
+  document.getElementById("load-percent").textContent =
+    percent + "%";
+
+  if(percent >= 100){
+    clearInterval(loadingTimer);
+  }
+},25);
+
+function enterStudyHub(){
+  document.getElementById("studyhub-loader").style.display="none";
+  }
 </script>
 
 
