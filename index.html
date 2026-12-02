@@ -107,24 +107,127 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px}
 .subjects{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 
-let percent = 0;
-
-let loadingTimer = setInterval(function(){
-  percent = Math.min(percent + 1, 100);
-
-  document.getElementById("load-percent").textContent =
-    percent + "%";
-
-  if(percent >= 100){
-    clearInterval(loadingTimer);
+/* STUDY_HUB PREMIUM INTRO SCREEN */
+#studyhub-loader{
+  position:fixed;
+  inset:0;
+  z-index:99999;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:25px;
+  color:#EAF6FF;
+  font-family:Arial,sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 35%,rgba(212,167,44,.16),transparent 35%),
+    radial-gradient(ellipse at 15% 10%,rgba(0,217,255,.13),transparent 35%),
+    linear-gradient(145deg,#020817,#061426 55%,#071b33);
+  overflow:hidden;
+}
+#studyhub-loader:before,
+#studyhub-loader:after{
+  content:"";
+  position:absolute;
+  width:280px;
+  height:280px;
+  border:1px solid rgba(212,167,44,.25);
+  transform:rotate(45deg);
+  animation:loaderRotate 12s linear infinite;
+  pointer-events:none;
+}
+#studyhub-loader:after{
+  width:340px;
+  height:340px;
+  animation-direction:reverse;
+  border-color:rgba(0,217,255,.18);
+}
+#studyhub-loader img{
+  position:relative;
+  z-index:1;
+  width:135px;
+  height:135px;
+  object-fit:contain;
+  border:2px solid #D4A72C;
+  border-radius:50%;
+  padding:9px;
+  background:#0D2035;
+  box-shadow:0 0 35px rgba(212,167,44,.35);
+  animation:logoGlow 2s ease-in-out infinite alternate;
+}
+#studyhub-loader h2{
+  position:relative;
+  z-index:1;
+  font-size:clamp(30px,8vw,43px);
+  letter-spacing:4px;
+  color:#D4A72C;
+  margin:28px 0 8px;
+}
+#studyhub-loader .loader-tagline{
+  position:relative;
+  z-index:1;
+  color:#C5D9E8;
+  letter-spacing:2px;
+  font-size:12px;
+}
+#studyhub-loader .loader-slogan{
+  position:relative;
+  z-index:1;
+  color:#EAF6FF;
+  font-size:13px;
+  letter-spacing:2px;
+  margin-top:28px;
+}
+.loader-bar{
+  position:relative;
+  z-index:1;
+  width:85%;
+  max-width:400px;
+  height:8px;
+  background:#19334A;
+  border:1px solid rgba(212,167,44,.45);
+  border-radius:20px;
+  overflow:hidden;
+  margin-top:25px;
+}
+.loader-progress{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#00D9FF,#D4A72C);
+  border-radius:20px;
+  animation:loading 2.5s linear forwards;
+}
+#studyhub-enter{
+  position:relative;
+  z-index:2;
+  margin-top:28px;
+  width:85%;
+  max-width:400px;
+  padding:19px 12px;
+  border:1px solid #F4D77C;
+  border-radius:50px;
+  background:linear-gradient(110deg,#F8E29A,#D4A72C);
+  color:#061426;
+  font-size:16px;
+  font-weight:bold;
+  letter-spacing:2px;
+  cursor:pointer;
+  box-shadow:0 0 25px rgba(212,167,44,.2);
+}
+#studyhub-enter:active{
+  transform:scale(.97);
+}
+@keyframes loading{
+  to{width:100%}
+}
+@keyframes loaderRotate{
+  to{transform:rotate(405deg)}
+}
+@keyframes logoGlow{
+  from{box-shadow:0 0 15px rgba(212,167,44,.2)}
+  to{box-shadow:0 0 38px rgba(212,167,44,.55)}
   }
-},25);
-
-function enterStudyHub(){
-  document.getElementById("studyhub-loader").style.display="none";
-  }
-  
-/
 }/* Welcome Hero Section */
 .hero{
 text-align:center;
