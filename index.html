@@ -496,6 +496,34 @@ function enterStudyHub(){
   min-height:390px;
   perspective:900px;
 }
+  /* 3D INTERACTIVE ROBOT */
+#sh-home .robot-area {
+  transform-style: preserve-3d;
+}
+
+#sh-home .robot {
+  transform-style: preserve-3d;
+  transition: transform .18s ease-out;
+  will-change: transform;
+}
+
+#sh-home .robot-head {
+  transform: translateZ(22px);
+  transition: transform .18s ease-out;
+}
+
+#sh-home .robot-body {
+  transform: translateZ(10px);
+}
+
+#sh-home .robot-core {
+  animation: shCorePulse 1.8s ease-in-out infinite;
+}
+
+@keyframes shCorePulse {
+  0%,100% { box-shadow: 0 0 12px #00D9FF; }
+  50% { box-shadow: 0 0 30px #00E5FF, 0 0 45px #00D9FF; }
+  }
 #sh-home .orbit {
   position:absolute;
   width:300px;
