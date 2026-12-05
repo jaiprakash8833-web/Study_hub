@@ -854,6 +854,34 @@ function shHomeSearch() {
    ?.scrollIntoView({behavior:"smooth"});
  }
 }
+  // STUDY_HUB ROBOT TOUCH INTERACTION
+(function(){
+  const area = document.querySelector("#sh-home .robot-area");
+  const robot = document.querySelector("#sh-home .robot");
+  const head = document.querySelector("#sh-home .robot-head");
+
+  if(!area || !robot || !head) return;
+
+  function moveRobot(e){
+    const rect = area.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+
+    robot.style.transform =
+      `rotateY(${x * 22}deg) rotateX(${-y * 12}deg)`;
+
+    head.style.transform =
+      `translateZ(22px) rotateY(${x * 18}deg) rotateX(${-y * 10}deg)`;
+  }
+
+  function resetRobot(){
+    robot.style.transform = "";
+    head.style.transform = "translateZ(22px)";
+  }
+
+  area.addEventListener("pointermove", moveRobot);
+  area.addEventListener("pointerleave", resetRobot);
+})();
      </script>
       
 <main>
