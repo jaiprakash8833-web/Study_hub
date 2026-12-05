@@ -3697,6 +3697,102 @@ body > *:not(#study-ai-robot):not(#studyhub-loader):not(script):not(style) {
 }
 </style>
 
+<!-- STUDY_HUB FUTURISTIC SYSTEM HUD -->
+<style>
+#sh-system-hud {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 9999;
+  width: 178px;
+  padding: 10px 12px;
+  border: 1px solid rgba(0,217,255,.45);
+  border-radius: 12px;
+  background: rgba(3,18,35,.88);
+  color: #dffaff;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  box-shadow: 0 0 18px rgba(0,217,255,.16);
+  backdrop-filter: blur(10px);
+  pointer-events: none;
+}
+
+#sh-system-hud .hud-title {
+  color: #00eaff;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  margin-bottom: 7px;
+}
+
+#sh-system-hud .hud-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 5px;
+}
+
+#sh-system-hud .hud-value {
+  color: #00f5c8;
+}
+
+#sh-system-hud .hud-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: #00ff9d;
+  box-shadow: 0 0 8px #00ff9d;
+}
+
+@media(max-width:480px) {
+  #sh-system-hud {
+    top: 8px;
+    right: 8px;
+    width: 145px;
+    padding: 8px;
+    font-size: 9px;
+  }
+}
+</style>
+
+<div id="sh-system-hud">
+  <div class="hud-title">◈ SYSTEM HUD</div>
+  <div class="hud-line">
+    <span>STATUS</span>
+    <span class="hud-value">
+      <i class="hud-dot"></i>ONLINE
+    </span>
+  </div>
+  <div class="hud-line">
+    <span>AI CORE</span>
+    <span class="hud-value">ACTIVE</span>
+  </div>
+  <div class="hud-line">
+    <span>LOCAL TIME</span>
+    <span class="hud-value" id="sh-hud-time">--:--:--</span>
+  </div>
+  <div class="hud-line">
+    <span>PLATFORM</span>
+    <span class="hud-value">STUDY_HUB</span>
+  </div>
+</div>
+
+<script>
+(function () {
+  const clock = document.getElementById("sh-hud-time");
+
+  function updateHUD() {
+    if (!clock) return;
+    clock.textContent = new Date().toLocaleTimeString();
+  }
+
+  updateHUD();
+  setInterval(updateHUD, 1000);
+})();
+</script>
+<!-- END SYSTEM HUD -->
+  
 <canvas id="study-ai-robot"></canvas>
 
 <script>
