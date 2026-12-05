@@ -3994,12 +3994,11 @@ body > *:not(#study-ai-robot)
     circuits();
     drawParticles();
 
-    const size=Math.min(w*.25,145);
-    const x=w*.5;
-    const y=h*.48+Math.sin(t*.018)*5;
+    const size=Math.min(w*.14,82);
+const x=w*.82;
+const y=h*.28+Math.sin(t*.018)*4;
 
-    robot(x,y,size);
-  }
+robot(x,y,size);
 
   resize();
   addEventListener("resize",resize);
@@ -4073,6 +4072,52 @@ body > *:not(#study-ai-robot)
   transform: scale(.97);
 }
 </style>
+  <style>
+/* STUDY_HUB MOBILE VISIBILITY FIX */
+
+/* Class buttons */
+.classes {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 8px 4px 14px;
+}
+
+.classes .class-btn {
+  flex: 0 0 110px;
+  width: 110px;
+  min-width: 110px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: visible;
+  position: relative;
+  z-index: 2;
+}
+
+/* Robot ko subtle background mein rakho */
+#study-ai-robot {
+  opacity: .28;
+}
+
+/* Text ko background se clear rakho */
+#sh-home,
+main,
+.card,
+.subjects,
+.classes {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 480px) {
+  .classes .class-btn {
+    flex-basis: 108px;
+    width: 108px;
+    min-width: 108px;
+    padding: 15px 8px;
+  }
+}
+  </style>
   
 </body>
 </html>
