@@ -4119,5 +4119,36 @@ main,
 }
   </style>
   
+/* STUDY_HUB AI VOICE VISUALIZER */
+
+.sh-ai-wave {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 25px;
+  margin-left: 7px;
+  vertical-align: middle;
+}
+
+.sh-ai-wave i {
+  display: block;
+  width: 4px;
+  height: 7px;
+  border-radius: 5px;
+  background: #00E5FF;
+  box-shadow: 0 0 8px #00D9FF;
+  animation: shVoiceWave .65s ease-in-out infinite alternate;
+}
+
+.sh-ai-wave i:nth-child(2) { animation-delay: .12s; }
+.sh-ai-wave i:nth-child(3) { animation-delay: .24s; }
+.sh-ai-wave i:nth-child(4) { animation-delay: .36s; }
+.sh-ai-wave i:nth-child(5) { animation-delay: .48s; }
+
+@keyframes shVoiceWave {
+  from { height: 5px; }
+  to { height: 23px; }
+}
+  
 </body>
 </html>
