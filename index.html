@@ -4007,5 +4007,72 @@ body > *:not(#study-ai-robot)
 })();
 </script>
   
+<style>
+/* STUDY_HUB NEON GLASS CARDS */
+
+.class-btn,
+.subject-btn,
+.card,
+#sh-home .feature-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(0,217,255,.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease,
+    border-color .3s ease;
+}
+
+/* Neon hover effect */
+.class-btn:hover,
+.subject-btn:hover,
+.card:hover,
+#sh-home .feature-card:hover {
+  transform: translateY(-5px);
+  border-color: #00E5FF;
+  box-shadow:
+    0 0 12px rgba(0,217,255,.35),
+    0 0 28px rgba(0,217,255,.18);
+}
+
+/* Glass shine animation */
+.class-btn::before,
+.subject-btn::before,
+.card::before,
+#sh-home .feature-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 70%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(255,255,255,.12),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: left .6s ease;
+  pointer-events: none;
+}
+
+.class-btn:hover::before,
+.subject-btn:hover::before,
+.card:hover::before,
+#sh-home .feature-card:hover::before {
+  left: 140%;
+}
+
+/* Mobile tap feedback */
+.class-btn:active,
+.subject-btn:active,
+#sh-home .feature-card:active {
+  transform: scale(.97);
+}
+</style>
+  
 </body>
 </html>
