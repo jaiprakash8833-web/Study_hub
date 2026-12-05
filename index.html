@@ -3691,7 +3691,20 @@ body {
   isolation: isolate;
 }
 
-body > *:not(#study-ai-robot):not(#studyhub-loader):not(script):not(style) {
+body > *:not(#study-ai-robot)
+:not(#studyhub-loader)
+:not(#study-ai-btn)
+:not(#study-ai-box)
+:not(#study-login-fab)
+:not(#study-login-popup)
+:not(#sh-bookmark-float)
+:not(#sh-bookmark-panel)
+:not(#sh-recent-btn)
+:not(#sh-recent-panel)
+:not(#sh-reading-progress)
+:not(#sh-system-hud)
+:not(script)
+:not(style) {
   position: relative;
   z-index: 1;
 }
