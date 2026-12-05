@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#06101f">
+<title>Study_Hub AI Dashboard</title>
+<style>
+:root{--bg:#050d19;--panel:#091827;--panel2:#0c2034;--line:rgba(95,174,235,.14);--cyan:#42caff;--blue:#267cff;--text:#edf7ff;--muted:#8da5ba;--glow:0 0 30px rgba(38,124,255,.18}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 35%,#102b49 0%,#071525 45%,#030913 100%);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.24;background-image:linear-gradient(rgba(75,160,220,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(75,160,220,.08) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+.app{position:relative;z-index:1;display:grid;grid-template-columns:220px minmax(360px,1fr) 285px;gap:14px;max-width:1600px;min-height:100vh;margin:auto;padding:16px}
+.sidebar,.main,.right{background:linear-gradient(160deg,rgba(13,33,53,.94),rgba(5,17,30,.96));border:1px solid var(--line);border-radius:20px;box-shadow:var(--glow)}
+.sidebar{padding:20px 14px;display:flex;flex-direction:column;min-height:calc(100vh - 32px)}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 24px;font-weight:800;letter-spacing:.2px}
+.brandmark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,#37d7ff,#286cff);box-shadow:0 0 20px #168bff66}
+.brand small{display:block;color:var(--muted);font-size:10px;font-weight:500;letter-spacing:1.5px;margin-top:3px}
+.navlabel{font-size:10px;color:#718ba4;letter-spacing:1.7px;padding:8px 10px}
+.nav{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:#a9bed0;padding:12px 11px;border-radius:11px;text-align:left;font-size:13px;margin:2px 0;cursor:pointer}
+.nav:hover,.nav.active{background:linear-gradient(90deg,#123a61,#102b48);color:white;box-shadow:inset 2px 0 var(--cyan)}
+.nav .ico{width:18px;text-align:center;font-size:16px}
+.sidebottom{margin-top:auto}
+.status{display:flex;align-items:center;gap:8px;color:#a9c2d8;font-size:11px;padding:12px 9px}
+.dot{width:7px;height:7px;border-radius:50%;background:#45e6a5;box-shadow:0 0 10px #45e6a5}
+.profile{display:flex;align-items:center;gap:10px;padding:12px 8px;border-top:1px solid var(--line);font-size:12px}
+.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#4c8cff,#8a62ff);font-weight:700}
+.profile small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.main{padding:22px;display:flex;flex-direction:column;min-height:calc(100vh - 32px);overflow:hidden}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.eyebrow{color:#70cfff;font-size:10px;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(20px,2.4vw,29px);margin:7px 0 4px;letter-spacing:-.7px}
+.sub{font-size:13px;color:#a9bed0;margin:0}
+.topright{display:flex;align-items:center;gap:8px}
+.pill{font-size:10px;border:1px solid #244b6a;color:#9dc7e7;padding:8px 11px;border-radius:30px;background:#0b2034}
+.hero{position:relative;flex:1;min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px 0 4px}
+.hero:before{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:#147dff18;filter:blur(38px)}
+.robot-wrap{position:relative;width:205px;height:205px;display:grid;place-items:center;margin:4px auto 10px}
+.orbit{position:absolute;border:1px solid #3b9fff55;border-radius:50%;inset:3px;box-shadow:0 0 30px #168cff25,inset 0 0 30px #168cff20;animation:spin 18s linear infinite}
+.orbit:before,.orbit:after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#61d9ff;box-shadow:0 0 14px #61d9ff}
+.orbit:before{top:24px;left:29px}.orbit:after{bottom:20px;right:23px}
+.orbit.two{inset:18px;border-style:dashed;animation-direction:reverse;animation-duration:26s}
+.robot{position:relative;width:142px;height:132px;border-radius:48% 48% 42% 42%;background:linear-gradient(145deg,#e9f7ff 0%,#8abce8 28%,#315c99 65%,#122e58 100%);box-shadow:inset -12px -12px 22px #071a3b99,inset 8px 8px 18px #fff9,0 0 35px #278bff99;transform:translateY(3px);animation:float 3.5s ease-in-out infinite}
+.robot:before{content:"";position:absolute;inset:17px 13px 23px;border-radius:45%;background:linear-gradient(145deg,#07172b,#0a2c53);box-shadow:inset 0 0 18px #168cff88}
+.ear{position:absolute;top:44px;width:17px;height:43px;border-radius:10px;background:linear-gradient(#bdeaff,#3478c5);box-shadow:0 0 14px #3dbbff}
+.ear.l{left:-10px}.ear.r{right:-10px}
+.eyes{position:absolute;z-index:2;top:48px;left:0;right:0;display:flex;justify-content:center;gap:27px}
+.eye{width:13px;height:18px;border-radius:50%;background:#36cfff;box-shadow:0 0 13px #22bfff,0 0 25px #168cff}
+.smile{position:absolute;z-index:2;top:82px;left:0;right:0;margin:auto;width:22px;height:10px;border-bottom:2px solid #49cfff;border-radius:0 0 20px 20px}
+.chest{position:absolute;z-index:2;bottom:10px;left:0;right:0;margin:auto;width:28px;height:28px;border:2px solid #7deaff;border-radius:50%;display:grid;place-items:center;color:#8df1ff;font-size:13px;box-shadow:0 0 14px #28bfff}
+.hero h2{position:relative;font-size:22px;margin:8px 0 7px}.hero h2 span{color:#65bfff}
+.hero p{position:relative;color:#a7bfd2;font-size:13px;margin:0;line-height:1.6}
+.suggestions{position:relative;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:16px}
+.suggestion{border:1px solid #234969;background:#0b2034;color:#b9d5e9;padding:9px 12px;border-radius:10px;font-size:11px;cursor:pointer}
+.suggestion:hover{border-color:#45bfff;color:white;background:#103456}
+.chat{border:1px solid #234765;background:rgba(3,14,26,.82);border-radius:16px;padding:10px;box-shadow:0 0 25px #126dba12}
+.messages{height:155px;overflow-y:auto;padding:4px 5px 10px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;font-size:12px;line-height:1.55;padding:10px 12px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.ai{align-self:flex-start;background:#102b45;color:#d9edff;border:1px solid #214766}
+.msg.user{align-self:flex-end;background:linear-gradient(135deg,#1766bd,#2455a5);color:white}
+.composer{display:flex;align-items:center;gap:8px;background:#071727;border:1px solid #244765;border-radius:13px;padding:7px}
+.composer input{min-width:0;flex:1;background:transparent;border:0;outline:0;color:white;padding:9px;font-size:13px}
+.composer input::placeholder{color:#718ba3}
+.send{width:38px;height:38px;border:0;border-radius:11px;background:linear-gradient(135deg,#43d5ff,#2674ff);color:white;font-size:18px;cursor:pointer;box-shadow:0 0 15px #238cff66}
+.send:disabled{opacity:.5;cursor:wait}
+.chatfoot{display:flex;justify-content:space-between;color:#708ba3;font-size:10px;padding:9px 4px 0}
+.right{padding:17px;display:flex;flex-direction:column;gap:15px;min-height:calc(100vh - 32px)}
+.panel{background:rgba(7,22,37,.78);border:1px solid var(--line);border-radius:14px;padding:14px}
+.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
+.panelhead b{font-size:12px}.panelhead a{font-size:10px;color:#62baff;text-decoration:none}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 7px}
+.appicon{display:flex;flex-direction:column;align-items:center;gap:6px;color:#9db4c8;font-size:10px}
+.appicon i{font-style:normal;width:34px;height:34px;border-radius:10px;background:#112d49;border:1px solid #285071;display:grid;place-items:center;font-size:17px}
+.task{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid #183149;font-size:11px;color:#b6cadd}
+.task:last-child{border:0;padding-bottom:0}
+.task input{accent-color:#38c9ff;width:14px;height:14px}
+.task time{margin-left:auto;color:#728ba2;font-size:9px;white-space:nowrap}
+.productivity{display:flex;align-items:center;gap:14px}
+.ring{width:82px;height:82px;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#48caff 0 87%,#183650 87% 100%);position:relative}
+.ring:before{content:"";position:absolute;inset:7px;border-radius:50%;background:#091a2b}
+.ring strong{position:relative;font-size:18px}
+.stats{display:grid;gap:8px;font-size:10px;color:#91a9bd}.stats b{display:block;color:#e8f5ff;font-size:12px;margin-top:2px}
+.mobile-menu{display:none}
+@keyframes float{0%,100%{transform:translateY(3px)}50%{transform:translateY(-7px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:1050px){.app{grid-template-columns:185px minmax(300px,1fr)}.right{grid-column:2;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.right .panel:last-child{grid-column:1/-1}.sidebar{grid-row:1/3}}
+@media(max-width:700px){.app{display:flex;flex-direction:column;padding:9px;gap:9px}.sidebar{min-height:0;padding:11px 12px;border-radius:15px}.brand{padding:2px 5px 10px}.sidebar .navlabel,.sidebottom{display:none}.navlist{display:flex;overflow-x:auto;gap:5px}.nav{width:auto;white-space:nowrap;padding:9px 10px;font-size:11px;margin:0}.nav .ico{font-size:14px}.main{min-height:680px;padding:16px;border-radius:15px}.topbar{align-items:flex-start}.topright{display:none}.hero{min-height:320px}.robot-wrap{width:180px;height:180px}.robot{transform:scale(.88)}.orbit{inset:2px}.right{display:grid;grid-template-columns:1fr;gap:9px;padding:11px;border-radius:15px}.right .panel:last-child{grid-column:auto}.messages{height:170px}.hero h2{font-size:20px}}
+@media(min-width:701px) and (max-height:760px){.hero{min-height:270px}.robot-wrap{width:165px;height:165px}.robot{transform:scale(.82)}.messages{height:125px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="brandmark">✦</div><div>Study_Hub AI<small>YOUR LEARNING PARTNER</small></div></div>
+    <div class="navlabel">WORKSPACE</div>
+    <div class="navlist">
+      <button class="nav active"><span class="ico">◉</span> Chat</button>
+      <button class="nav" onclick="showNotice('Dashboard overview is coming soon.')"><span class="ico">▦</span> Dashboard</button>
+      <button class="nav" onclick="showNotice('Your study tasks are on the right.')"><span class="ico">✓</span> Tasks</button>
+      <button class="nav" onclick="showNotice('Calendar feature is coming soon.')"><span class="ico">▣</span> Calendar</button>
+      <button class="nav" onclick="showNotice('Open Study_Hub Notes from your main website.')"><span class="ico">▤</span> Notes</button>
+      <button class="nav" onclick="showNotice('More integrations will be added later.')"><span class="ico">⌘</span> Integrations</button>
+      <button class="nav" onclick="showNotice('Settings are coming soon.')"><span class="ico">⚙</span> Settings</button>
+    </div>
+    <div class="sidebottom"><div class="status"><span class="dot"></span> AI service connected</div><div class="profile"><div class="avatar">S</div><div>Study_Hub Student<small>Learning account</small></div></div></div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div><div class="eyebrow">✦ YOUR PERSONAL AI ASSISTANT</div><h1>Welcome back, <span style="color:#65bfff">Learner!</span> 👋</h1><p class="sub">Your next big idea starts with a question.</p></div>
+      <div class="topright"><span class="pill">● GROQ AI</span><span class="pill">CLASS 6–10</span></div>
+    </div>
+
+    <section class="hero">
+      <div class="robot-wrap" aria-label="Friendly glowing robot assistant">
+        <div class="orbit"></div><div class="orbit two"></div>
+        <div class="robot"><div class="ear l"></div><div class="ear r"></div><div class="eyes"><i class="eye"></i><i class="eye"></i></div><div class="smile"></div><div class="chest">✦</div></div>
+      </div>
+      <h2>Hello! I'm <span>Study_Hub AI</span></h2>
+      <p>Ask me anything about Science, Maths, English, Hindi or SST.<br>Let's make learning simple and fun!</p>
+      <div class="suggestions">
+        <button class="suggestion" onclick="usePrompt('Explain photosynthesis in simple words')">🌱 Explain a topic</button>
+        <button class="suggestion" onclick="usePrompt('Give me 5 Class 9 Science quiz questions')">🧠 Take a quiz</button>
+        <button class="suggestion" onclick="usePrompt('Help me solve a maths problem step by step')">📘 Solve a problem</button>
+      </div>
+    </section>
+
+    <section class="chat">
+      <div class="messages" id="messages" aria-live="polite">
+        <div class="msg ai">🤖 Hi! I'm ready to help you study. What would you like to learn today?</div>
+      </div>
+      <form class="composer" id="chatForm">
+        <input id="chatInput" autocomplete="off" maxlength="4000" placeholder="Type your message here..." aria-label="Your message">
+        <button class="send" id="sendBtn" type="submit" aria-label="Send message">➤</button>
+      </form>
+      <div class="chatfoot"><span>✦ Powered by Study_Hub AI</span><span>Think • Learn • Achieve</span></div>
+    </section>
+  </main>
+
+  <aside class="right">
+    <section class="panel">
+      <div class="panelhead"><b>Integrations</b><a href="#" onclick="showNotice('Integrations will be available in a future update.');return false">View all</a></div>
+      <div class="apps">
+        <div class="appicon"><i>📚</i>Study Notes</div><div class="appicon"><i>📝</i>Quizzes</div><div class="appicon"><i>📅</i>Planner</div>
+        <div class="appicon"><i>🌐</i>Web</div><div class="appicon"><i>💡</i>Ideas</div><div class="appicon"><i>＋</i>Add New</div>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="panelhead"><b>Today's Study Tasks</b><a href="#" onclick="showNotice('Tick the boxes to track your study tasks.');return false">My tasks</a></div>
+      <label class="task"><input type="checkbox"> Revise Science chapter <time>20 min</time></label>
+      <label class="task"><input type="checkbox"> Practice Mathematics <time>30 min</time></label>
+      <label class="task"><input type="checkbox"> Read English lesson <time>15 min</time></label>
+      <label class="task"><input type="checkbox"> Quick revision <time>10 min</time></label>
+    </section>
+    <section class="panel">
+      <div class="panelhead"><b>Learning Progress</b><span class="pill">This week</span></div>
+      <div class="productivity"><div class="ring"><strong>87%</strong></div><div class="stats"><div>Study goal<b>On your way</b></div><div>Daily focus<b>Keep it up!</b></div><div>Completed tasks<b id="completedCount">0 tasks</b></div></div></div>
+    </section>
+  </aside>
+</div>
+<script>
+const form=document.getElementById('chatForm');
+const input=document.getElementById('chatInput');
+const messages=document.getElementById('messages');
+const sendBtn=document.getElementById('sendBtn');
+
+function addMessage(text,kind){
+  const el=document.createElement('div');
+  el.className='msg '+kind;
+  el.textContent=(kind==='user'?'You: ':'🤖 ')+text;
+  messages.appendChild(el);
+  messages.scrollTop=messages.scrollHeight;
+  return el;
+}
+function usePrompt(text){input.value=text;input.focus();form.requestSubmit();}
+function showNotice(text){addMessage(text,'ai');}
+form.addEventListener('submit',async function(event){
+  event.preventDefault();
+  const message=input.value.trim();
+  if(!message)return;
+  addMessage(message,'user');
+  input.value='';
+  input.disabled=true;sendBtn.disabled=true;
+  const loading=addMessage('Thinking...','ai');
+  try{
+    const response=await fetch('https://study-hub-topaz-five.vercel.app/api/chat',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({message})
+    });
+    const data=await response.json();
+    loading.remove();
+    if(!response.ok) addMessage(data.error||'The AI service is temporarily unavailable. Please try again.','ai');
+    else addMessage(data.answer||'I could not generate an answer. Please try again.','ai');
+  }catch(error){
+    loading.remove();
+    addMessage('Connection problem. Please check your internet and try again.','ai');
+  }finally{
+    input.disabled=false;sendBtn.disabled=false;input.focus();
+  }
+});
+document.querySelectorAll('.task input').forEach(box=>box.addEventListener('change',()=>{
+  const count=document.querySelectorAll('.task input:checked').length;
+  document.getElementById('completedCount').textContent=count+' tasks';
+}));
+document.querySelectorAll('.nav').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('.nav').forEach(item=>item.classList.remove('active'));
+  btn.classList.add('active');
+}));
+</script>
+</body>
+</html>
