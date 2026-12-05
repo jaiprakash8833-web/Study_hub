@@ -1734,7 +1734,7 @@ async function sendStudyQuestion(){
   input.value="";
 
   const loading=document.createElement("p");
-  loading.textContent="🤖 Study AI is thinking...";
+  loading.innerHTML = '🤖 Study AI is thinking... <span class="sh-ai-wave" aria-label="AI is thinking"><i></i><i></i><i></i><i></i><i></i></span>';
   messages.appendChild(loading);
   messages.scrollTop=messages.scrollHeight;
 
