@@ -196,6 +196,23 @@ function addMessage(text,kind){
 }
 function usePrompt(text){input.value=text;input.focus();form.requestSubmit();}
 function showNotice(text){addMessage(text,'ai');}
+  function addCalendarTask(){
+  const date=document.getElementById('studyDate').value;
+  const task=document.getElementById('calendarTask').value.trim();
+  const list=document.getElementById('calendarTaskList');
+
+  if(!date || !task){
+    showNotice('Please select a date and enter a study task.');
+    return;
+  }
+
+  const item=document.createElement('div');
+  item.style.cssText='padding:10px;margin:8px 0;background:#102943;border:1px solid #267cff;border-radius:9px;color:white;';
+  item.textContent=new Date(date+'T00:00:00').toLocaleDateString()+' — '+task;
+
+  list.appendChild(item);
+  document.getElementById('calendarTask').value='';
+  }
 form.addEventListener('submit',async function(event){
   event.preventDefault();
   const message=input.value.trim();
