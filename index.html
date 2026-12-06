@@ -854,7 +854,7 @@ function shHomeSearch() {
    ?.scrollIntoView({behavior:"smooth"});
  }
 }
-  // STUDY_HUB ROBOT TOUCH INTERACTION
+ // STUDY_HUB ROBOT TOUCH INTERACTION
 (function(){
   const area = document.querySelector("#sh-home .robot-area");
   const robot = document.querySelector("#sh-home .robot");
@@ -862,26 +862,40 @@ function shHomeSearch() {
 
   if(!area || !robot || !head) return;
 
-  function moveRobot(e){
+  function moveRobot(x, y){
     const rect = area.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
 
+    const px = (x - rect.left) / rect.width - 0.5;
+    const py = (y - rect.top) / rect.height - 0.5;
+
+    robot.style.animation = "none";
     robot.style.transform =
-      `rotateY(${x * 22}deg) rotateX(${-y * 12}deg)`;
+      `rotateY(${px * 25}deg) rotateX(${-py * 14}deg)`;
 
     head.style.transform =
-      `translateZ(22px) rotateY(${x * 18}deg) rotateX(${-y * 10}deg)`;
+      `translateZ(22px) rotateY(${px * 20}deg) rotateX(${-py * 12}deg)`;
   }
 
   function resetRobot(){
     robot.style.transform = "";
+    robot.style.animation = "";
     head.style.transform = "translateZ(22px)";
   }
 
-  area.addEventListener("pointermove", moveRobot);
+  area.addEventListener("pointermove", e => {
+    moveRobot(e.clientX, e.clientY);
+  });
+
   area.addEventListener("pointerleave", resetRobot);
-})();
+  area.addEventListener("pointercancel", resetRobot);
+
+  area.addEventListener("touchmove", e => {
+    const touch = e.touches[0];
+    if(touch) moveRobot(touch.clientX, touch.clientY);
+  }, {passive:true});
+
+  area.addEventListener("touchend", resetRobot);
+})(); 
      </script>
       
 <main>
