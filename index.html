@@ -820,7 +820,7 @@ function enterStudyHub(){
     </a>
 
     <a href="javascript:void(0)" class="feature-card"
-   onclick="document.getElementById('study-ai-box').style.display='block';">
+   onclick="window.location.href='ai.html';">
      <span class="feature-icon">🤖</span>
      <span>
       <strong>Study_Hub AI</strong>
@@ -1759,10 +1759,8 @@ simpler and more exciting for students.
 }
 </style>
 
-<button id="study-ai-btn" onclick="
-let box=document.getElementById('study-ai-box');
-box.style.display=box.style.display==='block'?'none':'block';
-">💬 Study AI</button>
+<button id="study-ai-btn" onclick="window.location.href='ai.html';">
+💬 Study AI</button>
 
 <div id="study-ai-box">
   <button onclick="document.getElementById('study-ai-box').style.display='none';"
