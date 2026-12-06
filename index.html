@@ -583,6 +583,24 @@ function enterStudyHub(){
   transition: transform .12s ease-out;
   will-change: transform;
   }
+  /* ROBOT BLINKING EYES */
+#sh-home .eye {
+  animation: shEyeBlink 4s infinite;
+  transform-origin: center;
+}
+
+#sh-home .eye:nth-child(2) {
+  animation-delay: .08s;
+}
+
+@keyframes shEyeBlink {
+  0%, 44%, 48%, 100% {
+    transform: scaleY(1);
+  }
+  46% {
+    transform: scaleY(.08);
+  }
+  }
 #sh-home .antenna {
   position:absolute;
   width:35px;
