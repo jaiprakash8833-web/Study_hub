@@ -145,6 +145,28 @@ h1{font-size:clamp(20px,2.4vw,29px);margin:7px 0 4px;letter-spacing:-.7px}
         <div class="appicon"><i>🌐</i>Web</div><div class="appicon"><i>💡</i>Ideas</div><div class="appicon"><i>＋</i>Add New</div>
       </div>
     </section>
+    <section class="panel" id="calendarSection">
+  <div class="panelhead">
+    <b>📅 Study Calendar</b>
+    <span class="pill">My Planner</span>
+  </div>
+
+  <label style="display:block;margin:12px 0 6px;">Select Date</label>
+  <input type="date" id="studyDate"
+    style="width:100%;padding:11px;border-radius:10px;background:#102943;color:white;border:1px solid #267cff;">
+
+  <label style="display:block;margin:12px 0 6px;">Study Task</label>
+  <input type="text" id="calendarTask"
+    placeholder="Enter your study task..."
+    style="width:100%;padding:11px;border-radius:10px;background:#102943;color:white;border:1px solid #267cff;">
+
+  <button onclick="addCalendarTask()"
+    style="margin-top:12px;padding:10px 16px;border:0;border-radius:9px;background:#267cff;color:white;">
+    + Add Task
+  </button>
+
+  <div id="calendarTaskList" style="margin-top:14px;"></div>
+    </section>
     <section class="panel">
       <div class="panelhead"><b>Today's Study Tasks</b><a href="#" onclick="showNotice('Tick the boxes to track your study tasks.');return false">My tasks</a></div>
       <label class="task"><input type="checkbox"> Revise Science chapter <time>20 min</time></label>
