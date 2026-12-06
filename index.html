@@ -878,12 +878,21 @@ function shHomeSearch() {
 
     head.style.transform =
       `translateZ(22px) rotateY(${px * 20}deg) rotateX(${-py * 12}deg)`;
+    const eyes = robot.querySelectorAll(".eye");
+
+eyes.forEach(eye => {
+  eye.style.transform =
+    `translate(${px * 5}px, ${py * 4}px)`;
+});
   }
 
   function resetRobot(){
     robot.style.transform = "";
     robot.style.animation = "";
     head.style.transform = "translateZ(22px)";
+    robot.querySelectorAll(".eye").forEach(eye => {
+  eye.style.transform = "";
+});
   }
 
   area.addEventListener("pointermove", e => {
