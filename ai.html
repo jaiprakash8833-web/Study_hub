@@ -95,7 +95,7 @@ h1{font-size:clamp(20px,2.4vw,29px);margin:7px 0 4px;letter-spacing:-.7px}
     <div class="navlabel">WORKSPACE</div>
     <div class="navlist">
       <button class="nav active"><span class="ico">◉</span> Chat</button>
-      <button class="nav" onclick="showNotice('Dashboard overview is coming soon.')"><span class="ico">▦</span> Dashboard</button>
+      <button class="nav" onclick="document.querySelector('.topbar').scrollIntoView({behavior:'smooth'});"><span class="ico">▦</span> Dashboard</button>
       <button class="nav" onclick="showNotice('Your study tasks are on the right.')"><span class="ico">✓</span> Tasks</button>
       <button class="nav" onclick="showNotice('Calendar feature is coming soon.')"><span class="ico">▣</span> Calendar</button>
       <button class="nav" onclick="showNotice('Open Study_Hub Notes from your main website.')"><span class="ico">▤</span> Notes</button>
