@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#071522">
+<title>Study_Hub Adventure</title>
+<script src="https://cdn.babylonjs.com/babylon.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#071522;color:white;font-family:Arial,sans-serif}
+#game{width:100%;height:100%;display:block;touch-action:none}
+.glass{background:#061a2bd9;border:1px solid #72e6ff55;border-radius:14px;backdrop-filter:blur(12px);box-shadow:0 8px 26px #0006}
+#top{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;pointer-events:none}
+#brand{padding:10px 14px;font-size:12px;font-weight:900;letter-spacing:2px}
+#brand small{display:block;color:#66eaff;font-size:9px;margin-top:4px;letter-spacing:3px}
+#stats{padding:10px 14px;text-align:center;font-size:10px;color:#b9d9e5}
+#stats b{display:block;font-size:18px;color:#fff;margin-top:3px}
+#mission{position:absolute;top:82px;left:50%;transform:translateX(-50%);padding:9px 15px;border-radius:30px;background:#061a2bd9;border:1px solid #ffffff25;font-size:12px;white-space:nowrap}
+#mission strong{color:#ffd36a}
+#toast{position:absolute;top:130px;left:50%;transform:translateX(-50%);background:#07364aee;border:1px solid #62eaff88;border-radius:10px;padding:10px 15px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}
+#controls{position:absolute;bottom:25px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}
+#stick{width:112px;height:112px;border:1px solid #d2f7ff99;border-radius:50%;background:#06253c99;position:relative;pointer-events:auto;touch-action:none}
+#knob{position:absolute;width:46px;height:46px;left:32px;top:32px;border-radius:50%;background:linear-gradient(145deg,#a5f5ff,#00a9d2);box-shadow:0 4px 18px #00d9ff88}
+#actions{display:flex;gap:10px;align-items:flex-end;pointer-events:auto}
+.action{width:68px;height:68px;border-radius:50%;border:1px solid #72eaffaa;background:linear-gradient(145deg,#10516a,#06283b);color:white;font-weight:bold;font-size:11px;touch-action:none}
+#run{width:54px;height:54px;border-color:#ffd36a99;background:linear-gradient(145deg,#684718,#30210f)}
+#hint{position:absolute;bottom:7px;width:100%;text-align:center;font-size:10px;letter-spacing:1px;color:#d3e6ee99;pointer-events:none}
+#intro{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(#06121b66,#06121bf0);backdrop-filter:blur(6px);z-index:3}
+.card{width:min(430px,100%);padding:28px 23px;text-align:center;border:1px solid #6fe7ff66;border-radius:22px;background:linear-gradient(150deg,#102c3df5,#071724f7);box-shadow:0 25px 80px #000a}
+.card small{color:#68eaff;letter-spacing:4px;font-weight:bold}
+.card h1{font-size:clamp(30px,8vw,46px);line-height:1.02;margin:14px 0}
+.card h1 span{color:#62eaff}
+.card p{font-size:13px;line-height:1.6;color:#bdd0d9;margin-bottom:20px}
+#start{width:100%;padding:14px;border:0;border-radius:12px;background:linear-gradient(100deg,#00a9d2,#75edff);color:#06202a;font-weight:900;letter-spacing:1px}
+#loading{font-size:11px;color:#91aebd;margin-top:12px}
+@media(max-height:520px){#stick{width:85px;height:85px}#knob{width:37px;height:37px;left:23px;top:23px}#controls{bottom:10px}.action{width:56px;height:56px}}
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="top">
+ <div id="brand" class="glass">STUDY_HUB<small>ADVENTURE EXPEDITION</small></div>
+ <div id="stats" class="glass">RELICS<b id="score">0 / 12</b></div>
+</div>
+<div id="mission"><strong>MISSION 01</strong> &nbsp; Find the lost temple relics</div>
+<div id="toast"></div>
+<div id="controls">
+ <div id="stick"><div id="knob"></div></div>
+ <div id="actions"><button class="action" id="run">RUN</button><button class="action" id="jump">JUMP ↑</button></div>
+</div>
+<div id="hint">W A S D / ARROWS TO MOVE • SPACE TO JUMP • SHIFT TO RUN</div>
+<div id="intro"><div class="card">
+ <small>A STUDY_HUB ORIGINAL</small>
+ <h1>THE LOST<br><span>EXPEDITION</span></h1>
+ <p>Explore a forgotten valley, cross the river and discover the ancient temple. Collect all 12 glowing relics to complete your expedition.</p>
+ <button id="start">START ADVENTURE</button><div id="loading">Preparing the valley…</div>
+</div></div>
+<script>
+(()=>{
+"use strict";
+const canvas=document.getElementById("game");
+const engine=new BABYLON.Engine(canvas,true,{stencil:true,adaptToDeviceRatio:true});
+engine.setHardwareScalingLevel(window.devicePixelRatio>1?1.15:1);
+let scene,camera,hero,visual,shadows,score=0,started=false,vy=0,onGround=true;
+let mx=0,mz=0,running=false,items=[];
+const keys={};
+const V=(x,y,z)=>new BABYLON.Vector3(x,y,z);
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+function mat(name,color,rough=.85,metal=0){
+ const m=new BABYLON.PBRMaterial(name,scene);
+ m.albedoColor=BABYLON.Color3.FromHexString(color);m.roughness=rough;m.metallic=metal;return m;
+}
+function heightAt(x,z){
+ let h=.35*Math.sin(x*.11)*Math.cos(z*.09)+.18*Math.sin((x+z)*.17);
+ if(Math.abs(z-17)<7)h*=.12;
+ if(Math.abs(x)<7&&z>-18&&z<8)h*=.2;
+ return h+Math.max(0,Math.max(Math.abs(x),Math.abs(z))-32)*.055;
+}
+let bark,leaf,leafLight,stone,grass,gold,glow,temple;
+function terrain(){
+ const g=BABYLON.MeshBuilder.CreateGround("valley",{width:130,height:130,subdivisions:130},scene);
+ const p=g.getVerticesData(BABYLON.VertexBuffer.PositionKind),c=[];
+ for(let i=0;i<p.length;i+=3){
+  const x=p[i],z=p[i+2];p[i+1]=heightAt(x,z);
+  const s=.9+.08*Math.sin(x*.35+z*.2);c.push(.19*s,.34*s,.16*s,1);
+ }
+ g.updateVerticesData(BABYLON.VertexBuffer.PositionKind,p);
+ g.setVerticesData(BABYLON.VertexBuffer.ColorKind,c);
+ const n=[];BABYLON.VertexData.ComputeNormals(p,g.getIndices(),n);g.updateVerticesData(BABYLON.VertexBuffer.NormalKind,n);
+ const m=new BABYLON.PBRMaterial("terrainMat",scene);m.albedoColor=new BABYLON.Color3(.8,.86,.7);m.roughness=1;m.useVertexColors=true;g.material=m;g.receiveShadows=true;
+}
+function tree(x,z,s){
+ const y=heightAt(x,z);
+ const t=BABYLON.MeshBuilder.CreateCylinder("trunk",{height:4*s,diameterTop:.25*s,diameterBottom:.52*s,tessellation:9},scene);
+ t.position.set(x,y+2*s,z);t.material=bark;
+ const a=BABYLON.MeshBuilder.CreateSphere("canopy",{diameter:3.1*s,segments:10},scene);
+ a.position.set(x,y+4*s,z);a.scaling.y=1.3;a.material=leaf;
+ const b=BABYLON.MeshBuilder.CreateSphere("canopy2",{diameter:2.2*s,segments:9},scene);
+ b.position.set(x+.5*s,y+4.8*s,z-.3*s);b.material=leafLight;
+ shadows.addShadowCaster(t);shadows.addShadowCaster(a);t.receiveShadows=true;
+}
+function rock(x,z,s){
+ const r=BABYLON.MeshBuilder.CreatePolyhedron("boulder",{type:1,size:s},scene);
+ r.position.set(x,heightAt(x,z)+s*.3,z);r.scaling.y=.7;r.rotation.y=Math.random()*6;r.material=stone;r.receiveShadows=true;
+}
+function relic(x,z){
+ const root=new BABYLON.TransformNode("relic",scene);root.position.set(x,heightAt(x,z)+1.2,z);
+ const ring=BABYLON.MeshBuilder.CreateTorus("goldRelic",{diameter:.8,thickness:.15,tessellation:24},scene);
+ ring.parent=root;ring.rotation.x=Math.PI/2;ring.material=gold;
+ const orb=BABYLON.MeshBuilder.CreateSphere("glowingCore",{diameter:.24,segments:12},scene);orb.parent=root;orb.material=glow;
+ const l=new BABYLON.PointLight("relicLight",V(0,0,0),scene);l.parent=root;l.diffuse=new BABYLON.Color3(1,.65,.2);l.intensity=.5;l.range=4;
+ items.push(root);
+}
+function templeBuild(){
+ const base=BABYLON.MeshBuilder.CreateBox("templeBase",{width:17,height:1.2,depth:13},scene);
+ base.position.set(0,heightAt(0,46)+.6,46);base.material=temple;base.receiveShadows=true;
+ for(let i=0;i<4;i++){
+  const col=BABYLON.MeshBuilder.CreateCylinder("column",{height:6,diameter:1.1,tessellation:12},scene);
+  col.position.set(i%2?-6:6,base.position.y+3.5,i<2?41:51);col.material=temple;shadows.addShadowCaster(col);
+ }
+ const roof=BABYLON.MeshBuilder.CreateCylinder("templeRoof",{height:3,diameterTop:0,diameterBottom:20,tessellation:4},scene);
+ roof.position.set(0,base.position.y+7.5,46);roof.rotation.y=Math.PI/4;roof.material=temple;
+ const door=BABYLON.MeshBuilder.CreateBox("darkDoor",{width:3.2,height:4.2,depth:.2},scene);
+ door.position.set(0,base.position.y+2.7,39.4);door.material=stone;
+ const symbol=BABYLON.MeshBuilder.CreateTorus("templeSymbol",{diameter:2,thickness:.12},scene);
+ symbol.position.set(0,base.position.y+4.8,39.2);symbol.material=gold;
+}
+function build(){
+ scene=new BABYLON.Scene(engine);
+ scene.clearColor=new BABYLON.Color4(.49,.69,.82,1);
+ scene.fogMode=BABYLON.Scene.FOGMODE_EXP2;scene.fogDensity=.0034;scene.fogColor=new BABYLON.Color3(.49,.66,.7);
+ scene.imageProcessingConfiguration.toneMappingEnabled=true;
+ scene.imageProcessingConfiguration.toneMappingType=BABYLON.ImageProcessingConfiguration.TONEMAPPING_ACES;
+ scene.imageProcessingConfiguration.exposure=1.1;scene.imageProcessingConfiguration.contrast=1.15;
+ const hemi=new BABYLON.HemisphericLight("skyLight",V(0,1,0),scene);hemi.intensity=.82;hemi.groundColor=new BABYLON.Color3(.22,.24,.18);
+ const sun=new BABYLON.DirectionalLight("sun",V(-.55,-1,.35),scene);sun.position=V(45,75,-35);sun.intensity=2;
+ shadows=new BABYLON.ShadowGenerator(2048,sun);shadows.usePercentageCloserFiltering=true;shadows.filteringQuality=BABYLON.ShadowGenerator.QUALITY_HIGH;shadows.bias=.0005;
+ bark=mat("bark","#4b3022");leaf=mat("forestCanopy","#195334");leafLight=mat("canopyLight","#2e7040");
+ stone=mat("stone","#727b7c");grass=mat("grass","#487b3b");gold=mat("gold","#e9ad36",.22,.65);
+ glow=mat("glow","#ffdc78",.18,.2);glow.emissiveColor=new BABYLON.Color3(.8,.35,.04);temple=mat("templeStone","#988b70");
+ terrain();
+ // River and bridge
+ const riverBed=BABYLON.MeshBuilder.CreateGround("riverBed",{width:130,height:9},scene);riverBed.position.set(0,-.06,17);riverBed.rotation.y=Math.PI/2;riverBed.material=stone;
+ const water=BABYLON.MeshBuilder.CreateGround("river",{width:130,height:8},scene);water.position.set(0,.12,17);water.rotation.y=Math.PI/2;
+ const wm=new BABYLON.StandardMaterial("waterMaterial",scene);wm.diffuseColor=new BABYLON.Color3(.025,.32,.47);wm.specularColor=new BABYLON.Color3(.9,.96,1);wm.alpha=.84;water.material=wm;
+ const bridge=BABYLON.MeshBuilder.CreateBox("bridge",{width:8,height:.65,depth:13},scene);bridge.position.set(0,.55,17);bridge.material=temple;bridge.receiveShadows=true;
+ for(const side of [-1,1])for(let i=0;i<7;i++){
+  const post=BABYLON.MeshBuilder.CreateBox("railPost",{width:.35,height:1,depth:.35},scene);post.position.set(side*3.7,1.15,11+i*2);post.material=temple;
+ }
+ // Distant mountain ring
+ for(let i=0;i<24;i++){const a=i/24*Math.PI*2,h=18+Math.random()*20,r=64+Math.random()*7;
+  const m=BABYLON.MeshBuilder.CreateCylinder("mountain",{height:h,diameterTop:1,diameterBottom:22+Math.random()*14,tessellation:6},scene);
+  m.position.set(Math.cos(a)*r,h/2-1,Math.sin(a)*r);m.material=stone;
+ }
+ for(let i=0;i<100;i++){const x=(Math.random()-.5)*112,z=(Math.random()-.5)*112;
+  if(Math.abs(x)<9&&z>-17&&z<27)continue;if(Math.abs(z-17)<7)continue;if(Math.abs(x)<12&&z>31)continue;
+  tree(x,z,.8+Math.random()*.5);
+ }
+ for(let i=0;i<65;i++){const x=(Math.random()-.5)*110,z=(Math.random()-.5)*110;if(Math.abs(z-17)>7)rock(x,z,.8+Math.random()*1.8);}
+ templeBuild();
+ // Explorer character with simple walk-cycle limbs
+ hero=new BABYLON.TransformNode("explorer",scene);hero.position.set(0,heightAt(0,-10),-10);
+ visual=new BABYLON.TransformNode("visual",scene);visual.parent=hero;
+ const jacket=mat("jacket","#245361"),trousers=mat("trousers","#26363b"),skin=mat("skin","#bd8966"),dark=mat("boots","#29221c"),bag=mat("backpack","#87582c");
+ const body=BABYLON.MeshBuilder.CreateCapsule("body",{height:1.25,radius:.37},scene);body.parent=visual;body.position.y=1.35;body.material=jacket;
+ const head=BABYLON.MeshBuilder.CreateSphere("head",{diameter:.55,segments:16},scene);head.parent=visual;head.position.y=2.25;head.material=skin;
+ const hair=BABYLON.MeshBuilder.CreateSphere("hair",{diameter:.57,segments:12},scene);hair.parent=visual;hair.position.y=2.43;hair.scaling.y=.55;hair.material=dark;
+ const backpack=BABYLON.MeshBuilder.CreateBox("pack",{width:.6,height:.75,depth:.28},scene);backpack.parent=visual;backpack.position.set(0,1.4,-.42);backpack.material=bag;
+ const pivots=[];
+ function limb(name,x,y,material){
+  const p=new BABYLON.TransformNode(name+"Pivot",scene);p.parent=visual;p.position.set(x,y,0);
+  const m=BABYLON.MeshBuilder.CreateCapsule(name,{height:.82,radius:.13},scene);m.parent=p;m.position.y=-.34;m.material=material;pivots.push(p);return p;
+ }
+ limb("armL",-.46,1.75,jacket);limb("armR",.46,1.75,jacket);
+ limb("legL",-.2,.83,trousers);limb("legR",.2,.83,trousers);
+ for(const m of [body,head,hair,backpack])shadows.addShadowCaster(m);
+ [[-3,-2],[3,3],[-5,10],[5,23],[-5,30],[4,35],[-8,42],[8,45],[-3,52],[4,57],[-9,61],[9,62]].forEach(p=>relic(p[0],p[1]));
+ camera=new BABYLON.FreeCamera("thirdPersonCamera",V(0,5,-19),scene);camera.minZ=.1;camera.fov=.9;camera.inputs.clear();camera.setTarget(V(0,1.5,-10));
+ scene.onBeforeRenderObservable.add(update);
+}
+function angleLerp(a,b,t){let d=((b-a+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;return a+d*t;}
+function toast(msg){const el=document.getElementById("toast");el.textContent=msg;el.style.opacity=1;clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.style.opacity=0,1700);}
+function jump(){if(started&&onGround){vy=8;onGround=false;}}
+function update(){
+ const dt=Math.min(engine.getDeltaTime()/1000,.04);if(!started)return;
+ let x=mx,z=mz;
+ if(keys.a||keys.ArrowLeft)x--;if(keys.d||keys.ArrowRight)x++;
+ if(keys.w||keys.ArrowUp)z++;if(keys.s||keys.ArrowDown)z--;
+ const l=Math.hypot(x,z);if(l>1){x/=l;z/=l;}
+ const moving=l>.08,speed=(running||keys.Shift?10:6);
+ if(moving){hero.rotation.y=angleLerp(hero.rotation.y,Math.atan2(x,z),Math.min(1,dt*9));hero.position.x+=x*speed*dt;hero.position.z+=z*speed*dt;}
+ hero.position.x=clamp(hero.position.x,-58,58);hero.position.z=clamp(hero.position.z,-58,66);
+ const floor=heightAt(hero.position.x,hero.position.z);vy-=19*dt;hero.position.y+=vy*dt;
+ if(hero.position.y<=floor){hero.position.y=floor;vy=0;onGround=true;}
+ const t=performance.now()*.012,step=moving?Math.sin(t*(running||keys.Shift?1.5:1))*.6:0;
+ pivots[0].rotation.x=step;pivots[1].rotation.x=-step;pivots[2].rotation.x=-step;pivots[3].rotation.x=step;
+ visual.position.y=moving?Math.abs(Math.sin(t*2))*.04:0;
+ const camOffset=V(-Math.sin(hero.rotation.y)*10,5.2,-Math.cos(hero.rotation.y)*10);
+ camera.position=BABYLON.Vector3.Lerp(camera.position,hero.position.add(camOffset),Math.min(1,dt*4.5));
+ camera.setTarget(hero.position.add(V(0,1.45,0)));
+ for(let i=items.length-1;i>=0;i--){const item=items[i];item.rotation.y+=dt*1.4;item.position.y=heightAt(item.position.x,item.position.z)+1.2+Math.sin(t+i)*.1;
+  if(BABYLON.Vector3.Distance(hero.position,item.position)<1.65){item.dispose();items.splice(i,1);score++;document.getElementById("score").textContent=score+" / 12";toast("Relic recovered • "+score+" of 12");
+   if(score===12){document.getElementById("mission").innerHTML="<strong>MISSION COMPLETE</strong> &nbsp; The valley's secret is yours!";toast("Expedition complete!");}
+  }
+ }
+}
+const stick=document.getElementById("stick"),knob=document.getElementById("knob");let active=false;
+function joystick(e){const r=stick.getBoundingClientRect();let dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,max=35,len=Math.hypot(dx,dy);if(len>max){dx=dx/len*max;dy=dy/len*max;}knob.style.transform=`translate(${dx}px,${dy}px)`;mx=dx/max;mz=-dy/max;}
+stick.addEventListener("pointerdown",e=>{active=true;stick.setPointerCapture(e.pointerId);joystick(e);});
+stick.addEventListener("pointermove",e=>{if(active)joystick(e);});
+function reset(){active=false;mx=0;mz=0;knob.style.transform="translate(0,0)";}
+stick.addEventListener("pointerup",reset);stick.addEventListener("pointercancel",reset);
+document.getElementById("jump").addEventListener("pointerdown",e=>{e.preventDefault();jump();});
+const run=document.getElementById("run");run.addEventListener("pointerdown",e=>{e.preventDefault();running=true;});
+["pointerup","pointercancel","pointerleave"].forEach(ev=>run.addEventListener(ev,()=>running=false));
+window.addEventListener("keydown",e=>{keys[e.key]=true;keys[e.key.toLowerCase()]=true;if(e.code==="Space"){e.preventDefault();jump();}});
+window.addEventListener("keyup",e=>{keys[e.key]=false;keys[e.key.toLowerCase()]=false;});
+window.addEventListener("blur",()=>{Object.keys(keys).forEach(k=>keys[k]=false);reset();running=false;});
+document.getElementById("start").addEventListener("click",()=>{started=true;document.getElementById("intro").style.display="none";toast("Follow the trail and collect the glowing relics!");});
+build();engine.runRenderLoop(()=>scene&&scene.render());window.addEventListener("resize",()=>engine.resize());
+})();
+</script>
+</body>
+</html>
