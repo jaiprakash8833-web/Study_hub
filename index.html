@@ -641,112 +641,7 @@ function enterStudyHub(){
 }
 </style>
 
-<section id="sh-home">
- <div class="home-panel">
 
-  <nav class="home-nav">
-   <div class="brand">🎓 Study_<span>Hub</span></div>
-   <div class="nav-links">
-    <a href="#sh-home">⌂ Home</a>
-    <a href="#classes">▣ Classes</a>
-    <a href="#sh-smart-search">⌕ Search</a>
-    <a href="#sh-quiz-section">🏆 Quiz</a>
-    <a href="#sh-home-features">ⓘ Features</a>
-     <a href="#about-us">👥 About Us</a>
-    <a href="#login" class="login">♟ Login</a>
-   </div>
-  </nav>
-
-  <div class="home-content">
-   <div class="home-text">
-    <div class="home-tag">🚀 CLASS 6–10 · LEARN · EXPLORE · ACHIEVE</div>
-
-    <h2>
-     We Play and <span>Learn</span><br>
-     Who Said <span>Education</span><br>
-     is Boring?!
-    </h2>
-
-    <p>
-     Make learning exciting with Study_Hub.
-     Explore quick revision notes, practise quizzes
-     and learn something new every day.
-    </p>
-
-    <div class="home-search">
-     <input id="sh-home-search-input" type="search"
-       placeholder="Search for Notes, Chapters...">
-     <button type="button" onclick="shHomeSearch()">Search Now →</button>
-    </div>
-   </div>
-
-   <div class="robot-area">
-    <div class="orbit"></div>
-    <div class="orbit two"></div>
-
-    <div class="robot">
-     <div class="antenna"></div>
-     <div class="robot-head">
-      <div class="robot-visor">
-       <span class="eye"></span>
-       <span class="eye"></span>
-      </div>
-     </div>
-     <div class="robot-neck"></div>
-     <div class="arm left"></div>
-     <div class="arm right"></div>
-     <div class="hand left"></div>
-     <div class="hand right"></div>
-     <div class="robot-body">
-      <div class="robot-core"></div>
-     </div>
-     <div class="leg left"></div>
-     <div class="leg right"></div>
-    </div>
-    <div class="robot-platform"></div>
-   </div>
-  </div>
-
-  <div id="sh-home-features">
-   <h3 class="features-title">Our Features <span>⟶</span></h3>
-
-   <div class="feature-grid">
-    <a href="#classes" class="feature-card">
-     <span class="feature-icon">📚</span>
-     <span>
-      <strong>Quick Revision Notes</strong>
-      <small>Explore Classes 6–10</small>
-     </span>
-    </a>
-
-    <a href="#sh-quiz-section" class="feature-card">
-     <span class="feature-icon">🏆</span>
-     <span>
-      <strong>Quiz Battle</strong>
-      <small>Practice and test your knowledge</small>
-     </span>
-    </a>
-
-    <a href="javascript:void(0)" class="feature-card"
-   onclick="window.location.href='ai.html';">
-     <span class="feature-icon">🤖</span>
-     <span>
-      <strong>Study_Hub AI</strong>
-      <small>Your AI learning assistant</small>
-     </span>
-    </a>
-     <a href="science-lab.html" class="feature-card">
-  <span class="feature-icon">🧪</span>
-  <span>
-    <strong>Virtual Science Lab</strong>
-    <small>Explore interactive science simulations</small>
-  </span>
-     </a>
-   </div>
-  </div>
-   
- </div>
-</section>
 
 <script>
 function shHomeSearch() {
@@ -769,6 +664,320 @@ function shHomeSearch() {
    ?.scrollIntoView({behavior:"smooth"});
  }
 }
+  
+<section id="sh-home">
+  <div class="sh-frame">
+
+    <!-- TOP NAVIGATION -->
+    <header class="sh-topbar">
+      <a class="sh-logo" href="#sh-home">
+        <span class="sh-logo-mark">🎓</span>
+        <span>
+          <span class="sh-logo-name">Study_<span>Hub</span></span>
+          <small>Learn • Explore • Grow • Achieve</small>
+        </span>
+      </a>
+
+      <button class="sh-mobile-menu" type="button"
+        onclick="shToggleHomeMenu()" aria-label="Open menu">
+        ☰
+      </button>
+
+      <nav class="sh-nav" id="sh-home-nav">
+        <a class="sh-nav-link active" href="#sh-home">🏠 Home</a>
+
+        <div class="sh-dropdown">
+          <a class="sh-nav-link" href="#classes">📖 Notes ⌄</a>
+          <div class="sh-dropdown-menu">
+            <a href="#classes">Select Class</a>
+            <a href="#sh-smart-search">Search Notes</a>
+          </div>
+        </div>
+
+        <a class="sh-nav-link" href="ai.html">🤖 AI Assistant</a>
+        <a class="sh-nav-link" href="games.html">🎮 Games</a>
+        <a class="sh-nav-link" href="science-lab.html">🧪 Science Lab</a>
+        <a class="sh-nav-link" href="#sh-quiz-section">🏆 Quiz</a>
+
+        <div class="sh-dropdown">
+          <a class="sh-nav-link" href="#sh-dashboard">▦ More ⌄</a>
+          <div class="sh-dropdown-menu">
+            <a href="#sh-dashboard">My Dashboard</a>
+            <a href="#about-us">About Study_Hub</a>
+            <a href="#sh-smart-search">Find Notes</a>
+          </div>
+        </div>
+
+        <button class="sh-theme-btn" type="button"
+          onclick="shToggleHomeTheme()" aria-label="Toggle theme">
+          ☀
+        </button>
+
+        <a class="sh-nav-link login" href="#login">👤 Login</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <div class="sh-hero">
+      <div class="sh-earth"></div>
+
+      <div class="sh-hero-copy">
+        <div class="sh-welcome">Welcome to</div>
+
+        <h1>Study_<span>Hub</span></h1>
+
+        <p class="sh-tagline">
+          Your Ultimate <span>Learning Platform</span>
+        </p>
+
+        <div class="sh-class-pill">
+          Class 6 to 10 • Notes, AI, Games, 3D Lab &amp; More...
+        </div>
+
+        <div class="sh-search">
+          <span class="sh-search-icon">⌕</span>
+          <input id="sh-home-search-input" type="search"
+            placeholder="Search notes, chapters or anything..."
+            aria-label="Search Study Hub">
+          <button type="button" onclick="shHomeSearch()">
+            Search →
+          </button>
+        </div>
+
+        <div class="sh-motto">
+          <span>🚀 Learn Better</span>
+          <span>│</span>
+          <span>⚡ Score Higher</span>
+          <span>│</span>
+          <span>⭐ Dream Bigger</span>
+        </div>
+      </div>
+
+      <!-- ROBOT -->
+      <div class="sh-robot-area">
+        <div class="sh-reactor"></div>
+        <div class="sh-reactor sh-reactor-two"></div>
+        <div class="sh-robot-glow"></div>
+
+        <div class="sh-robot">
+          <div class="sh-robot-head">
+            <div class="sh-robot-ears">
+              <span></span>
+              <span></span>
+            </div>
+
+            <div class="sh-robot-face">
+              <span class="sh-robot-eye"></span>
+              <span class="sh-robot-eye"></span>
+            </div>
+
+            <div class="sh-robot-smile"></div>
+          </div>
+
+          <div class="sh-robot-neck"></div>
+
+          <div class="sh-robot-body">
+            <div class="sh-robot-chest">🎓</div>
+          </div>
+
+          <div class="sh-robot-arm left"></div>
+          <div class="sh-robot-arm right"></div>
+
+          <div class="sh-robot-book">Study_Hub</div>
+
+          <div class="sh-robot-leg left"></div>
+          <div class="sh-robot-leg right"></div>
+        </div>
+
+        <div class="sh-platform"></div>
+
+        <!-- QUICK ACCESS -->
+        <div class="sh-quick-panels">
+          <a href="ai.html" class="sh-quick-panel">
+            <span>🤖</span>
+            <span>AI Study Assistant</span>
+          </a>
+
+          <a href="science-lab.html" class="sh-quick-panel">
+            <span>🧪</span>
+            <span>3D Science Lab</span>
+          </a>
+
+          <a href="#sh-quiz-section" class="sh-quick-panel gold">
+            <span>🏆</span>
+            <span>Quiz Battle</span>
+          </a>
+
+          <a href="games.html" class="sh-quick-panel">
+            <span>🎮</span>
+            <span>Interactive Games</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- CLASS SELECTION + FEATURES -->
+    <div class="sh-main-row">
+
+      <aside class="sh-class-panel">
+        <h2 class="sh-panel-title">
+          <span>⭐</span> Select Your Class
+        </h2>
+
+        <div class="sh-class-buttons">
+          <button class="sh-class-button"
+            data-class="Class 6"
+            onclick="shHomeChooseClass('Class 6')">Class 6</button>
+
+          <button class="sh-class-button"
+            data-class="Class 7"
+            onclick="shHomeChooseClass('Class 7')">Class 7</button>
+
+          <button class="sh-class-button"
+            data-class="Class 8"
+            onclick="shHomeChooseClass('Class 8')">Class 8</button>
+
+          <button class="sh-class-button selected"
+            data-class="Class 9"
+            aria-pressed="true"
+            onclick="shHomeChooseClass('Class 9')">Class 9</button>
+
+          <button class="sh-class-button"
+            data-class="Class 10"
+            onclick="shHomeChooseClass('Class 10')">Class 10</button>
+        </div>
+      </aside>
+
+      <div class="sh-feature-area">
+        <div class="sh-feature-heading">
+          <h2>💎 Our Powerful <span>Features</span></h2>
+          <a href="#sh-dashboard">Explore All →</a>
+        </div>
+
+        <div class="sh-feature-cards">
+
+          <a href="#classes" class="sh-feature-card blue">
+            <span class="sh-feature-icon">📚</span>
+            <strong>Study Notes</strong>
+            <small>Chapter-wise Notes &amp; PDFs</small>
+            <em>Explore →</em>
+          </a>
+
+          <a href="ai.html" class="sh-feature-card purple">
+            <span class="sh-feature-icon">🤖</span>
+            <strong>Study_Hub AI</strong>
+            <small>Ask Doubts Anytime</small>
+            <em>Chat Now →</em>
+          </a>
+
+          <a href="#sh-quiz-section" class="sh-feature-card green">
+            <span class="sh-feature-icon">🎮</span>
+            <strong>Quiz Battle</strong>
+            <small>Test Your Knowledge</small>
+            <em>Play Now →</em>
+          </a>
+
+          <a href="science-lab.html" class="sh-feature-card gold">
+            <span class="sh-feature-icon">🧪</span>
+            <strong>Virtual Science Lab</strong>
+            <small>Explore Science Lab</small>
+            <em>Enter Lab →</em>
+          </a>
+
+          <a href="games.html" class="sh-feature-card pink">
+            <span class="sh-feature-icon">🎮</span>
+            <strong>Fun Games</strong>
+            <small>Learn While Playing</small>
+            <em>Play Now →</em>
+          </a>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM INFORMATION STRIP -->
+    <div class="sh-bottom-strip">
+
+      <a href="#classes" class="sh-bottom-item">
+        <span class="big-icon">🏆</span>
+        <span>
+          <strong>Made for Learners</strong>
+          <small>Classes 6 to 10</small>
+        </span>
+      </a>
+
+      <a href="#sh-dashboard" class="sh-bottom-item">
+        <span class="big-icon">📈</span>
+        <span>
+          <strong>Track Your Progress</strong>
+          <small>Daily study goals</small>
+        </span>
+      </a>
+
+      <a href="#sh-dashboard" class="sh-bottom-item crown">
+        <span class="big-icon">👑</span>
+        <span>
+          <strong>Become a Top Learner</strong>
+          <small>Keep learning every day</small>
+        </span>
+      </a>
+
+      <a href="#sh-quiz-section" class="sh-bottom-item">
+        <span class="big-icon">⚡</span>
+        <span>
+          <strong>Daily Quiz</strong>
+          <small>Practice &amp; Challenges</small>
+        </span>
+      </a>
+
+      <a href="#about-us" class="sh-bottom-item">
+        <span class="big-icon">🚀</span>
+        <span>
+          <strong>Build a Better Future</strong>
+          <small>Learn • Explore • Grow</small>
+        </span>
+      </a>
+
+    </div>
+
+    <div class="sh-footer">
+      ✦ Made with ❤️ for Students • study_hub ✦
+    </div>
+
+  </div>
+</section>
+
+<script>
+function shHomeChooseClass(className) {
+  document.querySelectorAll("#sh-home .sh-class-button")
+    .forEach(button => {
+      const active = button.dataset.class === className;
+      button.classList.toggle("selected", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+
+  document.querySelectorAll("#classes .class-btn")
+    .forEach(button => {
+      if (button.dataset.class === className) {
+        button.click();
+      }
+    });
+
+  document.getElementById("classes")
+    ?.scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function shToggleHomeMenu() {
+  document.getElementById("sh-home-nav")
+    ?.classList.toggle("mobile-open");
+}
+
+function shToggleHomeTheme() {
+  document.getElementById("sh-home")
+    ?.classList.toggle("sh-light");
+}
+</script>
+  
 </script>
  
 
