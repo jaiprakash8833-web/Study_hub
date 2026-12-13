@@ -666,6 +666,10 @@ function shHomeSearch() {
 }
   </script>
   
+<script type="module"
+src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js">
+</script>
+
 <section id="sh-home">
   <div class="sh-frame">
 
@@ -758,9 +762,25 @@ function shHomeSearch() {
       <div class="sh-robot-area">
         <div class="sh-reactor"></div>
         <div class="sh-reactor sh-reactor-two"></div>
-        <div class="sh-robot-glow"></div>
+        
+<div class="sh-robot-glow"></div>
 
-        <div class="sh-robot">
+<model-viewer
+  src="https://cdn.mint.gg/owned-artifacts/69f2eaa9b8e3718049d1e477d599a2e9bc0ebed2221c3cd2c92821850aa2d6f5"
+  alt="Study Hub realistic 3D robot"
+  camera-controls
+  auto-rotate
+  rotation-per-second="12deg"
+  camera-orbit="0deg 75deg 2.5m"
+  camera-target="0m 0.9m 0m"
+  shadow-intensity="1"
+  exposure="1.2"
+  environment-image="neutral"
+  style="width:100%; height:360px; background:transparent; position:relative; z-index:4;">
+</model-viewer>
+
+<div class="sh-robot" style="display:none">
+  
           <div class="sh-robot-head">
             <div class="sh-robot-ears">
               <span></span>
