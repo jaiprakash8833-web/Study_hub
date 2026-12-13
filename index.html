@@ -757,6 +757,19 @@ function shHomeSearch() {
   return;
  }
 
+ if (oldSearch) {
+  oldSearch.value = input.value;
+  oldSearch.dispatchEvent(new Event("input", {bubbles:true}));
+
+  document.getElementById("sh-smart-search")
+   ?.scrollIntoView({behavior:"smooth",block:"center"});
+ } else {
+  document.getElementById("classes")
+   ?.scrollIntoView({behavior:"smooth"});
+ }
+}
+</script>
+ 
 
 <style>
 /* ==========================================
@@ -1824,7 +1837,10 @@ function shHomeSearch() {
   gap:2px;
   padding:5px 2px;
   text-align:center;
-  font-size:9p
+  font-size:9px;
+ }
+}
+</style> 
 <main>
   
 <style>
