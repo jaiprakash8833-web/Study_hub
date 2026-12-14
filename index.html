@@ -2275,6 +2275,161 @@ function shToggleHomeTheme() {
     grid-template-columns:repeat(4,minmax(0,1fr));
   }
 }
+  
+#sh-dashboard {
+  max-width:1200px;
+  margin:30px auto;
+  padding:20px;
+  color:#EAF6FF;
+  font-family:Arial,sans-serif;
+}
+#sh-dashboard * {box-sizing:border-box}
+
+#sh-dashboard .dash-hero {
+  position:relative;
+  overflow:hidden;
+  padding:35px 28px;
+  border:1px solid #00D9FF70;
+  border-radius:24px;
+  background:
+    radial-gradient(circle at 85% 20%,#087BFF55,transparent 35%),
+    linear-gradient(120deg,#061426,#102F50,#071B32);
+  box-shadow:0 15px 40px #0008,0 0 25px #00D9FF18;
+}
+#sh-dashboard .dash-tag {
+  color:#00D9FF;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:3px;
+}
+#sh-dashboard .dash-hero h2 {
+  color:#fff;
+  font-size:clamp(25px,5vw,38px);
+  margin:14px 0;
+}
+#sh-dashboard p {
+  color:#B6C9DA;
+  line-height:1.7;
+}
+#sh-dashboard .dash-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:22px;
+}
+#sh-dashboard button {
+  border:0;
+  border-radius:12px;
+  padding:13px 18px;
+  font-weight:800;
+  cursor:pointer;
+  font-size:14px;
+}
+#sh-dashboard .dash-primary {
+  color:#061426;
+  background:linear-gradient(110deg,#00D9FF,#48E8FF);
+  box-shadow:0 5px 20px #00D9FF35;
+}
+#sh-dashboard .dash-secondary {
+  color:#EAF6FF;
+  background:#173A57;
+  border:1px solid #00D9FF66;
+}
+#sh-dashboard .dash-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+  margin-top:18px;
+}
+#sh-dashboard .dash-stat {
+  min-width:0;
+  padding:20px;
+  border:1px solid #00D9FF40;
+  border-radius:19px;
+  background:linear-gradient(145deg,#102B46,#081B30);
+  box-shadow:0 8px 24px #0005;
+  transition:transform .2s,border-color .2s;
+}
+#sh-dashboard .dash-stat:hover {
+  transform:translateY(-4px);
+  border-color:#00D9FF;
+}
+#sh-dashboard .dash-stat .dash-icon {font-size:27px}
+#sh-dashboard .dash-stat strong {
+  display:block;
+  color:#00D9FF;
+  font-size:25px;
+  margin-top:10px;
+}
+#sh-dashboard .dash-stat span:last-child {
+  display:block;
+  color:#A8BDCC;
+  font-size:13px;
+  margin-top:5px;
+}
+#sh-dashboard .dash-goals {
+  margin-top:20px;
+  padding:23px;
+  border:1px solid #00D9FF55;
+  border-radius:20px;
+  background:linear-gradient(145deg,#0D2035,#08182B);
+  box-shadow:0 8px 25px #0005;
+}
+#sh-dashboard .dash-goals h3 {
+  color:#00D9FF;
+  margin:0 0 8px;
+  font-size:21px;
+}
+#sh-dashboard .dash-progress-bg {
+  height:12px;
+  background:#243D52;
+  border-radius:20px;
+  overflow:hidden;
+  margin:14px 0 18px;
+}
+#sh-dashboard .dash-progress {
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#00BFFF,#00E5FF);
+  border-radius:20px;
+  transition:width .3s;
+}
+#sh-dashboard .dash-goal {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:14px 0;
+  border-bottom:1px solid #294158;
+  color:#EAF6FF;
+  font-size:14px;
+}
+#sh-dashboard .dash-goal input {
+  width:20px;
+  height:20px;
+  accent-color:#00D9FF;
+}
+#sh-dashboard .dash-reset {
+  color:#EAF6FF;
+  background:#173A57;
+  border:1px solid #00D9FF55;
+  margin-top:16px;
+}
+#sh-dashboard .dash-note {
+  font-size:12px;
+  margin-bottom:0;
+}
+@media(min-width:700px) {
+  #sh-dashboard .dash-grid {
+    grid-template-columns:repeat(4,minmax(0,1fr));
+  }
+}
+@media(max-width:480px) {
+  #sh-dashboard {padding:12px}
+  #sh-dashboard .dash-hero {padding:25px 18px}
+  #sh-dashboard .dash-stat {padding:15px}
+  #sh-dashboard .dash-goals {padding:17px}
+  }
+  
 </style>
 
 <section id="sh-dashboard">
