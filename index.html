@@ -2142,458 +2142,507 @@ function shToggleHomeTheme() {
 }
 </style> 
 <main>
-  
-<style>
-#sh-dashboard {
-  max-width:850px;
-  margin:22px auto;
-  padding:18px;
-  color:#EAF6FF;
-}
-#sh-dashboard * {box-sizing:border-box}
-#sh-dashboard .dash-hero {
-  background:linear-gradient(135deg,#102B46,#153D59);
-  border:1px solid #00D9FF66;
-  border-radius:22px;
-  padding:24px 20px;
-  box-shadow:0 0 24px #00D9FF22;
-}
-#sh-dashboard .dash-tag {
-  color:#00D9FF;
-  font-size:12px;
-  font-weight:bold;
-  letter-spacing:2px;
-}
-#sh-dashboard .dash-hero h2 {
-  color:#00D9FF;
-  font-size:27px;
-  margin:12px 0;
-}
-#sh-dashboard p {
-  color:#A8BDCC;
-  line-height:1.6;
-}
-#sh-dashboard .dash-actions {
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  margin-top:20px;
-}
-#sh-dashboard button {
-  border:0;
-  border-radius:12px;
-  padding:13px 17px;
-  font-weight:bold;
-  cursor:pointer;
-  font-size:14px;
-}
-#sh-dashboard .dash-primary {
-  background:#00D9FF;
-  color:#061426;
-}
-#sh-dashboard .dash-secondary {
-  background:#173A57;
-  color:#EAF6FF;
-  border:1px solid #00D9FF66;
-}
-#sh-dashboard .dash-grid {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-  margin-top:16px;
-}
-#sh-dashboard .dash-stat {
-  background:#0D2035;
-  border:1px solid #00D9FF33;
-  border-radius:16px;
-  padding:17px;
-}
-#sh-dashboard .dash-stat .dash-icon {
-  font-size:25px;
-}
-#sh-dashboard .dash-stat strong {
-  display:block;
-  color:#00D9FF;
-  font-size:22px;
-  margin-top:8px;
-}
-#sh-dashboard .dash-stat span:last-child {
-  color:#A8BDCC;
-  font-size:13px;
-}
-#sh-dashboard .dash-goals {
-  margin-top:18px;
-  padding:20px;
-  background:#0D2035;
-  border:1px solid #00D9FF44;
-  border-radius:18px;
-}
-#sh-dashboard .dash-goals h3 {
-  color:#00D9FF;
-  margin:0 0 8px;
-}
-#sh-dashboard .dash-progress-bg {
-  height:10px;
-  background:#243D52;
-  border-radius:20px;
-  overflow:hidden;
-  margin:12px 0 18px;
-}
-#sh-dashboard .dash-progress {
-  height:100%;
-  width:0%;
-  background:linear-gradient(90deg,#00BFFF,#00E5FF);
-  border-radius:20px;
-  transition:width .3s;
-}
-#sh-dashboard .dash-goal {
-  display:flex;
-  align-items:center;
-  gap:10px;
-  padding:12px 0;
-  border-bottom:1px solid #294158;
-  color:#EAF6FF;
-  font-size:14px;
-}
-#sh-dashboard .dash-goal input {
-  width:19px;
-  height:19px;
-  accent-color:#00D9FF;
-}
-#sh-dashboard .dash-reset {
-  background:#173A57;
-  color:#EAF6FF;
-  border:1px solid #00D9FF55;
-  margin-top:15px;
-}
-#sh-dashboard .dash-note {
-  font-size:12px;
-  margin-bottom:0;
-}
-@media(min-width:650px) {
-  #sh-dashboard .dash-grid {
-    grid-template-columns:repeat(4,minmax(0,1fr));
-  }
-}
-  
-#sh-dashboard {
-  max-width:1200px;
-  margin:30px auto;
-  padding:20px;
-  color:#EAF6FF;
-  font-family:Arial,sans-serif;
-}
-#sh-dashboard * {box-sizing:border-box}
 
-#sh-dashboard .dash-hero {
-  position:relative;
-  overflow:hidden;
-  padding:35px 28px;
-  border:1px solid #00D9FF70;
-  border-radius:24px;
+/* =========================================
+   STUDY_HUB — PREMIUM HYBRID DASHBOARD
+   MOBILE FIRST • DESKTOP RESPONSIVE
+========================================= */
+
+#sh-dashboard {
+  width: 100%;
+  max-width: 1450px;
+  margin: 22px auto;
+  padding: 14px;
+  color: #eaf7ff;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+#sh-dashboard * {
+  box-sizing: border-box;
+}
+
+#sh-dashboard .db-shell {
+  display: grid;
+  grid-template-columns: 245px minmax(0, 1fr);
+  min-height: 750px;
+  overflow: hidden;
+  background: #08182b;
+  border: 1px solid #00d9ff35;
+  border-radius: 24px;
+  box-shadow: 0 20px 65px #0008, 0 0 30px #00d9ff12;
+}
+
+/* SIDEBAR */
+
+#sh-dashboard .db-sidebar {
+  padding: 25px 17px;
+  background: linear-gradient(160deg,#102a43,#071525);
+  border-right: 1px solid #00d9ff35;
+  display: flex;
+  flex-direction: column;
+}
+
+#sh-dashboard .db-brand {
+  text-align: center;
+  padding: 8px 0 30px;
+}
+
+#sh-dashboard .db-brand-icon {
+  font-size: 38px;
+  filter: drop-shadow(0 0 12px #00d9ff);
+}
+
+#sh-dashboard .db-brand h2 {
+  margin: 9px 0 5px;
+  font-size: 23px;
+  color: #00d9ff;
+  letter-spacing: 1px;
+}
+
+#sh-dashboard .db-brand p {
+  color: #8faec5;
+  font-size: 11px;
+}
+
+#sh-dashboard .db-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+#sh-dashboard .db-nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 14px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #b7cadb;
+  font-size: 14px;
+  transition: .25s;
+}
+
+#sh-dashboard .db-nav a:hover,
+#sh-dashboard .db-nav a.active {
+  color: #00e5ff;
+  background: linear-gradient(90deg,#00d9ff22,#00d9ff05);
+  border: 1px solid #00d9ff45;
+  box-shadow: 0 0 15px #00d9ff12;
+}
+
+#sh-dashboard .db-sidebar-bottom {
+  margin-top: auto;
+  padding: 18px 8px 5px;
+  color: #8faec5;
+  font-size: 11px;
+  text-align: center;
+}
+
+/* MAIN AREA */
+
+#sh-dashboard .db-main {
+  min-width: 0;
+  padding: 25px;
   background:
-    radial-gradient(circle at 85% 20%,#087BFF55,transparent 35%),
-    linear-gradient(120deg,#061426,#102F50,#071B32);
-  box-shadow:0 15px 40px #0008,0 0 25px #00D9FF18;
+    radial-gradient(ellipse at 85% 5%,#103b5540,transparent 40%),
+    #08182b;
 }
-#sh-dashboard .dash-tag {
-  color:#00D9FF;
-  font-size:12px;
-  font-weight:900;
-  letter-spacing:3px;
+
+#sh-dashboard .db-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 22px;
 }
-#sh-dashboard .dash-hero h2 {
-  color:#fff;
-  font-size:clamp(25px,5vw,38px);
-  margin:14px 0;
+
+#sh-dashboard .db-selects {
+  display: flex;
+  gap: 10px;
 }
-#sh-dashboard p {
-  color:#B6C9DA;
-  line-height:1.7;
+
+#sh-dashboard .db-selects select {
+  background: #102b42;
+  color: white;
+  border: 1px solid #00d9ff45;
+  border-radius: 10px;
+  padding: 11px 14px;
+  outline: none;
 }
-#sh-dashboard .dash-actions {
-  display:flex;
-  flex-wrap:wrap;
-  gap:12px;
-  margin-top:22px;
+
+#sh-dashboard .db-profile {
+  color: #cce5f4;
+  font-size: 13px;
 }
-#sh-dashboard button {
-  border:0;
-  border-radius:12px;
-  padding:13px 18px;
-  font-weight:800;
-  cursor:pointer;
-  font-size:14px;
+
+/* HERO SECTION */
+
+#sh-dashboard .db-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 260px;
+  padding: 32px;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid #00d9ff55;
+  background:
+    radial-gradient(circle at 80% 50%,#00d9ff25,transparent 35%),
+    linear-gradient(120deg,#102e49,#101d39,#17264a);
+  box-shadow: 0 12px 35px #0005;
 }
-#sh-dashboard .dash-primary {
-  color:#061426;
-  background:linear-gradient(110deg,#00D9FF,#48E8FF);
-  box-shadow:0 5px 20px #00D9FF35;
+
+#sh-dashboard .db-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg,transparent,#00d9ff0b,transparent);
+  pointer-events: none;
 }
-#sh-dashboard .dash-secondary {
-  color:#EAF6FF;
-  background:#173A57;
-  border:1px solid #00D9FF66;
+
+#sh-dashboard .db-hero h1 {
+  font-size: clamp(26px,3vw,39px);
+  line-height: 1.2;
+  color: white;
+  margin: 12px 0;
 }
-#sh-dashboard .dash-grid {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:15px;
-  margin-top:18px;
+
+#sh-dashboard .db-hero p {
+  color: #b8d1e4;
+  line-height: 1.7;
+  font-size: 14px;
 }
-#sh-dashboard .dash-stat {
-  min-width:0;
-  padding:20px;
-  border:1px solid #00D9FF40;
-  border-radius:19px;
-  background:linear-gradient(145deg,#102B46,#081B30);
-  box-shadow:0 8px 24px #0005;
-  transition:transform .2s,border-color .2s;
+
+#sh-dashboard .db-motto {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 11px 16px;
+  color: #00e5ff;
+  background: #00d9ff12;
+  border: 1px solid #00d9ff50;
+  border-radius: 30px;
+  font-size: 12px;
 }
-#sh-dashboard .dash-stat:hover {
-  transform:translateY(-4px);
-  border-color:#00D9FF;
+
+#sh-dashboard .db-robot {
+  position: relative;
+  width: 35%;
+  max-width: 270px;
+  min-width: 120px;
+  height: 220px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 18px #00d9ff55);
+  animation: shRobotFloat 4s ease-in-out infinite;
 }
-#sh-dashboard .dash-stat .dash-icon {font-size:27px}
-#sh-dashboard .dash-stat strong {
-  display:block;
-  color:#00D9FF;
-  font-size:25px;
-  margin-top:10px;
+
+@keyframes shRobotFloat {
+  0%,100% {transform: translateY(0)}
+  50% {transform: translateY(-10px)}
 }
-#sh-dashboard .dash-stat span:last-child {
-  display:block;
-  color:#A8BDCC;
-  font-size:13px;
-  margin-top:5px;
+
+/* QUICK SHORTCUTS */
+
+#sh-dashboard .db-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 14px;
+  margin: 22px 0;
 }
-#sh-dashboard .dash-goals {
-  margin-top:20px;
-  padding:23px;
-  border:1px solid #00D9FF55;
-  border-radius:20px;
-  background:linear-gradient(145deg,#0D2035,#08182B);
-  box-shadow:0 8px 25px #0005;
+
+#sh-dashboard .db-shortcut {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 19px 15px;
+  min-width: 0;
+  border: 1px solid #ffffff12;
+  border-radius: 17px;
+  background: linear-gradient(145deg,#132e48,#0c2036);
+  text-decoration: none;
+  color: white;
+  transition: .25s;
 }
-#sh-dashboard .dash-goals h3 {
-  color:#00D9FF;
-  margin:0 0 8px;
-  font-size:21px;
+
+#sh-dashboard .db-shortcut:hover {
+  transform: translateY(-5px);
+  border-color: #00d9ff88;
+  box-shadow: 0 10px 25px #00d9ff18;
 }
-#sh-dashboard .dash-progress-bg {
-  height:12px;
-  background:#243D52;
-  border-radius:20px;
-  overflow:hidden;
-  margin:14px 0 18px;
+
+#sh-dashboard .db-shortcut .ico {
+  font-size: 31px;
 }
-#sh-dashboard .dash-progress {
-  height:100%;
-  width:0%;
-  background:linear-gradient(90deg,#00BFFF,#00E5FF);
-  border-radius:20px;
-  transition:width .3s;
+
+#sh-dashboard .db-shortcut strong {
+  font-size: 14px;
 }
-#sh-dashboard .dash-goal {
-  display:flex;
-  align-items:center;
-  gap:12px;
-  padding:14px 0;
-  border-bottom:1px solid #294158;
-  color:#EAF6FF;
-  font-size:14px;
+
+#sh-dashboard .db-shortcut small {
+  color: #94aec3;
+  font-size: 11px;
 }
-#sh-dashboard .dash-goal input {
-  width:20px;
-  height:20px;
-  accent-color:#00D9FF;
+
+/* CONTENT GRID */
+
+#sh-dashboard .db-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 17px;
 }
-#sh-dashboard .dash-reset {
-  color:#EAF6FF;
-  background:#173A57;
-  border:1px solid #00D9FF55;
-  margin-top:16px;
+
+#sh-dashboard .db-card {
+  min-width: 0;
+  padding: 21px;
+  background: linear-gradient(145deg,#102940,#0b1d31);
+  border: 1px solid #ffffff14;
+  border-radius: 18px;
+  transition: .25s;
 }
-#sh-dashboard .dash-note {
-  font-size:12px;
-  margin-bottom:0;
+
+#sh-dashboard .db-card:hover {
+  border-color: #00d9ff55;
 }
-@media(min-width:700px) {
-  #sh-dashboard .dash-grid {
-    grid-template-columns:repeat(4,minmax(0,1fr));
+
+#sh-dashboard .db-card h3 {
+  color: #e9f8ff;
+  font-size: 18px;
+  margin: 0 0 17px;
+}
+
+/* STATS */
+
+#sh-dashboard .db-stats {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 10px;
+}
+
+#sh-dashboard .db-stat {
+  min-width: 0;
+  padding: 17px 9px;
+  text-align: center;
+  background: #071a2c;
+  border: 1px solid #00d9ff20;
+  border-radius: 13px;
+}
+
+#sh-dashboard .db-stat strong {
+  display: block;
+  color: #00e5ff;
+  font-size: 25px;
+}
+
+#sh-dashboard .db-stat small {
+  color: #9db7c9;
+  font-size: 11px;
+}
+
+/* FOOTER */
+
+#sh-dashboard .db-footer {
+  margin-top: 24px;
+  padding: 15px;
+  text-align: center;
+  color: #7799b2;
+  border-top: 1px solid #00d9ff20;
+  font-size: 12px;
+}
+
+/* TABLET */
+
+@media(max-width:1050px) {
+  #sh-dashboard .db-shell {
+    grid-template-columns: 200px minmax(0,1fr);
+  }
+
+  #sh-dashboard .db-main {
+    padding: 18px;
+  }
+
+  #sh-dashboard .db-shortcuts {
+    grid-template-columns: repeat(2,minmax(0,1fr));
   }
 }
-@media(max-width:480px) {
-  #sh-dashboard {padding:12px}
-  #sh-dashboard .dash-hero {padding:25px 18px}
-  #sh-dashboard .dash-stat {padding:15px}
-  #sh-dashboard .dash-goals {padding:17px}
+
+/* MOBILE */
+
+@media(max-width:850px) {
+  #sh-dashboard {
+    width: 100%;
+    margin: 10px auto;
+    padding: 6px;
   }
+
+  #sh-dashboard .db-shell {
+    display: block;
+    min-height: auto;
+    border-radius: 17px;
+  }
+
+  #sh-dashboard .db-sidebar {
+    padding: 10px;
+    border-right: 0;
+    border-bottom: 1px solid #00d9ff55;
+  }
+
+  #sh-dashboard .db-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 4px 0 12px;
+  }
+
+  #sh-dashboard .db-brand-icon {
+    font-size: 29px;
+  }
+
+  #sh-dashboard .db-brand h2 {
+    font-size: 19px;
+    margin: 0;
+  }
+
+  #sh-dashboard .db-brand p,
+  #sh-dashboard .db-sidebar-bottom {
+    display: none;
+  }
+
+  #sh-dashboard .db-nav {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 7px;
+    padding: 3px 0 8px;
+  }
+
+  #sh-dashboard .db-nav a {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 10px 13px;
+    font-size: 12px;
+  }
+
+  #sh-dashboard .db-main {
+    padding: 12px;
+  }
+
+  #sh-dashboard .db-top {
+    flex-wrap: wrap;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media(max-width:600px) {
+  #sh-dashboard .db-selects {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+
+  #sh-dashboard .db-selects select {
+    width: 100%;
+    min-width: 0;
+    font-size: 12px;
+    padding: 10px 6px;
+  }
+
+  #sh-dashboard .db-profile {
+    width: 100%;
+    font-size: 12px;
+  }
+
+  #sh-dashboard .db-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: auto;
+    padding: 19px;
+    gap: 5px;
+  }
+
+  #sh-dashboard .db-hero h1 {
+    font-size: 27px;
+  }
+
+  #sh-dashboard .db-hero p {
+    font-size: 13px;
+  }
+
+  #sh-dashboard .db-motto {
+    font-size: 11px;
+    padding: 9px 11px;
+  }
+
+  #sh-dashboard .db-robot {
+    width: 100%;
+    height: 160px;
+    max-width: 210px;
+    align-self: center;
+  }
+
+  #sh-dashboard .db-shortcuts {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 9px;
+    margin: 13px 0;
+  }
+
+  #sh-dashboard .db-shortcut {
+    padding: 13px 9px;
+    border-radius: 13px;
+  }
+
+  #sh-dashboard .db-shortcut .ico {
+    font-size: 25px;
+  }
+
+  #sh-dashboard .db-shortcut strong {
+    font-size: 12px;
+  }
+
+  #sh-dashboard .db-shortcut small {
+    font-size: 10px;
+  }
+
+  #sh-dashboard .db-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  #sh-dashboard .db-card {
+    padding: 15px;
+  }
+
+  #sh-dashboard .db-card h3 {
+    font-size: 16px;
+  }
+
+  #sh-dashboard .db-stats {
+    gap: 5px;
+  }
+
+  #sh-dashboard .db-stat {
+    padding: 11px 3px;
+  }
+
+  #sh-dashboard .db-stat strong {
+    font-size: 19px;
+  }
+
+  #sh-dashboard .db-stat small {
+    font-size: 10px;
+  }
+
+  #sh-dashboard .db-footer {
+    font-size: 11px;
+  }
+}
   
-</style>
 
-<section id="sh-dashboard">
 
-  <div class="dash-hero">
-    <div class="dash-tag">YOUR LEARNING SPACE</div>
-    <h2>Welcome to Study_Hub! 👋</h2>
-    <p>
-      Learn something new every day.
-      Keep practising and move one step closer to your goals.
-    </p>
-
-    <div class="dash-actions">
-      <button class="dash-primary"
-        onclick="shDashboardGo('classes')">
-        📚 Explore Notes →
-      </button>
-
-      <button class="dash-secondary"
-        onclick="shDashboardGo('sh-quiz-section')">
-        ⚡ Quiz Battle
-      </button>
-    </div>
-  </div>
-
-  <div class="dash-grid">
-
-    <div class="dash-stat">
-      <span class="dash-icon">🎓</span>
-      <strong>6–10</strong>
-      <span>Classes Available</span>
-    </div>
-
-    <div class="dash-stat">
-      <span class="dash-icon">📚</span>
-      <strong>05</strong>
-      <span>Subjects</span>
-    </div>
-
-    <div class="dash-stat">
-      <span class="dash-icon">📝</span>
-      <strong>Notes</strong>
-      <span>Quick Revision</span>
-    </div>
-
-    <div class="dash-stat">
-      <span class="dash-icon">🏆</span>
-      <strong>Quiz</strong>
-      <span>Practice & Learn</span>
-    </div>
-
-  </div>
-
-  <div class="dash-goals">
-    <h3>🎯 Today's Study Goals</h3>
-    <p id="sh-goal-count">0 of 3 completed</p>
-
-    <div class="dash-progress-bg">
-      <div class="dash-progress" id="sh-goal-progress"></div>
-    </div>
-
-    <label class="dash-goal">
-      <input type="checkbox" class="sh-goal-check"
-        onchange="shUpdateDashboardGoals()">
-      <span>📖 Revise one chapter</span>
-    </label>
-
-    <label class="dash-goal">
-      <input type="checkbox" class="sh-goal-check"
-        onchange="shUpdateDashboardGoals()">
-      <span>✍️ Learn important questions</span>
-    </label>
-
-    <label class="dash-goal">
-      <input type="checkbox" class="sh-goal-check"
-        onchange="shUpdateDashboardGoals()">
-      <span>⚡ Attempt a Quiz</span>
-    </label>
-
-    <button class="dash-reset"
-      onclick="shResetDashboardGoals()">
-      Reset Goals ↻
-    </button>
-
-    <p class="dash-note">
-      Your goals are saved on this device and browser.
-    </p>
-  </div>
-
-</section>
-
-<script>
-function shDashboardGo(id) {
-  const target = document.getElementById(id);
-  if (target) {
-    target.scrollIntoView({
-      behavior:"smooth",
-      block:"start"
-    });
-  }
-}
-
-function shUpdateDashboardGoals() {
-  const checks = document.querySelectorAll(
-    "#sh-dashboard .sh-goal-check"
-  );
-
-  let completed = 0;
-  const values = [];
-
-  checks.forEach(check => {
-    values.push(check.checked);
-    if (check.checked) completed++;
-  });
-
-  document.getElementById("sh-goal-count").textContent =
-    completed + " of 3 completed";
-
-  document.getElementById("sh-goal-progress").style.width =
-    (completed / 3 * 100) + "%";
-
-  try {
-    localStorage.setItem(
-      "study_hub_dashboard_goals_v1",
-      JSON.stringify(values)
-    );
-  } catch(error) {
-    console.log("Goal saving is unavailable.");
-  }
-}
-
-function shResetDashboardGoals() {
-  document.querySelectorAll(
-    "#sh-dashboard .sh-goal-check"
-  ).forEach(check => {
-    check.checked = false;
-  });
-
-  shUpdateDashboardGoals();
-}
-
-(function loadStudyHubGoals() {
-  let saved = [];
-
-  try {
-    const data = JSON.parse(
-      localStorage.getItem("study_hub_dashboard_goals_v1") || "[]"
-    );
-
-    if (Array.isArray(data)) saved = data;
-  } catch(error) {
-    saved = [];
-  }
-
-  document.querySelectorAll(
-    "#sh-dashboard .sh-goal-check"
-  ).forEach((check,index) => {
-    check.checked = saved[index] === true;
-  });
-
-  shUpdateDashboardGoals();
-})();
-  </script>
- 
+  
 <style>
 #sh-smart-search {
   max-width:850px;
