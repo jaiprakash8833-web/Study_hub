@@ -307,6 +307,9 @@ box-shadow:0 0 30px #00D9FF;
   transform:scale(1.05);
   box-shadow:0 0 30px #00D9FF;
                }
+
+/* CHAPTER-FIRST NOTES LIBRARY */
+.sh-chapter-list{display:grid;gap:13px;margin:18px 0 8px}.sh-chapter-link{display:flex;align-items:center;gap:13px;padding:16px;background:linear-gradient(135deg,#102a43,#0b1d31);border:1px solid #00d9ff66;border-radius:15px;color:#eaf6ff;text-decoration:none;box-shadow:0 7px 20px #0003;transition:transform .2s,border-color .2s}.sh-chapter-link:hover{transform:translateY(-2px);border-color:#00d9ff}.sh-chapter-number{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:12px;background:#00d9ff;color:#061426;font-size:19px;font-weight:900}.sh-chapter-info{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}.sh-chapter-info strong{font-size:16px;line-height:1.35}.sh-chapter-info small,.sh-chapter-empty span{color:#91aabd;font-size:12px}.sh-chapter-arrow{color:#00d9ff;font-weight:800;font-size:11px;white-space:nowrap}.sh-chapter-empty{padding:20px;border:1px dashed #00d9ff77;border-radius:15px;background:#0d2035}.sh-chapter-empty strong{color:#00d9ff;font-size:18px}.sh-chapter-empty p{color:#b8c9d8;line-height:1.6}@media(max-width:480px){.sh-chapter-link{padding:13px 11px;gap:10px}.sh-chapter-info strong{font-size:14px}.sh-chapter-arrow{font-size:10px}}
 </style>
 </head>
 
@@ -3057,193 +3060,49 @@ function shToggleHomeTheme() {
 </main>
 
 <script>
-const data={
-"Class 6":{
-"Science":[["Living and Non-living Things","Living things grow, need food, respire and reproduce. Non-living things do not perform life processes."],["Materials Around Us","Materials are substances used to make objects. They can be grouped by properties such as hardness, transparency and solubility."]],
-"Mathematics":[["Whole Numbers","Whole numbers are 0 and all natural numbers: 0, 1, 2, 3, ..."],["Factors and Multiples","A factor divides a number exactly. A multiple is obtained by multiplying a number by a whole number."]],
-"English":[["Nouns","A noun is the name of a person, place, animal or thing."],["Verbs","A verb tells us about an action or state."]],
-"Hindi":[["संज्ञा","किसी व्यक्ति, वस्तु, स्थान या भाव के नाम को संज्ञा कहते हैं।"]],
-"SST":[["Our Earth","The Earth is the third planet from the Sun and has land, water and air."]]},
-"Class 7":{
-"Science":[["Nutrition in Plants","Green plants prepare food by photosynthesis using sunlight, water and carbon dioxide."],["Heat","Heat flows from a hotter object to a colder object."]],
-"Mathematics":[["Integers","Integers include negative numbers, zero and positive numbers."],["Fractions","A fraction represents part of a whole and has a numerator and denominator."]],
-"English":[["Adjectives","An adjective describes a noun or pronoun."],["Adverbs","An adverb adds information about a verb, adjective or another adverb."]],
-"Hindi":[["विशेषण","जो शब्द संज्ञा या सर्वनाम की विशेषता बताते हैं, वे विशेषण कहलाते हैं।"]],
-"SST":[["Environment","The environment includes natural and human-made surroundings."]]},
-"Class 8":{
-"Science":[["Crop Production","Agricultural practices include preparation of soil, sowing, irrigation, weeding and harvesting."],["Force and Pressure","A force is a push or pull. Pressure is force per unit area."]],
-"Mathematics":[["Rational Numbers","A rational number can be written as p/q, where p and q are integers and q is not zero."],["Linear Equations","A linear equation in one variable has the variable raised to power one."]],
-"English":[["Tenses","Tense tells the time of an action: present, past or future."],["Voice","Voice shows whether the subject performs or receives an action."]],
-"Hindi":[["उपसर्ग","जो शब्दांश किसी शब्द के पहले जुड़कर उसका अर्थ बदल देते हैं, उपसर्ग कहलाते हैं।"]],
-"SST":[["The Constitution","The Constitution is the supreme law that explains how a country is governed."]]},
-"Class 9":{
-"Science":[["Matter in Our Surroundings","Matter has mass and occupies space. It commonly exists as solid, liquid and gas."],["Atoms and Molecules","Atoms are the basic units of elements. Molecules are made of two or more atoms chemically bonded."]],
-"Mathematics":[["Number Systems","Real numbers include rational and irrational numbers. Rational numbers can be written as p/q, q ≠ 0."],["Polynomials","A polynomial is an algebraic expression with variables having non-negative integer powers."],["Coordinate Geometry","A point in a plane is represented by an ordered pair (x, y)."],["Linear Equations in Two Variables","An equation of the form ax + by + c = 0 is a linear equation in two variables."]],
-"English":[["Parts of Speech","Words are grouped by their work in a sentence, such as noun, pronoun, verb, adjective and adverb."],["Tenses","Tenses show when an action happens: present, past or future."]],
-"Hindi":[["उपसर्ग और प्रत्यय","शब्द के पहले जुड़ने वाला अंश उपसर्ग और अंत में जुड़ने वाला अंश प्रत्यय कहलाता है।"]],
-"SST":[
-  ["Chapter 1: Understanding Social Science",
-   '<a href="Study_Hub_Class_9_SST_Chapter_1.pdf" target="_blank">📖 Open PDF</a>'],  ["Chapter 2: Shaping of the Earth's Surface",
-   '<a href="chapter2.html" target="_blank">🌍 Open Detailed Notes</a>'],
-  ["Democracy",
-   "Democracy is a form of government in which people choose their representatives."],
-  ["The Constitution",
-   "A constitution sets out the basic rules, rights and structure of government."]
-]},
-"Class 10":{
-"Science":[["Chemical Reactions","A chemical reaction changes one or more substances into new substances."],["Life Processes","Nutrition, respiration, transportation and excretion are important life processes."]],
-"Mathematics":[["Real Numbers","The Fundamental Theorem of Arithmetic states that every composite number has a unique prime factorisation."],["Quadratic Equations","A quadratic equation has the form ax² + bx + c = 0, where a ≠ 0."]],
-"English":[["Reported Speech","Reported speech tells what someone said without quoting the exact words."],["Subject-Verb Agreement","The verb must agree with its subject in number and person."]],
-"Hindi":[["समास","दो या दो से अधिक शब्दों के मेल से बने संक्षिप्त शब्द को समास कहते हैं।"]],
-"SST":[["Power Sharing","Power sharing distributes power among different organs and levels of government."]]}
+const chapterLibrary = {
+ "Class 6": {
+  "Science":[{title:"Chapter 1: The Wonderful World of Science",url:"notes/class-6/science/chapter-1.html",kind:"Complete Chapter Notes"}],
+  "Mathematics":[],"English":[],"Hindi":[],"SST":[]
+ },
+ "Class 7":{"Science":[],"Mathematics":[],"English":[],"Hindi":[],"SST":[]},
+ "Class 8":{"Science":[],"Mathematics":[],"English":[],"Hindi":[],"SST":[]},
+ "Class 9":{
+  "Science":[
+   {title:"Chapter: The Fundamental Unit of Life",url:"Study_Hub_Cell_Notes_HTML.html",kind:"Complete Detailed Notes"},
+   {title:"Cell – Quick Revision",url:"Study_Hub_Cell_Quick_Revision.html",kind:"Quick Revision"},
+   {title:"Reproduction – How Life Continues",url:"Reproduction_Quick_Revision.html",kind:"Quick Revision"}
+  ],
+  "Mathematics":[],"English":[],"Hindi":[],
+  "SST":[
+   {title:"Chapter 1: Understanding Social Science",url:"Study_Hub_Class_9_SST_Chapter_1.pdf",kind:"PDF Notes"},
+   {title:"Chapter 2: Shaping of the Earth's Surface",url:"chapter2.html",kind:"Detailed Notes"},
+   {title:"Class 9 SST Revision",url:"CWIX932219868%20(1).pdf",kind:"PDF Revision"}
+  ]
+ },
+ "Class 10":{"Science":[],"Mathematics":[],"English":[],"Hindi":[],"SST":[]}
 };
 let currentClass="Class 9",currentSubject="Science";
 const classes=document.getElementById("classes"),subjects=document.getElementById("subjects");
 function render(){
-classes.innerHTML=Object.keys(data).map(c=>`<button class="class-btn ${c===currentClass?'active':''}" data-class="${c}">${c}</button>`).join("");
-classes.querySelectorAll("button").forEach(b=>b.onclick=()=>{currentClass=b.dataset.class;render()});
-const names=Object.keys(data[currentClass]);
-if(!names.includes(currentSubject))currentSubject=names[0];
-subjects.innerHTML=names.map(s=>`<button class="subject-btn ${s===currentSubject?'active':''}" data-subject="${s}">${s}</button>`).join("");
-subjects.querySelectorAll("button").forEach(b=>b.onclick=()=>{currentSubject=b.dataset.subject;render()});
-document.getElementById("heading").textContent=currentSubject+" • "+currentClass;
-document.getElementById("intro").textContent="Quick revision notes. More chapters can be added as the app grows.";
-document.getElementById("notes").innerHTML=data[currentClass][currentSubject].map(([t,n])=>`<div class="topic"><strong>${t}</strong>${n}</div>`).join("");if(currentClass==="Class 9" && currentSubject==="SST"){
-document.getElementById("notes").innerHTML += `
-<div class="topic">
-<strong>Class 9 SST PDF</strong>
-<a href="CWIX932219868%20(1).pdf" target="_blank">
-<button>Open PDF</button>
-</a>
-</div>`;
-  }
-  if(currentClass==="Class 9" && currentSubject==="Science"){
-document.getElementById("notes").innerHTML += `
-<div class="topic">
-<strong>Chapter: The Fundamental Unit of Life</strong>
-<p>The cell is the basic structural and functional unit of life.</p>
-<a href="Study_Hub_Cell_Notes_HTML.html" target="_blank">
-<button>📖 Open Complete Notes</button>
-</a>
-<a href="Study_Hub_Cell_Quick_Revision.html" target="_blank">
-<button>⚡ Quick Revision</button>
-</a>
-</div>
-`;
-  if(currentClass==="Class 9" && currentSubject==="Science"){
-document.getElementById("notes").innerHTML += `
-<div class="topic">
-<strong>Chapter: Reproduction – How Life Continues</strong>
-<p>Class 9 Science • Quick Revision Notes</p>
-
-<a href="Reproduction_Quick_Revision.html" target="_blank">
-<button>⚡ Quick Revision</button>
-</a>
-
-</div>
-`;
-  }
-  }
-  
-if(currentClass==="Class 9" && currentSubject==="Science"){
-document.getElementById("notes").innerHTML += `
-
-<div class="topic">
-
-<h2>⚡ Quick Revision: Tissues in Action</h2>
-
-<h3>1. What Are Tissues?</h3>
-<p>A tissue is a group of similar cells that work together to perform a specific function.</p>
-
-<h3>2. Plant Tissues</h3>
-<ul>
-<li><b>Meristematic Tissue:</b> Helps in plant growth.</li>
-<li><b>Permanent Tissue:</b> Mature cells that perform specific functions.</li>
-</ul>
-
-<h3>3. Types of Meristematic Tissue</h3>
-<ul>
-<li><b>Apical:</b> Increases length.</li>
-<li><b>Intercalary:</b> Helps in lengthwise growth and regrowth.</li>
-<li><b>Lateral:</b> Increases thickness.</li>
-</ul>
-
-<h3>4. Simple Permanent Tissues</h3>
-<ul>
-<li><b>Parenchyma:</b> Stores food and performs photosynthesis.</li>
-<li><b>Collenchyma:</b> Provides flexible support.</li>
-<li><b>Sclerenchyma:</b> Provides strength and rigidity.</li>
-</ul>
-
-<h3>5. Complex Plant Tissues</h3>
-<ul>
-<li><b>Xylem:</b> Transports water and minerals.</li>
-<li><b>Phloem:</b> Transports prepared food.</li>
-</ul>
-
-<h3>6. Four Types of Animal Tissues</h3>
-<ul>
-<li>Epithelial Tissue</li>
-<li>Connective Tissue</li>
-<li>Muscular Tissue</li>
-<li>Nervous Tissue</li>
-</ul>
-
-<h3>7. Epithelial Tissue</h3>
-<p>Covers body surfaces and lines internal organs.</p>
-<ul>
-<li>Squamous: Thin and flat cells.</li>
-<li>Stratified Squamous: Protection.</li>
-<li>Cuboidal: Secretion and absorption.</li>
-<li>Columnar: Absorption and secretion.</li>
-<li>Ciliated: Moves substances.</li>
-</ul>
-
-<h3>8. Connective Tissue</h3>
-<ul>
-<li><b>Blood:</b> Transport.</li>
-<li><b>Bone:</b> Support and protection.</li>
-<li><b>Cartilage:</b> Flexible support.</li>
-<li><b>Areolar:</b> Fills spaces.</li>
-<li><b>Adipose:</b> Stores fat.</li>
-<li><b>Tendon:</b> Muscle to bone.</li>
-<li><b>Ligament:</b> Bone to bone.</li>
-</ul>
-
-<h3>9. Muscular Tissue</h3>
-<ul>
-<li><b>Striated:</b> Voluntary movement.</li>
-<li><b>Smooth:</b> Involuntary movement.</li>
-<li><b>Cardiac:</b> Found only in the heart.</li>
-</ul>
-
-<h3>10. Nervous Tissue</h3>
-<p>Receives and transmits information through nerve impulses.</p>
-<p><b>Neuron:</b> Basic structural and functional unit of nervous tissue.</p>
-
-<h3>11. Important Differences</h3>
-<p><b>Xylem:</b> Water and minerals.</p>
-<p><b>Phloem:</b> Food transport.</p>
-<p><b>Tendon:</b> Muscle to bone.</p>
-<p><b>Ligament:</b> Bone to bone.</p>
-<p><b>Voluntary:</b> Under conscious control.</p>
-<p><b>Involuntary:</b> Not under conscious control.</p>
-
-<h3>12. Exam Revision Points</h3>
-<ul>
-<li>Learn tissue structure, location and function.</li>
-<li>Practise labelled diagrams of a neuron and muscles.</li>
-<li>Remember: Structure is related to function.</li>
-</ul>
-
-<p><b>Study_Hub | Quick Revision</b></p>
-
-</div>
-`;
-  }
-  }
+ classes.innerHTML=Object.keys(chapterLibrary).map(c=>`<button class="class-btn ${c===currentClass?'active':''}" data-class="${c}">${c}</button>`).join("");
+ classes.querySelectorAll("button").forEach(b=>b.onclick=()=>{currentClass=b.dataset.class;render()});
+ const names=Object.keys(chapterLibrary[currentClass]);
+ if(!names.includes(currentSubject))currentSubject=names[0];
+ subjects.innerHTML=names.map(s=>`<button class="subject-btn ${s===currentSubject?'active':''}" data-subject="${s}">${s}</button>`).join("");
+ subjects.querySelectorAll("button").forEach(b=>b.onclick=()=>{currentSubject=b.dataset.subject;render()});
+ document.getElementById("heading").textContent=currentSubject+" • "+currentClass;
+ document.getElementById("intro").textContent="Select a chapter to open its complete notes. Each chapter opens on a separate study page.";
+ const chapters=chapterLibrary[currentClass][currentSubject];
+ const notes=document.getElementById("notes");
+ if(!chapters.length){
+  notes.innerHTML=`<div class="topic sh-chapter-empty"><strong>${currentSubject} • ${currentClass}</strong><p>Detailed chapter-wise notes are being prepared for this subject. This section will show chapter titles first, and each chapter will open its own complete notes page.</p><span>Chapter notes coming soon</span></div>`;
+ }else{
+  notes.innerHTML=`<div class="sh-chapter-list">${chapters.map((ch,i)=>`<a class="sh-chapter-link" href="${ch.url}" target="_blank" rel="noopener"><span class="sh-chapter-number">${i+1}</span><span class="sh-chapter-info"><strong>${ch.title}</strong><small>${ch.kind}</small></span><span class="sh-chapter-arrow">OPEN ↗</span></a>`).join("")}</div>`;
+ }
+}
 render();
-  </script>
+</script>
 
 <section id="about-us" style="text-align:center;padding:30px 18px;background:linear-gradient(135deg,#102b46,#153d59);border:1px solid #00D9FF55;border-radius:20px;margin:20px;color:#EAF6FF;">
 
