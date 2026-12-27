@@ -69,7 +69,7 @@ h1{font-size:clamp(20px,2.4vw,29px);margin:7px 0 4px;letter-spacing:-.7px}
 .panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
 .panelhead b{font-size:12px}.panelhead a{font-size:10px;color:#62baff;text-decoration:none}
 .apps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 7px}
-.appicon{display:flex;flex-direction:column;align-items:center;gap:6px;color:#9db4c8;font-size:10px}
+.appicon{display:flex;flex-direction:column;align-items:center;gap:6px;color:#9db4c8;font-size:10px}.appaction{width:100%;border:0;background:transparent;font:inherit;cursor:pointer;padding:2px 0}.appaction:hover{color:#fff}.appaction:hover i{border-color:#45bfff;background:#17436a}
 .appicon i{font-style:normal;width:34px;height:34px;border-radius:10px;background:#112d49;border:1px solid #285071;display:grid;place-items:center;font-size:17px}
 .task{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid #183149;font-size:11px;color:#b6cadd}
 .task:last-child{border:0;padding-bottom:0}
@@ -86,6 +86,7 @@ h1{font-size:clamp(20px,2.4vw,29px);margin:7px 0 4px;letter-spacing:-.7px}
 @media(max-width:1050px){.app{grid-template-columns:185px minmax(300px,1fr)}.right{grid-column:2;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.right .panel:last-child{grid-column:1/-1}.sidebar{grid-row:1/3}}
 @media(max-width:700px){.app{display:flex;flex-direction:column;padding:9px;gap:9px}.sidebar{min-height:0;padding:11px 12px;border-radius:15px}.brand{padding:2px 5px 10px}.sidebar .navlabel,.sidebottom{display:none}.navlist{display:flex;overflow-x:auto;gap:5px}.nav{width:auto;white-space:nowrap;padding:9px 10px;font-size:11px;margin:0}.nav .ico{font-size:14px}.main{min-height:680px;padding:16px;border-radius:15px}.topbar{align-items:flex-start}.topright{display:none}.hero{min-height:320px}.robot-wrap{width:180px;height:180px}.robot{transform:scale(.88)}.orbit{inset:2px}.right{display:grid;grid-template-columns:1fr;gap:9px;padding:11px;border-radius:15px}.right .panel:last-child{grid-column:auto} .messages{height:240px;max-height:42vh;min-height:200px}.hero h2{font-size:20px}}
 @media(min-width:701px) and (max-height:760px){.hero{min-height:270px}.robot-wrap{width:165px;height:165px}.robot{transform:scale(.82)}.messages{height:125px}}
+ .modal-backdrop{position:fixed;inset:0;z-index:20;background:#020812cc;display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.open{display:flex}.modal{width:min(430px,100%);background:#0b2034;border:1px solid #3473a0;border-radius:16px;padding:18px;box-shadow:0 15px 60px #0009}.modal h3{margin:0 0 8px}.modal p{color:#a9bed0;font-size:13px;line-height:1.5}.modal-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.modal button{border:1px solid #315d7d;background:#123453;color:white;padding:9px 12px;border-radius:9px;cursor:pointer}.modal button.primary{background:#267cff;border-color:#267cff}.modal button.danger{background:#7e2637;border-color:#a53b50}.modal-close{float:right}
 </style>
 </head>
 <body>
@@ -94,19 +95,19 @@ h1{font-size:clamp(20px,2.4vw,29px);margin:7px 0 4px;letter-spacing:-.7px}
     <div class="brand"><div class="brandmark">✦</div><div>Study_Hub AI<small>YOUR LEARNING PARTNER</small></div></div>
     <div class="navlabel">WORKSPACE</div>
     <div class="navlist">
-      <button class="nav active"><span class="ico">◉</span> Chat</button>
-      <button class="nav" onclick="document.querySelector('.topbar').scrollIntoView({behavior:'smooth'});"><span class="ico">▦</span> Dashboard</button>
-      <button class="nav" onclick="document.querySelectorAll('.task')[0].scrollIntoView({behavior:'smooth'});"><span class="ico">✓</span> Tasks</button>
-      <button class="nav" onclick="document.getElementById('calendarSection').scrollIntoView({behavior:'smooth'});"><span class="ico">▣</span> Calendar</button>
-      <button class="nav" onclick="showNotice('Open Study_Hub Notes from your main website.')"><span class="ico">▤</span> Notes</button>
-      <button class="nav" onclick="showNotice('More integrations will be added later.')"><span class="ico">⌘</span> Integrations</button>
-      <button class="nav" onclick="showNotice('Settings are coming soon.')"><span class="ico">⚙</span> Settings</button>
+      <button class="nav active" onclick="goToSection('chatSection',this)"><span class="ico">◉</span> Chat</button>
+      <button class="nav" onclick="goToSection('dashboardSection',this)"><span class="ico">▦</span> Dashboard</button>
+      <button class="nav" onclick="goToSection('tasksSection',this)"><span class="ico">✓</span> Tasks</button>
+      <button class="nav" onclick="goToSection('calendarSection',this)"><span class="ico">▣</span> Calendar</button>
+      <button class="nav" onclick="openStudyNotes(this)"><span class="ico">▤</span> Notes</button>
+      <button class="nav" onclick="showIntegrations(this)"><span class="ico">⌘</span> Integrations</button>
+      <button class="nav" onclick="showSettings(this)"><span class="ico">⚙</span> Settings</button>
     </div>
     <div class="sidebottom"><div class="status"><span class="dot"></span> AI service connected</div><div class="profile"><div class="avatar">S</div><div>Study_Hub Student<small>Learning account</small></div></div></div>
   </aside>
 
   <main class="main">
-    <div class="topbar">
+    <div class="topbar" id="dashboardSection">
       <div><div class="eyebrow">✦ YOUR PERSONAL AI ASSISTANT</div><h1>Welcome back, <span style="color:#65bfff">Learner!</span> 👋</h1><p class="sub">Your next big idea starts with a question.</p></div>
       <div class="topright"><span class="pill">● GROQ AI</span><span class="pill">CLASS 6–10</span></div>
     </div>
@@ -125,7 +126,7 @@ h1{font-size:clamp(20px,2.4vw,29px);margin:7px 0 4px;letter-spacing:-.7px}
       </div>
     </section>
 
-    <section class="chat">
+    <section class="chat" id="chatSection">
       <div class="messages" id="messages" aria-live="polite">
         <div class="msg ai">🤖 Hi! I'm ready to help you study. What would you like to learn today?</div>
       </div>
@@ -138,11 +139,11 @@ h1{font-size:clamp(20px,2.4vw,29px);margin:7px 0 4px;letter-spacing:-.7px}
   </main>
 
   <aside class="right">
-    <section class="panel">
-      <div class="panelhead"><b>Integrations</b><a href="#" onclick="showNotice('Integrations will be available in a future update.');return false">View all</a></div>
+    <section class="panel" id="integrationsSection">
+      <div class="panelhead"><b>Integrations</b><a href="#" onclick="showIntegrations();return false">View all</a></div>
       <div class="apps">
-        <div class="appicon"><i>📚</i>Study Notes</div><div class="appicon"><i>📝</i>Quizzes</div><div class="appicon"><i>📅</i>Planner</div>
-        <div class="appicon"><i>🌐</i>Web</div><div class="appicon"><i>💡</i>Ideas</div><div class="appicon"><i>＋</i>Add New</div>
+        <button type="button" class="appicon appaction" onclick="openStudyNotes()"><i>📚</i>Study Notes</button><button type="button" class="appicon appaction" onclick="usePrompt('Create 5 practice quiz questions for my current class.')"><i>📝</i>Quizzes</button><button type="button" class="appicon appaction" onclick="goToSection('calendarSection')"><i>📅</i>Planner</button>
+        <button type="button" class="appicon appaction" onclick="usePrompt('Help me understand this topic with reliable learning resources: ')"><i>🌐</i>Web help</button><button type="button" class="appicon appaction" onclick="usePrompt('Give me 10 creative ideas to make my study session interesting.')"><i>💡</i>Ideas</button><button type="button" class="appicon appaction" onclick="addPlannerShortcut()"><i>＋</i>Add task</button>
       </div>
     </section>
     <section class="panel" id="calendarSection">
@@ -167,8 +168,8 @@ h1{font-size:clamp(20px,2.4vw,29px);margin:7px 0 4px;letter-spacing:-.7px}
 
   <div id="calendarTaskList" style="margin-top:14px;"></div>
     </section>
-    <section class="panel">
-      <div class="panelhead"><b>Today's Study Tasks</b><a href="#" onclick="showNotice('Tick the boxes to track your study tasks.');return false">My tasks</a></div>
+    <section class="panel" id="tasksSection">
+      <div class="panelhead"><b>Today's Study Tasks</b><a href="#" onclick="goToSection('tasksSection');return false">My tasks</a></div>
       <label class="task"><input type="checkbox"> Revise Science chapter <time>20 min</time></label>
       <label class="task"><input type="checkbox"> Practice Mathematics <time>30 min</time></label>
       <label class="task"><input type="checkbox"> Read English lesson <time>15 min</time></label>
@@ -176,10 +177,11 @@ h1{font-size:clamp(20px,2.4vw,29px);margin:7px 0 4px;letter-spacing:-.7px}
     </section>
     <section class="panel">
       <div class="panelhead"><b>Learning Progress</b><span class="pill">This week</span></div>
-      <div class="productivity"><div class="ring"><strong>87%</strong></div><div class="stats"><div>Study goal<b>On your way</b></div><div>Daily focus<b>Keep it up!</b></div><div>Completed tasks<b id="completedCount">0 tasks</b></div></div></div>
+      <div class="productivity"><div class="ring" id="progressRing"><strong id="progressPercent">0%</strong></div><div class="stats"><div>Study goal<b>On your way</b></div><div>Daily focus<b>Keep it up!</b></div><div>Completed tasks<b id="completedCount">0 tasks</b></div></div></div>
     </section>
   </aside>
 </div>
+<div class="modal-backdrop" id="actionModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="if(event.target===this)closeModal()"><div class="modal"><button class="modal-close" onclick="closeModal()" aria-label="Close">✕</button><h3 id="modalTitle">Study_Hub</h3><div id="modalBody"></div><div class="modal-actions" id="modalActions"></div></div></div>
 <script>
 const form=document.getElementById('chatForm');
 const input=document.getElementById('chatInput');
@@ -196,6 +198,52 @@ function addMessage(text,kind){
 }
 function usePrompt(text){input.value=text;input.focus();form.requestSubmit();}
 function showNotice(text){addMessage(text,'ai');}
+function goToSection(id,button){
+  const target=document.getElementById(id);
+  if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
+  if(button){document.querySelectorAll('.nav').forEach(item=>item.classList.remove('active'));button.classList.add('active');}
+}
+function openStudyNotes(button){
+  if(button){document.querySelectorAll('.nav').forEach(item=>item.classList.remove('active'));button.classList.add('active');}
+  window.open('https://jaiprakash8833-web.github.io/Study_hub/','_blank','noopener');
+}
+function openModal(title,body,actions){
+  document.getElementById('modalTitle').textContent=title;
+  document.getElementById('modalBody').textContent=body;
+  const holder=document.getElementById('modalActions');holder.innerHTML='';
+  actions.forEach(action=>{const b=document.createElement('button');b.textContent=action.label;b.className=action.className||'';b.onclick=action.run;holder.appendChild(b);});
+  document.getElementById('actionModal').classList.add('open');
+}
+function closeModal(){document.getElementById('actionModal').classList.remove('open');}
+function showIntegrations(button){
+  if(button){document.querySelectorAll('.nav').forEach(item=>item.classList.remove('active'));button.classList.add('active');}
+  openModal('Study_Hub tools','Study Notes opens your website. Quizzes and Ideas send a prompt to AI. Planner opens your study calendar.',[
+    {label:'Open Notes',className:'primary',run:()=>{closeModal();openStudyNotes();}},
+    {label:'Create a quiz',run:()=>{closeModal();usePrompt('Create 5 practice quiz questions for my current class.');}},
+    {label:'Open Planner',run:()=>{closeModal();goToSection('calendarSection');}}
+  ]);
+}
+function showSettings(button){
+  if(button){document.querySelectorAll('.nav').forEach(item=>item.classList.remove('active'));button.classList.add('active');}
+  openModal('Settings','Clear chat removes the visible conversation. Reset tasks unchecks the daily checklist.',[
+    {label:'Clear chat',className:'danger',run:()=>{messages.innerHTML='<div class="msg ai">🤖 Chat cleared. What would you like to learn?</div>';closeModal();}},
+    {label:'Reset today tasks',run:()=>{document.querySelectorAll('.task input').forEach(box=>box.checked=false);updateProgress();closeModal();}},
+    {label:'Close',run:closeModal}
+  ]);
+}
+function addPlannerShortcut(){
+  goToSection('calendarSection');
+  document.getElementById('calendarTask').focus();
+  showNotice('Choose a date, enter your task, and tap Add Task in the Study Calendar.');
+}
+function updateProgress(){
+  const boxes=[...document.querySelectorAll('.task input')];
+  const count=boxes.filter(box=>box.checked).length;
+  const percent=boxes.length?Math.round(count/boxes.length*100):0;
+  document.getElementById('completedCount').textContent=count+' tasks';
+  document.getElementById('progressPercent').textContent=percent+'%';
+  document.getElementById('progressRing').style.background='conic-gradient(#48caff 0 '+percent+'%,#183650 '+percent+'% 100%)';
+}
   function getCalendarTasks(){
   try {
     return JSON.parse(localStorage.getItem('studyHubCalendarTasks') || '[]');
@@ -276,14 +324,9 @@ form.addEventListener('submit',async function(event){
     input.disabled=false;sendBtn.disabled=false;input.focus();
   }
 });
-document.querySelectorAll('.task input').forEach(box=>box.addEventListener('change',()=>{
-  const count=document.querySelectorAll('.task input:checked').length;
-  document.getElementById('completedCount').textContent=count+' tasks';
-}));
-document.querySelectorAll('.nav').forEach(btn=>btn.addEventListener('click',()=>{
-  document.querySelectorAll('.nav').forEach(item=>item.classList.remove('active'));
-  btn.classList.add('active');
-}));
+document.querySelectorAll('.task input').forEach(box=>box.addEventListener('change',updateProgress));
+updateProgress();
+document.addEventListener('keydown',event=>{if(event.key==='Escape')closeModal();});
 </script>
 </body>
 </html>
