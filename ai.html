@@ -102,13 +102,13 @@ h1{font-size:clamp(20px,2.4vw,29px);margin:7px 0 4px;letter-spacing:-.7px}
       <button class="nav" onclick="showNotice('More integrations will be added later.')"><span class="ico">⌘</span> Integrations</button>
       <button class="nav" onclick="showNotice('Settings are coming soon.')"><span class="ico">⚙</span> Settings</button>
     </div>
-    <div class="sidebottom"><div class="status"><span class="dot"></span> AI service connected</div><div class="profile"><div class="avatar">S</div><div>Study_Hub Student<small>Learning account</small></div></div></div>
+    <div class="sidebottom"><div class="status"><span class="dot"></span> Local notes assistant ready</div><div class="profile"><div class="avatar">S</div><div>Study_Hub Student<small>Learning account</small></div></div></div>
   </aside>
 
   <main class="main">
     <div class="topbar">
       <div><div class="eyebrow">✦ YOUR PERSONAL AI ASSISTANT</div><h1>Welcome back, <span style="color:#65bfff">Learner!</span> 👋</h1><p class="sub">Your next big idea starts with a question.</p></div>
-      <div class="topright"><span class="pill">● GROQ AI</span><span class="pill">CLASS 6–10</span></div>
+      <div class="topright"><span class="pill">● LOCAL NOTES MODE</span><span class="pill">CLASS 6–10</span></div>
     </div>
 
     <section class="hero">
@@ -117,7 +117,7 @@ h1{font-size:clamp(20px,2.4vw,29px);margin:7px 0 4px;letter-spacing:-.7px}
         <div class="robot"><div class="ear l"></div><div class="ear r"></div><div class="eyes"><i class="eye"></i><i class="eye"></i></div><div class="smile"></div><div class="chest">✦</div></div>
       </div>
       <h2>Hello! I'm <span>Study_Hub AI</span></h2>
-      <p>Ask me anything about Science, Maths, English, Hindi or SST.<br>Let's make learning simple and fun!</p>
+      <p>Ask me about Class 9 Maths, Science and SST topics.<br>More chapter answers will be added step by step!</p>
       <div class="suggestions">
         <button class="suggestion" onclick="usePrompt('Explain photosynthesis in simple words')">🌱 Explain a topic</button>
         <button class="suggestion" onclick="usePrompt('Give me 5 Class 9 Science quiz questions')">🧠 Take a quiz</button>
@@ -251,30 +251,45 @@ function addCalendarTask(){
 }
 
 renderCalendarTasks();
-form.addEventListener('submit',async function(event){
-  event.preventDefault();
-  const message=input.value.trim();
-  if(!message)return;
-  addMessage(message,'user');
-  input.value='';
-  input.disabled=true;sendBtn.disabled=true;
-  const loading=addMessage('Thinking...','ai');
-  try{
-    const response=await fetch('https://study-hub-topaz-five.vercel.app/api/chat',{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({message})
-    });
-    const data=await response.json();
-    loading.remove();
-    if(!response.ok) addMessage(data.error||'The AI service is temporarily unavailable. Please try again.','ai');
-    else addMessage(data.answer||'I could not generate an answer. Please try again.','ai');
-  }catch(error){
-    loading.remove();
-    addMessage('Connection problem. Please check your internet and try again.','ai');
-  }finally{
-    input.disabled=false;sendBtn.disabled=false;input.focus();
-  }
+const studyHubFAQs = [
+{keywords:["polynomial","बहुपद"],answer:"A polynomial is an algebraic expression in which variable powers are non-negative integers. Example: 2x² + 3x + 1."},
+{keywords:["rational number","परिमेय संख्या"],answer:"A rational number can be written as p/q, where p and q are integers and q ≠ 0. उदाहरण: 3/4, -2/5 और 7."},
+{keywords:["irrational number","अपरिमेय संख्या"],answer:"An irrational number cannot be written as p/q for integers p and q (q ≠ 0). Its decimal expansion is non-terminating and non-repeating. उदाहरण: √2, π."},
+{keywords:["real number","वास्तविक संख्या"],answer:"Real numbers include both rational and irrational numbers. Number line का हर बिंदु एक वास्तविक संख्या दर्शाता है."},
+{keywords:["coordinate geometry","निर्देशांक ज्यामिति"],answer:"Coordinate geometry represents points using an ordered pair (x, y). x is the abscissa and y is the ordinate."},
+{keywords:["heron","हीरोन"],answer:"Heron's formula: Triangle area = √[s(s−a)(s−b)(s−c)], where s = (a+b+c)/2."},
+{keywords:["complementary angle","पूरक कोण"],answer:"Complementary angles are two angles whose sum is 90°."},
+{keywords:["supplementary angle","सम्पूरक कोण","संपूरक कोण"],answer:"Supplementary angles are two angles whose sum is 180°."},
+{keywords:["vertically opposite angle","शीर्षाभिमुख कोण"],answer:"When two straight lines intersect, the vertically opposite angles are equal."},
+{keywords:["speed","चाल"],answer:"Speed = Distance ÷ Time. SI unit: metre per second (m/s)."},
+{keywords:["velocity","वेग"],answer:"Velocity is displacement per unit time in a particular direction. It is a vector quantity. SI unit: m/s."},
+{keywords:["acceleration","त्वरण"],answer:"Acceleration is the rate of change of velocity with time. SI unit: m/s². Formula: a = (v−u)/t."},
+{keywords:["inertia","जड़त्व"],answer:"Inertia is the tendency of an object to resist a change in its state of rest or uniform motion."},
+{keywords:["newton first law","first law of motion","न्यूटन का प्रथम नियम"],answer:"Newton's First Law: An object remains at rest or in uniform straight-line motion unless acted upon by an external unbalanced force. इसे जड़त्व का नियम भी कहते हैं."},
+{keywords:["cell","कोशिका"],answer:"The cell is the basic structural and functional unit of life. कोशिका जीवों की संरचनात्मक और क्रियात्मक मूल इकाई है."},
+{keywords:["tissue","ऊतक"],answer:"A tissue is a group of similar cells that work together to perform a specific function."},
+{keywords:["atom","परमाणु"],answer:"An atom is the smallest unit of an element that takes part in a chemical reaction."},
+{keywords:["molecule","अणु"],answer:"A molecule is formed when two or more atoms are chemically bonded together."},
+{keywords:["matter","पदार्थ"],answer:"Matter is anything that has mass and occupies space. पदार्थ वह है जिसका द्रव्यमान होता है और जो स्थान घेरता है."},
+{keywords:["democracy","लोकतंत्र"],answer:"Democracy is a form of government in which people choose their representatives through elections. लोकतंत्र में जनता चुनाव द्वारा प्रतिनिधि चुनती है."},
+{keywords:["constitution","संविधान"],answer:"A Constitution is the set of fundamental rules and principles according to which a country is governed."},
+{keywords:["french revolution","फ्रांसीसी क्रांति"],answer:"The French Revolution began in 1789. It challenged the monarchy and spread the ideas of liberty, equality and fraternity."},
+{keywords:["latitude","अक्षांश"],answer:"Latitudes are imaginary circles parallel to the Equator. They help locate places north or south of the Equator."},
+{keywords:["monsoon","मानसून"],answer:"Monsoon refers to the seasonal reversal of wind direction. Monsoon winds play an important role in India's rainfall."},
+{keywords:["drainage","अपवाह"],answer:"Drainage describes the river system of an area. A drainage basin is the area drained by a river and its tributaries."}
+];
+function findStudyHubAnswer(question){
+ const q=String(question||"").toLowerCase().replace(/[.,!?;:।]/g," ").replace(/['’]/g,"").replace(/\\s+/g," ").trim();
+ const match=studyHubFAQs.find(item=>item.keywords.some(keyword=>q.includes(keyword.toLowerCase().replace(/['’]/g,""))));
+ return match ? match.answer : "Is topic ka answer abhi Study_Hub ke local notes mein nahi hai. Abhi Class 9 Maths, Science aur SST ke selected topics available hain. Try: speed, polynomial, कोशिका, लोकतंत्र.";
+}
+form.addEventListener('submit',function(event){
+ event.preventDefault();
+ const message=input.value.trim();
+ if(!message)return;
+ addMessage(message,'user');
+ input.value='';
+ addMessage(findStudyHubAnswer(message),'ai');
 });
 document.querySelectorAll('.task input').forEach(box=>box.addEventListener('change',()=>{
   const count=document.querySelectorAll('.task input:checked').length;
