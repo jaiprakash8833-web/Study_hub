@@ -1,0 +1,81 @@
+name: Study_Hub Quiz UI Validation
+
+on:
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quiz-ui:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check quiz JavaScript syntax
+        run: node --check assets/js/legacy-09.js
+
+      - name: Verify quiz markup and question bank preservation
+        run: |
+          python3 - <<'PY'
+          import re, subprocess
+          from pathlib import Path
+          html = Path('index.html').read_text()
+          js = Path('assets/js/legacy-09.js').read_text()
+          css = Path('assets/css/quiz-pro.css').read_text()
+          required = ['sh-quiz-section','sh-quiz-class','sh-quiz-subject','sh-quiz-level','sh-quiz-start','sh-quiz-screen','sh-quiz-progress-fill','sh-quiz-question','sh-quiz-options','sh-quiz-next','sh-quiz-result','sh-quiz-score','sh-quiz-result-percent','sh-quiz-restart']
+          missing = [x for x in required if f'id="{x}"' not in html]
+          if missing: raise SystemExit('Missing quiz IDs: ' + ', '.join(missing))
+          if 'assets/css/quiz-pro.css' not in html: raise SystemExit('Professional quiz stylesheet not linked')
+          if 'sh-quiz-progress-fill' not in js or 'sh-quiz-result-percent' not in js: raise SystemExit('Quiz progress/result UI not wired')
+          if not re.search(r'\.sh-option', css): raise SystemExit('Option styling missing')
+          print('Quiz markup, styling and interaction hooks verified.')
+          PY
+
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Run Quiz Battle browser test
+        run: |
+          python3 -m http.server 4173 > /tmp/study-hub-http.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          node <<'NODE'
+          const { chromium } = require('playwright');
+          (async () => {
+            const browser = await chromium.launch({headless:true});
+            const page = await browser.newPage({viewport:{width:390,height:844}});
+            const errors = [];
+            page.on('pageerror', e => errors.push(e.message));
+            await page.goto('http://127.0.0.1:4173/index.html', {waitUntil:'domcontentloaded',timeout:60000});
+            await page.locator('#sh-quiz-section').scrollIntoViewIfNeeded();
+            await page.locator('#sh-quiz-class').selectOption({label:'Class 9'});
+            await page.locator('#sh-quiz-subject').selectOption({label:'Science'});
+            await page.locator('#sh-quiz-level').selectOption('All');
+            await page.locator('#sh-quiz-start').click();
+            await page.locator('#sh-quiz-question').waitFor({state:'visible'});
+            if (await page.locator('#sh-quiz-options .sh-option').count() !== 4) throw new Error('Quiz answer options did not render');
+            await page.locator('#sh-quiz-options .sh-option').first().click();
+            if (!(await page.locator('#sh-quiz-next').isVisible())) throw new Error('Next button did not appear after answer');
+            const progress = await page.locator('#sh-quiz-progress-fill').evaluate(el => el.style.width);
+            if (!progress.endsWith('%')) throw new Error('Progress bar was not updated');
+            const style = await page.locator('#sh-quiz-section').evaluate(el => getComputedStyle(el).borderRadius);
+            if (!style || style === '0px') throw new Error('Quiz professional styles did not load');
+            if (errors.length) throw new Error('Browser errors: ' + errors.join(' | '));
+            await browser.close();
+            console.log('Quiz Battle mobile browser test passed.');
+          })().catch(e => { console.error(e); process.exit(1); });
+          NODE

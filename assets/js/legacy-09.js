@@ -771,11 +771,13 @@ const banks = {
   function startTimer(){
     stopTimer();
     timeLeft = 30;
+    get("sh-quiz-timer").classList.remove("is-low");
     get("sh-quiz-timer").innerText = "⏱️ " + timeLeft + " seconds";
 
     timer = setInterval(()=>{
       timeLeft--;
       get("sh-quiz-timer").innerText = "⏱️ " + timeLeft + " seconds";
+      get("sh-quiz-timer").classList.toggle("is-low",timeLeft <= 10);
       if(timeLeft <= 0){
         stopTimer();
         checkAnswer(-1);
@@ -790,6 +792,7 @@ const banks = {
     get("sh-quiz-progress").innerText =
       "Question " + (current+1) + " / " + questions.length +
       " | Score: " + score;
+    get("sh-quiz-progress-fill").style.width = (current / questions.length * 100) + "%";
 
     get("sh-quiz-question").innerText = item.q;
     get("sh-quiz-feedback").innerText = "";
@@ -830,6 +833,7 @@ const banks = {
     get("sh-quiz-progress").innerText =
       "Question " + (current+1) + " / " +
       questions.length + " | Score: " + score;
+    get("sh-quiz-progress-fill").style.width = ((current+1) / questions.length * 100) + "%";
 
     next.style.display = "block";
   }
@@ -841,6 +845,7 @@ const banks = {
     get("sh-quiz-score").innerText =
       score + " / " + (questions.length*10) + " Points";
 
+    get("sh-quiz-result-percent").innerText = Math.round(score / (questions.length*10) * 100) + "% SCORE";
     get("sh-quiz-message-result").innerText =
       score >= questions.length*8 ? "Excellent work! 🏆" :
       score >= questions.length*5 ? "Good effort! Keep practising! ⭐" :
