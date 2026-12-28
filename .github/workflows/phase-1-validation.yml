@@ -43,9 +43,9 @@ jobs:
           const fs = require('node:fs');
           const html = fs.readFileSync('index.html', 'utf8');
           const refs = [
-            ...[...html.matchAll(/<script\\b[^>]*\\bsrc=["']([^"']+)["'][^>]*>/gi)].map(m => m[1]),
-            ...[...html.matchAll(/<link\\b[^>]*\\bhref=["']([^"']+)["'][^>]*>/gi)].map(m => m[1])
-          ].filter(p => !/^(https?:)?\\/\\//i.test(p) && !p.startsWith('data:') && !p.startsWith('#'));
+            ...[...html.matchAll(/<script[^>]*src=["']([^"']+)["'][^>]*>/gi)].map(m => m[1]),
+            ...[...html.matchAll(/<link[^>]*href=["']([^"']+)["'][^>]*>/gi)].map(m => m[1])
+          ].filter(p => !(p.startsWith('http://') || p.startsWith('https://') || p.startsWith('//')) && !p.startsWith('data:') && !p.startsWith('#'));
 
           const missing = refs.filter(p => !fs.existsSync(p));
           if (missing.length) {
