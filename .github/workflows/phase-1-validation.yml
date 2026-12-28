@@ -1,0 +1,76 @@
+name: Study_Hub Phase 1 Validation
+
+on:
+  push:
+    branches:
+      - "upgrade/**"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check JavaScript syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in assets/js/*.js; do
+            echo "Checking $file"
+            if [ "$file" = "assets/js/legacy-08.js" ]; then
+              node --input-type=module --check < "$file"
+            else
+              node --check "$file"
+            fi
+          done
+
+      - name: Check local asset references and protected Class 9 notes
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const refs = [
+            ...[...html.matchAll(/<script\\b[^>]*\\bsrc=["']([^"']+)["'][^>]*>/gi)].map(m => m[1]),
+            ...[...html.matchAll(/<link\\b[^>]*\\bhref=["']([^"']+)["'][^>]*>/gi)].map(m => m[1])
+          ].filter(p => !/^(https?:)?\\/\\//i.test(p) && !p.startsWith('data:') && !p.startsWith('#'));
+
+          const missing = refs.filter(p => !fs.existsSync(p));
+          if (missing.length) {
+            console.error('Missing local assets:', missing.join(', '));
+            process.exit(1);
+          }
+
+          const protectedNotes = [
+            'Study_Hub_Class_9_SST_Chapter_1.pdf',
+            'chapter2.html',
+            'CWIX932219868 (1).pdf',
+            'Study_Hub_Cell_Notes_HTML.html',
+            'Study_Hub_Cell_Quick_Revision.html',
+            'Reproduction_Quick_Revision.html'
+          ];
+          const missingNotes = protectedNotes.filter(p => !fs.existsSync(p));
+          if (missingNotes.length) {
+            console.error('Missing protected Class 9 notes:', missingNotes.join(', '));
+            process.exit(1);
+          }
+
+          if (!fs.existsSync('assets/css/legacy.css')) {
+            console.error('Missing assets/css/legacy.css');
+            process.exit(1);
+          }
+
+          console.log('All local asset references and protected Class 9 notes are present.');
+          NODE
