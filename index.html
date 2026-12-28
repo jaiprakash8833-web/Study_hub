@@ -15,6 +15,7 @@
 
 
 <link rel="stylesheet" href="assets/css/legacy.css">
+<link rel="stylesheet" href="assets/css/quiz-pro.css">
 </head>
 
 <body>
@@ -738,58 +739,61 @@ simpler and more exciting for students.
   
 
 
-<div id="sh-quiz-section">
-  <h2>⚡ QUIZ BATTLE</h2>
-  <p>Test Your Knowledge!</p>
-
-  <div id="sh-quiz-setup">
-    <select id="sh-quiz-class">
-      <option value="">Select Class</option>
-      <option>Class 6</option>
-      <option>Class 7</option>
-      <option>Class 8</option>
-      <option>Class 9</option>
-      <option>Class 10</option>
-    </select>
-
-    <select id="sh-quiz-subject">
-      <option value="">Select Subject</option>
-      <option>Science</option>
-      <option>Mathematics</option>
-      <option>English</option>
-      <option>Hindi</option>
-      <option>SST</option>
-    </select>
-
-    <select id="sh-quiz-level">
-      <option value="All">All Difficulty Levels</option>
-      <option value="Easy">Easy</option>
-      <option value="Medium">Medium</option>
-      <option value="Hard">Hard</option>
-    </select>
-
-    <button id="sh-quiz-start">🚀 START QUIZ</button>
-    <button id="sh-quiz-result-back">⬅ BACK TO SETTINGS</button>
-    <p id="sh-quiz-message"></p>
+<section id="sh-quiz-section" aria-labelledby="sh-quiz-heading">
+  <div class="quiz-pro-header">
+    <div class="quiz-pro-kicker"><span class="quiz-live-dot"></span> STUDY_HUB • KNOWLEDGE ARENA</div>
+    <div class="quiz-pro-heading-row">
+      <div>
+        <h2 id="sh-quiz-heading">Quiz <span>Battle</span></h2>
+        <p class="quiz-pro-subtitle">Challenge yourself. Track your progress. Learn smarter.</p>
+      </div>
+      <div class="quiz-pro-icon" aria-hidden="true">🏆</div>
+    </div>
+    <div class="quiz-pro-highlights">
+      <span>⚡ 30 sec / question</span><span>🎯 10 points / correct answer</span><span>📚 Classes 6–10</span>
+    </div>
   </div>
 
-  <div id="sh-quiz-screen" style="display:none">
-    <button id="sh-quiz-back">⬅ BACK TO SETTINGS</button>
-    <p id="sh-quiz-progress"></p>
-    <p id="sh-quiz-timer">⏱️ 30 seconds</p>
+  <div id="sh-quiz-setup" class="quiz-pro-panel">
+    <div class="quiz-pro-section-title"><span>01</span><div><h3>Set up your challenge</h3><p>Choose your class, subject and difficulty.</p></div></div>
+    <div class="quiz-pro-fields">
+      <label class="quiz-pro-field"><span>YOUR CLASS</span><select id="sh-quiz-class" aria-label="Select class">
+        <option value="">Select Class</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option>
+      </select></label>
+      <label class="quiz-pro-field"><span>SUBJECT</span><select id="sh-quiz-subject" aria-label="Select subject">
+        <option value="">Select Subject</option><option>Science</option><option>Mathematics</option><option>English</option><option>Hindi</option><option>SST</option>
+      </select></label>
+      <label class="quiz-pro-field"><span>DIFFICULTY</span><select id="sh-quiz-level" aria-label="Select difficulty">
+        <option value="All">All Levels</option><option value="Easy">Easy</option><option value="Medium">Medium</option><option value="Hard">Hard</option>
+      </select></label>
+    </div>
+    <div class="quiz-pro-note"><span>💡</span><span>Questions are shuffled for every attempt. Your quiz includes up to 20 questions.</span></div>
+    <button id="sh-quiz-start" class="quiz-pro-primary">START QUIZ <span>→</span></button>
+    <button id="sh-quiz-result-back" class="quiz-pro-back">← BACK TO SETTINGS</button>
+    <p id="sh-quiz-message" role="status" aria-live="polite"></p>
+  </div>
+
+  <div id="sh-quiz-screen" class="quiz-pro-panel quiz-pro-question-panel" style="display:none">
+    <div class="quiz-pro-session-top"><button id="sh-quiz-back" class="quiz-pro-back">← SETTINGS</button><span class="quiz-pro-session-label">LIVE QUIZ SESSION</span></div>
+    <div class="quiz-pro-progress-meta"><p id="sh-quiz-progress">Question 1 / 20</p><p id="sh-quiz-timer">⏱️ 30 seconds</p></div>
+    <div class="quiz-pro-progress-track"><span id="sh-quiz-progress-fill"></span></div>
+    <div class="quiz-pro-question-label">YOUR QUESTION</div>
     <h3 id="sh-quiz-question"></h3>
     <div id="sh-quiz-options"></div>
-    <p id="sh-quiz-feedback"></p>
-    <button id="sh-quiz-next">NEXT QUESTION →</button>
+    <p id="sh-quiz-feedback" role="status" aria-live="polite"></p>
+    <button id="sh-quiz-next" class="quiz-pro-primary">NEXT QUESTION <span>→</span></button>
   </div>
 
-  <div id="sh-quiz-result" style="display:none">
-    <h2>🏆 QUIZ COMPLETED!</h2>
+  <div id="sh-quiz-result" class="quiz-pro-panel quiz-pro-result-panel" style="display:none">
+    <div class="quiz-pro-result-icon">🏆</div><div class="quiz-pro-kicker">CHALLENGE COMPLETE</div>
+    <h2>Great effort!</h2>
+    <p class="quiz-pro-result-caption">Here is your performance summary.</p>
     <h3 id="sh-quiz-score"></h3>
+    <p id="sh-quiz-result-percent" class="quiz-pro-percent"></p>
     <p id="sh-quiz-message-result"></p>
-    <button id="sh-quiz-restart">PLAY AGAIN</button>
+    <button id="sh-quiz-restart" class="quiz-pro-primary">TRY ANOTHER QUIZ <span>→</span></button>
   </div>
-</div>
+</section>
 
 <script src="assets/js/legacy-09.js"></script>
   
