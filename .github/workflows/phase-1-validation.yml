@@ -1,0 +1,120 @@
+name: Study_Hub Phase 1 Validation
+
+on:
+  push:
+    branches:
+      - "upgrade/**"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check JavaScript syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in assets/js/*.js; do
+            echo "Checking $file"
+            if [ "$file" = "assets/js/legacy-08.js" ]; then
+              node --input-type=module --check < "$file"
+            else
+              node --check "$file"
+            fi
+          done
+
+      - name: Install Playwright browser
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Browser smoke test (local only; no deployment)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 4173 > /tmp/study-hub-http.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          node <<'NODE'
+          const { chromium } = require('playwright');
+          (async () => {
+            const browser = await chromium.launch({ headless: true });
+            const page = await browser.newPage();
+            const pageErrors = [];
+            const failedLocalRequests = [];
+            page.on('pageerror', error => pageErrors.push(error.message));
+            page.on('requestfailed', request => {
+              if (request.url().startsWith('http://127.0.0.1:4173/')) {
+                failedLocalRequests.push(request.url());
+              }
+            });
+            const response = await page.goto('http://127.0.0.1:4173/', { waitUntil: 'domcontentloaded', timeout: 30000 });
+            await page.waitForTimeout(2000);
+            const cssLoaded = await page.evaluate(() => {
+              const link = [...document.querySelectorAll('link[rel="stylesheet"]')]
+                .find(item => item.getAttribute('href') === 'assets/css/legacy.css');
+              return !!link && !!link.sheet;
+            });
+            const title = await page.title();
+            const bodyText = await page.locator('body').innerText().catch(() => '');
+            await browser.close();
+            if (!response || !response.ok()) throw new Error('Homepage did not return a successful response.');
+            if (!cssLoaded) throw new Error('Extracted legacy CSS did not load in the browser.');
+            if (!bodyText.trim()) throw new Error('Homepage body is empty.');
+            if (failedLocalRequests.length) throw new Error('Local asset requests failed: ' + failedLocalRequests.join(', '));
+            if (pageErrors.length) throw new Error('Browser JavaScript errors: ' + pageErrors.join(' | '));
+            console.log('Browser smoke test passed. Page title: ' + title);
+          })().catch(error => { console.error(error); process.exit(1); });
+          NODE
+
+      - name: Check local asset references and protected Class 9 notes
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const refs = [
+            ...[...html.matchAll(/<script[^>]*src=["']([^"']+)["'][^>]*>/gi)].map(m => m[1]),
+            ...[...html.matchAll(/<link[^>]*href=["']([^"']+)["'][^>]*>/gi)].map(m => m[1])
+          ].filter(p => !(p.startsWith('http://') || p.startsWith('https://') || p.startsWith('//')) && !p.startsWith('data:') && !p.startsWith('#'));
+
+          const missing = refs.filter(p => !fs.existsSync(p));
+          if (missing.length) {
+            console.error('Missing local assets:', missing.join(', '));
+            process.exit(1);
+          }
+
+          const protectedNotes = [
+            'Study_Hub_Class_9_SST_Chapter_1.pdf',
+            'chapter2.html',
+            'CWIX932219868 (1).pdf',
+            'Study_Hub_Cell_Notes_HTML.html',
+            'Study_Hub_Cell_Quick_Revision.html',
+            'Reproduction_Quick_Revision.html'
+          ];
+          const missingNotes = protectedNotes.filter(p => !fs.existsSync(p));
+          if (missingNotes.length) {
+            console.error('Missing protected Class 9 notes:', missingNotes.join(', '));
+            process.exit(1);
+          }
+
+          if (!fs.existsSync('assets/css/legacy.css')) {
+            console.error('Missing assets/css/legacy.css');
+            process.exit(1);
+          }
+
+          console.log('All local asset references and protected Class 9 notes are present.');
+          NODE
