@@ -1,0 +1,82 @@
+name: Study_Hub 3D Learning Lab Validation
+
+on:
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-3d-lab:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check inline 3D module syntax
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          html = Path('science-lab.html').read_text()
+          match = re.search(r'<script type="module">\s*(.*?)</script>', html, re.S)
+          if not match:
+              raise SystemExit('3D module script not found')
+          Path('/tmp/science-lab.mjs').write_text(match.group(1))
+          PY
+          node --check /tmp/science-lab.mjs
+
+      - name: Check protected Class 9 notes are unchanged
+        run: |
+          git diff --exit-code origin/main...HEAD -- \
+            'Study_Hub_Class_9_SST_Chapter_1.pdf' \
+            'chapter2.html' \
+            'CWIX932219868 (1).pdf' \
+            'Study_Hub_Cell_Notes_HTML.html' \
+            'Study_Hub_Cell_Quick_Revision.html' \
+            'Reproduction_Quick_Revision.html'
+
+      - name: Install Playwright
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Test 3D lab navigation in browser
+        run: |
+          python3 -m http.server 4173 > /tmp/study-hub-http.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          node <<'NODE'
+          const { chromium } = require('playwright');
+          (async () => {
+            const browser = await chromium.launch({
+              headless: true,
+              args: ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader']
+            });
+            const page = await browser.newPage();
+            const errors = [];
+            page.on('pageerror', e => errors.push(e.message));
+            await page.goto('http://127.0.0.1:4173/science-lab.html', {waitUntil:'domcontentloaded', timeout:30000});
+            await page.waitForTimeout(2500);
+            if (!(await page.locator('#scene').count())) throw new Error('3D canvas is missing');
+            const tabs = page.locator('.tab');
+            if (await tabs.count() !== 7) throw new Error('Expected 7 lab modules, found ' + await tabs.count());
+            for (const [mode,title] of [['plant','3D Plant Cell'],['water','3D Water Molecule'],['heart','3D Human Heart']]) {
+              await page.locator('[data-mode="' + mode + '"]').click();
+              if ((await page.locator('#title').innerText()) !== title) throw new Error('Could not open ' + title);
+            }
+            if (errors.length) throw new Error('Browser errors: ' + errors.join(' | '));
+            await browser.close();
+            console.log('3D Learning Lab browser checks passed.');
+          })().catch(e => { console.error(e); process.exit(1); });
+          NODE
