@@ -29,7 +29,7 @@ jobs:
           import re
           from pathlib import Path
           html = Path('science-lab.html').read_text()
-          match = re.search(r'<script type="module">\\s*(.*?)</script>', html, re.S)
+          match = re.search(r'<script type="module">\s*(.*?)</script>', html, re.S)
           if not match:
               raise SystemExit('3D module script not found')
           Path('/tmp/science-lab.mjs').write_text(match.group(1))
