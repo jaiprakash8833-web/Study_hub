@@ -745,9 +745,150 @@ const banks = {
 
 
 
-};
-  
 
+};
+
+// Additional class-wise question banks (Classes 6, 7, 8 and 10).
+// Each fact is tested through four differently worded question styles.
+(function addClassQuestionBanks(){
+  const facts = {
+    Science: [
+      ["Cell","The basic structural and functional unit of life","cell","tissue","organ","organism"],
+      ["Nucleus","The cell organelle that controls most cell activities","nucleus","ribosome","vacuole","cell wall"],
+      ["Chlorophyll","The green pigment that absorbs light for photosynthesis","chlorophyll","haemoglobin","starch","cellulose"],
+      ["Photosynthesis","The process by which green plants prepare food using light","photosynthesis","respiration","transpiration","digestion"],
+      ["Mitochondrion","The organelle where most cellular energy is released","mitochondrion","nucleus","Golgi body","lysosome"],
+      ["Evaporation","The change of a liquid into vapour from its surface","evaporation","freezing","condensation","melting"],
+      ["Condensation","The change of water vapour into liquid","condensation","sublimation","boiling","melting"],
+      ["Filtration","A method used to separate an insoluble solid from a liquid","filtration","distillation","churning","magnetic separation"],
+      ["Force","A push or pull that can change motion or shape","force","mass","density","temperature"],
+      ["Friction","A force that opposes relative motion between surfaces","friction","gravity","magnetism","buoyancy"],
+      ["Gravity","The attraction between masses","gravity","friction","electricity","pressure"],
+      ["Velocity","Speed in a specified direction","velocity","distance","time","mass"],
+      ["Ampere","The SI unit of electric current","ampere","volt","ohm","watt"],
+      ["Conductor","A material that allows electric current to pass easily","conductor","insulator","transparent","magnet"],
+      ["Insulator","A material that resists the flow of electric current","insulator","conductor","electrolyte","metal"],
+      ["Ecosystem","A community of organisms interacting with their environment","ecosystem","population","species","organ"],
+      ["Decomposer","An organism that breaks down dead organic matter","decomposer","producer","herbivore","pollinator"],
+      ["Ozone","A gas in the atmosphere that absorbs much harmful ultraviolet radiation","ozone","oxygen","nitrogen","hydrogen"],
+      ["Sound","A form of energy produced by vibrations","sound","light","heat","chemical energy"],
+      ["Renewable resource","A resource replenished naturally on a human timescale","renewable resource","fossil fuel","ore","plastic"]
+    ],
+    Mathematics: [
+      ["Numerator","The number written above the fraction bar","numerator","denominator","quotient","remainder"],
+      ["Denominator","The number written below the fraction bar","denominator","numerator","product","factor"],
+      ["Integer","A whole number, its negative, or zero","integer","fraction","decimal only","irrational number"],
+      ["Prime number","A number greater than 1 with exactly two positive factors","prime number","composite number","even number","multiple"],
+      ["Factor","A number that divides another number exactly","factor","multiple","sum","difference"],
+      ["Multiple","A number obtained by multiplying a given number by an integer","multiple","factor","remainder","fraction"],
+      ["Perimeter","The total distance around a closed 2D shape","perimeter","area","volume","capacity"],
+      ["Area","The measure of a surface enclosed by a plane figure","area","perimeter","length","mass"],
+      ["Volume","The space occupied by a three-dimensional object","volume","area","perimeter","angle"],
+      ["直角","An angle measuring 90 degrees","right angle","acute angle","obtuse angle","straight angle"],
+      ["Acute angle","An angle smaller than 90 degrees","acute angle","right angle","obtuse angle","reflex angle"],
+      ["Obtuse angle","An angle greater than 90 degrees but less than 180 degrees","obtuse angle","acute angle","right angle","zero angle"],
+      ["Equation","A mathematical statement that two expressions are equal","equation","inequality","fraction","factorisation"],
+      ["Variable","A symbol representing a number that may change","variable","constant","operator","unit"],
+      ["Mean","The sum of observations divided by their number","mean","median","mode","range"],
+      ["Median","The middle value of ordered data","median","mean","mode","frequency"],
+      ["Mode","The value that occurs most often in a data set","mode","mean","median","range"],
+      ["Probability","A measure of how likely an event is to occur","probability","perimeter","ratio","average"],
+      ["Ratio","A comparison of two quantities by division","ratio","sum","product","difference"],
+      ["π","The constant ratio of a circle's circumference to its diameter","pi","radius","chord","tangent"]
+    ],
+    English: [
+      ["Noun","A word that names a person, place, thing, or idea","noun","verb","adverb","conjunction"],
+      ["Pronoun","A word used in place of a noun","pronoun","preposition","adjective","interjection"],
+      ["Verb","A word that expresses an action or state","verb","noun","article","conjunction"],
+      ["Adjective","A word that describes a noun or pronoun","adjective","adverb","verb","preposition"],
+      ["Adverb","A word that modifies a verb, adjective, or another adverb","adverb","noun","article","pronoun"],
+      ["Preposition","A word that shows relation, often of place, time, or direction","preposition","pronoun","verb","interjection"],
+      ["Conjunction","A word that joins words, phrases, or clauses","conjunction","article","adjective","noun"],
+      ["Interjection","A word or phrase expressing sudden feeling","interjection","preposition","verb","determiner"],
+      ["Subject","The part of a sentence that tells whom or what it is about","subject","object","predicate","phrase"],
+      ["Predicate","The part of a sentence that says something about the subject","predicate","subject","article","clause"],
+      ["Synonym","A word with a similar meaning to another word","synonym","antonym","homophone","prefix"],
+      ["Antonym","A word with the opposite meaning to another word","antonym","synonym","suffix","phrase"],
+      ["Prefix","A group of letters added to the beginning of a word","prefix","suffix","root","clause"],
+      ["Suffix","A group of letters added to the end of a word","suffix","prefix","subject","tense"],
+      ["Past tense","A verb form generally used for an action in past time","past tense","present tense","future tense","imperative"],
+      ["Passive voice","A construction in which the subject receives the action","passive voice","active voice","direct speech","question tag"],
+      ["Direct speech","The exact words spoken by a person, quoted directly","direct speech","indirect speech","passive voice","reported question"],
+      ["Article","The words a, an, and the","article","pronoun","modal","conjunction"],
+      ["Paragraph","A group of related sentences developing one main idea","paragraph","syllable","letter","punctuation mark"],
+      ["Punctuation","The marks used to clarify meaning and sentence structure","punctuation","spelling","pronunciation","vocabulary"]
+    ],
+    Hindi: [
+      ["संज्ञा","किसी व्यक्ति, वस्तु, स्थान या भाव के नाम को कहते हैं","संज्ञा","सर्वनाम","क्रिया","विशेषण"],
+      ["सर्वनाम","संज्ञा के स्थान पर प्रयुक्त होने वाला शब्द","सर्वनाम","संज्ञा","क्रिया","समुच्चयबोधक"],
+      ["क्रिया","जिस शब्द से किसी काम के करने या होने का बोध हो","क्रिया","विशेषण","संज्ञा","अव्यय"],
+      ["विशेषण","संज्ञा या सर्वनाम की विशेषता बताने वाला शब्द","विशेषण","क्रिया","सर्वनाम","संबंधबोधक"],
+      ["अव्यय","जिस शब्द के रूप में लिंग, वचन आदि से परिवर्तन नहीं होता","अव्यय","संज्ञा","सर्वनाम","विशेषण"],
+      ["पर्यायवाची","समान या मिलते-जुलते अर्थ वाले शब्द","पर्यायवाची","विलोम","अनेकार्थी","श्रुतिसम"],
+      ["विलोम","विपरीत अर्थ बताने वाले शब्द","विलोम","पर्यायवाची","तत्सम","तद्भव"],
+      ["मुहावरा","विशेष अर्थ देने वाला प्रचलित वाक्यांश","मुहावरा","संधि","समास","वर्ण"],
+      ["लोकोक्ति","अनुभव या सीख बताने वाला प्रचलित कथन","लोकोक्ति","उपसर्ग","प्रत्यय","कारक"],
+      ["उपसर्ग","शब्द के आरंभ में जुड़कर अर्थ बदलने वाला अंश","उपसर्ग","प्रत्यय","समास","विभक्ति"],
+      ["प्रत्यय","शब्द के अंत में जुड़कर नया शब्द बनाने वाला अंश","प्रत्यय","उपसर्ग","संधि","लिंग"],
+      ["संधि","दो वर्णों के मेल से होने वाला परिवर्तन","संधि","समास","कारक","वचन"],
+      ["समास","दो या अधिक शब्दों के संक्षिप्त मेल से बना शब्द","समास","संधि","विराम","अलंकार"],
+      ["कर्ता कारक","क्रिया करने वाले का बोध कराने वाला कारक","कर्ता कारक","कर्म कारक","करण कारक","अपादान कारक"],
+      ["वर्तमान काल","जिससे अभी के समय में काम होने का बोध हो","वर्तमान काल","भूतकाल","भविष्यत् काल","आज्ञार्थ"],
+      ["भूतकाल","जिससे बीते हुए समय में काम होने का बोध हो","भूतकाल","वर्तमान काल","भविष्यत् काल","संभावना"],
+      ["वचन","शब्द के एक या अनेक होने का बोध","वचन","लिंग","पुरुष","काल"],
+      ["लिंग","शब्द के स्त्री या पुरुष जाति का व्याकरणिक भेद","लिंग","वचन","कारक","काल"],
+      ["रस","काव्य पढ़ने या सुनने से उत्पन्न भावानुभूति","रस","छंद","अलंकार","समास"],
+      ["अलंकार","काव्य की भाषा को सुंदर और प्रभावशाली बनाने वाला तत्व","अलंकार","कारक","वचन","विराम"]
+    ],
+    SST: [
+      ["संविधान","देश के शासन के मूल नियमों और सिद्धांतों का दस्तावेज","संविधान","जनगणना","बजट","मानचित्र"],
+      ["लोकतंत्र","ऐसी शासन व्यवस्था जिसमें जनता प्रतिनिधि चुनती है","लोकतंत्र","राजतंत्र","तानाशाही","उपनिवेशवाद"],
+      ["संसद","केंद्र स्तर पर कानून बनाने वाली संस्था","संसद","न्यायालय","निर्वाचन आयोग","मंत्रालय"],
+      ["मौलिक अधिकार","संविधान द्वारा नागरिकों को दिए गए बुनियादी अधिकार","मौलिक अधिकार","कर","कर्तव्य सूची","नीति"],
+      ["अक्षांश","भूमध्य रेखा से उत्तर या दक्षिण की कोणीय दूरी","अक्षांश","देशांतर","ऊँचाई","समय क्षेत्र"],
+      ["देशांतर","प्रधान मध्याह्न रेखा से पूर्व या पश्चिम की कोणीय दूरी","देशांतर","अक्षांश","वर्षा","दाब"],
+      ["भूमध्य रेखा","0° अक्षांश की काल्पनिक रेखा","भूमध्य रेखा","कर्क रेखा","मकर रेखा","प्रधान मध्याह्न"],
+      ["मानसून","ऋतु के अनुसार दिशा बदलने वाली पवन प्रणाली","मानसून","समुद्री धारा","चक्रवात","भूकंप"],
+      ["जलोढ़ मिट्टी","नदियों द्वारा जमा किए गए अवसाद से बनी मिट्टी","जलोढ़ मिट्टी","काली मिट्टी","लाल मिट्टी","लेटराइट मिट्टी"],
+      ["नवीकरणीय संसाधन","ऐसा संसाधन जो प्राकृतिक रूप से फिर से उपलब्ध हो सकता है","नवीकरणीय संसाधन","खनिज ईंधन","धातु अयस्क","जीवाश्म"],
+      ["कृषि","फसल उगाने और पशुपालन से जुड़ी आर्थिक गतिविधि","कृषि","खनन","व्यापार","परिवहन"],
+      ["प्राथमिक क्षेत्र","प्राकृतिक संसाधनों से सीधे जुड़ी आर्थिक गतिविधियों का क्षेत्र","प्राथमिक क्षेत्र","द्वितीयक क्षेत्र","तृतीयक क्षेत्र","सेवा कर"],
+      ["मुद्रा","वस्तुओं और सेवाओं के लेन-देन में स्वीकार माध्यम","मुद्रा","बार्टर","पूँजी","ऋण"],
+      ["मांग","किसी कीमत पर खरीदी जाने की इच्छा और क्षमता","मांग","आपूर्ति","बचत","उत्पादन"],
+      ["आपूर्ति","विक्रेताओं द्वारा बाजार में बिक्री हेतु उपलब्ध मात्रा","आपूर्ति","मांग","उपभोग","आय"],
+      ["शहरीकरण","शहरों की आबादी और क्षेत्र के बढ़ने की प्रक्रिया","शहरीकरण","वनरोपण","मरुस्थलीकरण","प्रवास निषेध"],
+      ["जनगणना","जनसंख्या से संबंधित आधिकारिक गणना और जानकारी संग्रह","जनगणना","चुनाव","सर्वेक्षण मौसम","बजट"],
+      ["संसाधन संरक्षण","संसाधनों का विवेकपूर्ण उपयोग और सुरक्षा","संसाधन संरक्षण","अत्यधिक दोहन","अपव्यय","प्रदूषण"],
+      ["औद्योगिक क्रांति","उत्पादन में मशीनों और कारखानों के बढ़ते उपयोग का ऐतिहासिक परिवर्तन","औद्योगिक क्रांति","हरित क्रांति","श्वेत क्रांति","डिजिटल विभाजन"],
+      ["स्थानीय स्वशासन","गाँव या शहर के स्थानीय मामलों का निर्वाचित संस्थाओं द्वारा संचालन","स्थानीय स्वशासन","केंद्रीय शासन","सैन्य शासन","विदेश नीति"]
+    ]
+  };
+  const classes = ["Class 6","Class 7","Class 8","Class 10"];
+  const prompts = [
+    (term,def)=>({q:"Which term means: "+def+"?",correct:term}),
+    (term,def)=>({q:"Identify the correct term for this description: "+def+".",correct:term}),
+    (term,def)=>({q:"The description '"+def+"' refers to which concept?",correct:term}),
+    (term,def)=>({q:"Choose the concept that matches: "+def+".",correct:term})
+  ];
+  for(const cls of classes){
+    for(const subject of Object.keys(facts)){
+      const rows=facts[subject];
+      const bank=[];
+      rows.forEach((row,i)=>{
+        for(let style=0;style<4;style++){
+          const [term,def,...wrong]=row;
+          const p=prompts[style](term,def);
+          const opts=[term,...wrong];
+          const shift=(i+style)%4;
+          const ordered=opts.slice(shift).concat(opts.slice(0,shift));
+          bank.push({q:p.q,o:ordered,a:ordered.indexOf(term),d:style===0?"Easy":style===1?"Medium":style===2?"Hard":"Medium"});
+        }
+      });
+      banks[cls+"|"+subject]=bank;
+    }
+  }
+})();
+ 
   let questions = [];
   let current = 0;
   let score = 0;
