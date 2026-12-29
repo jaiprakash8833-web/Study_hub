@@ -53,6 +53,14 @@ document.getElementById("study-login-status");
 
 const navAccount = document.getElementById("study-nav-account");
 const dashboardAccount = document.getElementById("study-dashboard-account");
+const profileCard = document.getElementById("sh-profile-card");
+const profilePhoto = document.getElementById("sh-profile-photo");
+const profileName = document.getElementById("sh-profile-name");
+const profileEmail = document.getElementById("sh-profile-email");
+const profileTitle = document.getElementById("sh-profile-title");
+const profileSubtitle = document.getElementById("sh-profile-subtitle");
+const profileActions = document.getElementById("sh-profile-actions");
+const personalGreeting = document.getElementById("study-personal-greeting");
 
 
 loginBtn.onclick = () => {
@@ -94,7 +102,22 @@ onAuthStateChanged(auth, user => {
     const studentName = (user.displayName || user.email?.split("@")[0] || "Student").trim();
 
     // Use textContent so profile names are displayed safely as plain text.
-    statusBox.textContent = "Welcome, " + studentName + (user.email ? " · " + user.email : "");
+    statusBox.textContent = "Signed in as " + studentName;
+
+    profileCard.style.display = "flex";
+    profileActions.style.display = "grid";
+    profileName.textContent = studentName;
+    profileEmail.textContent = user.email || "";
+    profileTitle.textContent = "Welcome back!";
+    profileSubtitle.textContent = "Your learning space is ready.";
+    if (user.photoURL) {
+      profilePhoto.src = user.photoURL;
+      profilePhoto.style.display = "block";
+    } else {
+      profilePhoto.removeAttribute("src");
+      profilePhoto.style.display = "none";
+    }
+    if (personalGreeting) personalGreeting.textContent = "Welcome, " + studentName + "!";
 
     if (navAccount) {
       navAccount.textContent = "👤 " + studentName;
@@ -115,6 +138,14 @@ onAuthStateChanged(auth, user => {
   } else {
 
     statusBox.innerText = "Please login with Google.";
+    profileCard.style.display = "none";
+    profileActions.style.display = "none";
+    profileTitle.textContent = "Your Student Profile";
+    profileSubtitle.textContent = "Sign in to access your learning profile.";
+    profileName.textContent = "Student";
+    profileEmail.textContent = "";
+    profilePhoto.removeAttribute("src");
+    if (personalGreeting) personalGreeting.textContent = "Welcome to";
 
     if (navAccount) {
       navAccount.textContent = "👤 Login";
