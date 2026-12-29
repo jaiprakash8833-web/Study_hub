@@ -3120,3 +3120,154 @@ main,
   #sh-quiz-section *:before,
   #sh-quiz-section *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+
+/* STUDY_HUB PHASE 2 — SUBJECT PORTAL VISUAL UPGRADE */
+main > h2{
+  color:#eaf6ff;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:26px 0 13px;
+  letter-spacing:.2px;
+}
+main > h2::after{
+  content:"";
+  height:1px;
+  flex:1;
+  background:linear-gradient(90deg,#00d9ff66,transparent);
+}
+#classes{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:10px;
+  overflow:visible;
+  padding:5px 2px 12px;
+}
+#classes .class-btn{
+  min-width:0;
+  text-align:center;
+  padding:14px 8px;
+  border-radius:13px;
+  background:linear-gradient(145deg,#102b46,#0a1b30);
+  border:1px solid #00d9ff45;
+  color:#dceefa;
+  transition:transform .2s,border-color .2s,background .2s;
+}
+#classes .class-btn:hover{
+  transform:translateY(-2px);
+  border-color:#00d9ff;
+}
+#classes .class-btn.active{
+  background:linear-gradient(135deg,#00d9ff,#65eaff);
+  border-color:#a7f4ff;
+  color:#041525;
+  box-shadow:0 7px 22px #00d9ff2e;
+}
+#subjects{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:10px;
+  margin:0 0 16px;
+}
+#subjects .subject-btn{
+  min-width:0;
+  min-height:66px;
+  padding:12px 9px;
+  border-radius:14px;
+  text-align:center;
+  white-space:normal;
+  background:linear-gradient(145deg,#102b46,#0a1b30);
+  border:1px solid #ffffff18;
+  color:#dceefa;
+  transition:transform .2s,border-color .2s,box-shadow .2s;
+}
+#subjects .subject-btn::before{
+  display:block;
+  font-size:19px;
+  margin-bottom:5px;
+}
+#subjects .subject-btn[data-subject="Science"]::before{content:"🧪"}
+#subjects .subject-btn[data-subject="Mathematics"]::before{content:"📐"}
+#subjects .subject-btn[data-subject="English"]::before{content:"📖"}
+#subjects .subject-btn[data-subject="Hindi"]::before{content:"✍️"}
+#subjects .subject-btn[data-subject="SST"]::before{content:"🌍"}
+#subjects .subject-btn:hover{
+  transform:translateY(-2px);
+  border-color:#00d9ff88;
+}
+#subjects .subject-btn.active{
+  background:linear-gradient(145deg,#123c55,#0d2a42);
+  color:#7ceaff;
+  border-color:#00d9ff;
+  box-shadow:inset 0 0 0 1px #00d9ff33,0 8px 22px #00d9ff18;
+}
+main > .card[aria-live="polite"]{
+  border:1px solid #00d9ff55;
+  background:linear-gradient(145deg,#102b46eF,#091a2e);
+  border-radius:20px;
+  padding:clamp(15px,3vw,25px);
+  box-shadow:0 14px 36px #0003, inset 0 1px #ffffff0b;
+}
+main > .card[aria-live="polite"] #heading{
+  color:#6eeaff;
+  font-size:clamp(20px,3vw,26px);
+  margin-bottom:7px;
+}
+main > .card[aria-live="polite"] #intro{
+  color:#a9c4d8;
+}
+.sh-chapter-list{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.sh-chapter-link{
+  min-height:88px;
+  background:linear-gradient(135deg,#12314d,#0a1c30);
+  border:1px solid #00d9ff3d;
+  box-shadow:0 8px 22px #0002;
+}
+.sh-chapter-link:hover{
+  transform:translateY(-3px);
+  border-color:#00d9ff;
+  box-shadow:0 12px 26px #00d9ff18;
+}
+.sh-chapter-number{
+  background:linear-gradient(135deg,#00d9ff,#8beeff);
+  box-shadow:0 5px 14px #00d9ff22;
+}
+.sh-chapter-arrow{
+  padding:7px 9px;
+  border:1px solid #00d9ff55;
+  border-radius:9px;
+  background:#00d9ff0d;
+}
+.sh-chapter-empty{
+  border-color:#d4a72c66;
+  background:linear-gradient(135deg,#182d42,#0d2035);
+}
+#sh-text-size{
+  border-top:1px solid #ffffff14;
+  padding-top:14px;
+}
+#sh-text-size button{
+  min-height:38px;
+  cursor:pointer;
+  transition:transform .15s,filter .15s;
+}
+#sh-text-size button:hover{filter:brightness(1.15);transform:translateY(-1px)}
+@media(max-width:720px){
+  #classes{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #subjects{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .sh-chapter-list{grid-template-columns:1fr}
+}
+@media(max-width:420px){
+  #classes{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  #classes .class-btn{padding:12px 5px;font-size:13px}
+  #subjects{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #subjects .subject-btn{min-height:61px;font-size:13px}
+  .sh-chapter-link{min-height:78px}
+}
+@media(prefers-reduced-motion:reduce){
+  #classes .class-btn,#subjects .subject-btn,.sh-chapter-link,#sh-text-size button{transition:none}
+}
