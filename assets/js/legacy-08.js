@@ -63,10 +63,19 @@ const profileActions = document.getElementById("sh-profile-actions");
 const personalGreeting = document.getElementById("study-personal-greeting");
 
 
+const openStudentProfile = event => {
+  if (event) event.preventDefault();
+  popup.style.display = "block";
+};
+
 loginBtn.onclick = () => {
   popup.style.display =
   popup.style.display === "block" ? "none" : "block";
 };
+
+[navAccount, dashboardAccount].forEach(accountLink => {
+  if (accountLink) accountLink.addEventListener("click", openStudentProfile);
+});
 
 closeBtn.onclick = () => {
   popup.style.display = "none";
