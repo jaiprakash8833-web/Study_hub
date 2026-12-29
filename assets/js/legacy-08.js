@@ -51,6 +51,9 @@ document.getElementById("study-google-logout");
 const statusBox =
 document.getElementById("study-login-status");
 
+const navAccount = document.getElementById("study-nav-account");
+const dashboardAccount = document.getElementById("study-dashboard-account");
+
 
 loginBtn.onclick = () => {
   popup.style.display =
@@ -88,11 +91,22 @@ onAuthStateChanged(auth, user => {
 
   if (user) {
 
-    statusBox.innerHTML =
-      "Welcome, <b>" +
-      (user.displayName || "Student") +
-      "</b><br>" +
-      (user.email || "");
+    const studentName = (user.displayName || user.email?.split("@")[0] || "Student").trim();
+
+    // Use textContent so profile names are displayed safely as plain text.
+    statusBox.textContent = "Welcome, " + studentName + (user.email ? "\\n" + user.email : "");
+
+    if (navAccount) {
+      navAccount.textContent = "👤 " + studentName;
+      navAccount.href = "#study-dashboard";
+      navAccount.title = "Logged in as " + studentName;
+    }
+
+    if (dashboardAccount) {
+      dashboardAccount.textContent = "👤 Welcome, " + studentName + " · My Profile";
+      dashboardAccount.href = "#study-login-popup";
+      dashboardAccount.title = user.email || "Student account";
+    }
 
     googleBtn.style.display = "none";
     logoutBtn.style.display = "block";
@@ -101,6 +115,18 @@ onAuthStateChanged(auth, user => {
   } else {
 
     statusBox.innerText = "Please login with Google.";
+
+    if (navAccount) {
+      navAccount.textContent = "👤 Login";
+      navAccount.href = "#login";
+      navAccount.removeAttribute("title");
+    }
+
+    if (dashboardAccount) {
+      dashboardAccount.textContent = "👤 Student Profile · Login";
+      dashboardAccount.href = "#login";
+      dashboardAccount.removeAttribute("title");
+    }
 
     googleBtn.style.display = "block";
     logoutBtn.style.display = "none";
