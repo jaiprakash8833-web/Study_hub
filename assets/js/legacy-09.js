@@ -481,6 +481,12 @@ const banks = {
   {q:"बाजार अनुसंधान क्यों किया जाता है?",o:["ग्राहकों की जरूरत और मांग समझने के लिए","केवल लोगो बनाने के लिए","कर हटाने के लिए","प्रतिस्पर्धा छिपाने के लिए"],a:0,d:"Medium"},
   {q:"व्यवसाय योजना में क्या शामिल होना चाहिए?",o:["लक्ष्य, ग्राहक, लागत और आय का अनुमान","केवल व्यवसाय का नाम","केवल रंग और लोगो","केवल मालिक का परिचय"],a:0,d:"Hard"},
   {q:"किसी Startup की सफलता के लिए ग्राहक प्रतिक्रिया क्यों उपयोगी है?",o:["उत्पाद या सेवा में सुधार करने के लिए","ग्राहकों को अनदेखा करने के लिए","कीमत हमेशा बढ़ाने के लिए","व्यवसाय बंद करने के लिए"],a:0,d:"Hard"}
+
+    // Additional questions to bring this bank to 100.
+    {q:"Which institution makes laws at the national level in India?",o:["Parliament","Supreme Court","Election Commission","Reserve Bank"],a:0,d:"Easy"},
+    {q:"The Preamble begins with which words?",o:["We, the people of India","The President declares","The Parliament decides","India is a monarchy"],a:0,d:"Easy"},
+    {q:"Which of these is a Fundamental Right?",o:["Right to Equality","Right to own unlimited land","Right to avoid all taxes","Right to ignore laws"],a:0,d:"Medium"},
+    {q:"What is the main purpose of elections in a democracy?",o:["To choose representatives","To appoint judges directly","To end public debate","To remove the Constitution"],a:0,d:"Easy"},
 ],
   "Class 9|Hindi": [
   // 1-15 संज्ञा
@@ -737,13 +743,7 @@ const banks = {
   {q:"The sum of probabilities of all elementary outcomes is:",o:["0","1/2","1","2"],a:2,d:"Hard"}
 ],
 
-  "Class 9|SST": [
-    // Four additional questions; existing 96 questions are preserved.
-    {q:"Which institution makes laws at the national level in India?",o:["Parliament","Supreme Court","Election Commission","Reserve Bank"],a:0,d:"Easy"},
-    {q:"The Preamble begins with which words?",o:["We, the people of India","The President declares","The Parliament decides","India is a monarchy"],a:0,d:"Easy"},
-    {q:"Which of these is a Fundamental Right?",o:["Right to Equality","Right to own unlimited land","Right to avoid all taxes","Right to ignore laws"],a:0,d:"Medium"},
-    {q:"What is the main purpose of elections in a democracy?",o:["To choose representatives","To appoint judges directly","To end public debate","To remove the Constitution"],a:0,d:"Easy"}
-  ],
+
 
 };
   
