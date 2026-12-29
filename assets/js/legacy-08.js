@@ -94,7 +94,7 @@ onAuthStateChanged(auth, user => {
     const studentName = (user.displayName || user.email?.split("@")[0] || "Student").trim();
 
     // Use textContent so profile names are displayed safely as plain text.
-    statusBox.textContent = "Welcome, " + studentName + (user.email ? "\\n" + user.email : "");
+    statusBox.textContent = "Welcome, " + studentName + (user.email ? " · " + user.email : "");
 
     if (navAccount) {
       navAccount.textContent = "👤 " + studentName;
