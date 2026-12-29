@@ -10,6 +10,8 @@ import {
   signInWithRedirect,
   getRedirectResult,
   onAuthStateChanged,
+  setPersistence,
+  browserLocalPersistence,
   signOut
 }
 from "https://www.gstatic.com/firebasejs/13.2.0/firebase-auth.js";
@@ -88,6 +90,8 @@ googleBtn.onclick = async () => {
   statusBox.innerText = "Opening Google Login...";
 
   try {
+    // Keep the signed-in Google session available after returning from redirect.
+    await setPersistence(auth, browserLocalPersistence);
     await signInWithRedirect(auth, provider);
   } catch (error) {
     statusBox.innerText = "Login error: " + error.message;
