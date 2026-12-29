@@ -735,7 +735,7 @@ const banks = {
   {q:"A coin is tossed once. The probability of getting heads is:",o:["0","1/4","1/2","1"],a:2,d:"Easy"},
   {q:"A die is thrown once. The probability of getting 6 is:",o:["1/2","1/3","1/6","1/5"],a:2,d:"Medium"},
   {q:"The sum of probabilities of all elementary outcomes is:",o:["0","1/2","1","2"],a:2,d:"Hard"}
-],,
+],
 
   "Class 9|SST": [
     // Four additional questions; existing 96 questions are preserved.
