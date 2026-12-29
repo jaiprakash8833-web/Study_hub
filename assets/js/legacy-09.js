@@ -735,7 +735,15 @@ const banks = {
   {q:"A coin is tossed once. The probability of getting heads is:",o:["0","1/4","1/2","1"],a:2,d:"Easy"},
   {q:"A die is thrown once. The probability of getting 6 is:",o:["1/2","1/3","1/6","1/5"],a:2,d:"Medium"},
   {q:"The sum of probabilities of all elementary outcomes is:",o:["0","1/2","1","2"],a:2,d:"Hard"}
-],
+],,
+
+  "Class 9|SST": [
+    // Four additional questions; existing 96 questions are preserved.
+    {q:"Which institution makes laws at the national level in India?",o:["Parliament","Supreme Court","Election Commission","Reserve Bank"],a:0,d:"Easy"},
+    {q:"The Preamble begins with which words?",o:["We, the people of India","The President declares","The Parliament decides","India is a monarchy"],a:0,d:"Easy"},
+    {q:"Which of these is a Fundamental Right?",o:["Right to Equality","Right to own unlimited land","Right to avoid all taxes","Right to ignore laws"],a:0,d:"Medium"},
+    {q:"What is the main purpose of elections in a democracy?",o:["To choose representatives","To appoint judges directly","To end public debate","To remove the Constitution"],a:0,d:"Easy"}
+  ],
 
 };
   
