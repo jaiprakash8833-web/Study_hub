@@ -3271,3 +3271,96 @@ main > .card[aria-live="polite"] #intro{
 @media(prefers-reduced-motion:reduce){
   #classes .class-btn,#subjects .subject-btn,.sh-chapter-link,#sh-text-size button{transition:none}
 }
+
+
+/* STUDY_HUB PREMIUM STUDENT PROFILE */
+#study-login-popup{
+  width:min(390px,calc(100% - 24px));
+  max-height:min(78vh,650px);
+  overflow-y:auto;
+  padding:22px;
+  border:1px solid rgba(0,217,255,.42);
+  border-radius:22px;
+  background:
+    radial-gradient(circle at 100% 0%,rgba(0,217,255,.16),transparent 36%),
+    linear-gradient(155deg,#102b46 0%,#08182b 68%,#0b2035 100%);
+  box-shadow:0 24px 70px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.07);
+  backdrop-filter:blur(18px);
+}
+#study-login-close{
+  width:34px;height:34px;
+  display:grid;place-items:center;
+  border:1px solid #ffffff22;
+  border-radius:50%;
+  background:#ffffff0c;
+  color:#dff7ff;
+  font-size:22px;
+}
+.sh-profile-heading{padding:2px 36px 15px 0}
+.sh-profile-kicker{
+  color:#66eaff;font-size:9px;font-weight:900;
+  letter-spacing:1.8px;
+}
+.sh-profile-heading h3{
+  margin:8px 0 5px;color:#f4fbff;
+  font-size:22px;letter-spacing:-.4px;
+}
+.sh-profile-heading p{
+  margin:0;color:#9bb8cd;font-size:12px;line-height:1.5;
+}
+.sh-profile-card{
+  display:flex;align-items:center;gap:13px;
+  padding:14px;margin:7px 0 13px;
+  border:1px solid #00d9ff32;border-radius:16px;
+  background:linear-gradient(135deg,#123653,#0c2239);
+}
+.sh-profile-photo{
+  width:54px;height:54px;flex:0 0 54px;
+  border-radius:50%;object-fit:cover;
+  border:2px solid #55e6ff;
+  box-shadow:0 0 18px #00d9ff32;
+}
+.sh-profile-identity{min-width:0;display:flex;flex-direction:column;gap:4px}
+.sh-profile-identity strong{
+  color:#f5fbff;font-size:15px;overflow-wrap:anywhere;
+}
+.sh-profile-identity span{
+  color:#a9c4d8;font-size:11px;overflow-wrap:anywhere;
+}
+.sh-profile-identity .sh-profile-verified{color:#86e7b5;font-weight:700}
+.sh-profile-status{
+  padding:11px 13px;margin:10px 0;
+  border-radius:11px;background:#ffffff08;
+  border:1px solid #ffffff12;color:#c6d9e8;
+  font-size:12px;line-height:1.5;
+}
+.sh-profile-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:13px 0}
+.sh-profile-action{
+  display:flex;align-items:center;justify-content:center;
+  min-height:42px;padding:9px 8px;text-align:center;
+  border-radius:11px;text-decoration:none;
+  color:#bfefff;background:#00d9ff0c;
+  border:1px solid #00d9ff35;font-size:11px;font-weight:800;
+}
+.sh-profile-action:hover{background:#00d9ff1c;border-color:#00d9ff}
+#study-google-login{
+  margin-top:12px;
+  color:#061426;background:linear-gradient(110deg,#00d9ff,#91efff);
+  box-shadow:0 8px 22px #00d9ff20;
+}
+#study-google-logout{
+  margin-top:10px;color:#ffb9b9;
+  border:1px solid #ff777755;background:#ff55550c;
+}
+.sh-profile-privacy{
+  margin:13px 0 0;text-align:center;
+  color:#7895aa;font-size:10px;line-height:1.45;
+}
+#study-nav-account,#study-dashboard-account{
+  max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+@media(max-width:600px){
+  #study-login-popup{bottom:78px;left:10px;width:calc(100% - 20px);padding:18px}
+  .sh-profile-heading h3{font-size:20px}
+  #study-login-fab{padding:12px 17px;font-size:14px}
+}
