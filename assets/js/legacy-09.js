@@ -784,7 +784,7 @@ const banks = {
       ["Perimeter","The total distance around a closed 2D shape","perimeter","area","volume","capacity"],
       ["Area","The measure of a surface enclosed by a plane figure","area","perimeter","length","mass"],
       ["Volume","The space occupied by a three-dimensional object","volume","area","perimeter","angle"],
-      ["直角","An angle measuring 90 degrees","right angle","acute angle","obtuse angle","straight angle"],
+      ["Right angle","An angle measuring 90 degrees","right angle","acute angle","obtuse angle","straight angle"],
       ["Acute angle","An angle smaller than 90 degrees","acute angle","right angle","obtuse angle","reflex angle"],
       ["Obtuse angle","An angle greater than 90 degrees but less than 180 degrees","obtuse angle","acute angle","right angle","zero angle"],
       ["Equation","A mathematical statement that two expressions are equal","equation","inequality","fraction","factorisation"],
@@ -868,20 +868,22 @@ const banks = {
     (term,def)=>({q:"Which term means: "+def+"?",correct:term}),
     (term,def)=>({q:"Identify the correct term for this description: "+def+".",correct:term}),
     (term,def)=>({q:"The description '"+def+"' refers to which concept?",correct:term}),
-    (term,def)=>({q:"Choose the concept that matches: "+def+".",correct:term})
+    (term,def)=>({q:"Choose the concept that matches: "+def+".",correct:term}),
+    (term,def)=>({q:"Which of these is defined as '"+def+"'?",correct:term}),
+    (term,def)=>({q:"Select the best match for the following meaning: "+def+".",correct:term})
   ];
   for(const cls of classes){
     for(const subject of Object.keys(facts)){
       const rows=facts[subject];
       const bank=[];
       rows.forEach((row,i)=>{
-        for(let style=0;style<4;style++){
+        for(let style=0;style<6;style++){
           const [term,def,...wrong]=row;
           const p=prompts[style](term,def);
           const opts=[term,...wrong];
           const shift=(i+style)%4;
           const ordered=opts.slice(shift).concat(opts.slice(0,shift));
-          bank.push({q:p.q,o:ordered,a:ordered.indexOf(term),d:style===0?"Easy":style===1?"Medium":style===2?"Hard":"Medium"});
+          bank.push({q:p.q,o:ordered,a:ordered.indexOf(term),d:style===0||style===3?"Easy":style===1||style===4?"Medium":"Hard"});
         }
       });
       banks[cls+"|"+subject]=bank;
