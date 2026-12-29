@@ -479,7 +479,7 @@ camera-target="0m 0.95m 0m"
           <span class="db-motto">✦ YOUR LEARNING SPACE</span>
 
           <h1>
-            Welcome to
+            <span id="study-personal-greeting">Welcome to</span>
             <br>
             <span style="color:#00d9ff">Study_Hub</span>
           </h1>
@@ -748,24 +748,44 @@ simpler and more exciting for students.
   👤 Login
 </button>
 
-<div id="study-login-popup">
+<div id="study-login-popup" aria-label="Student account" aria-live="polite">
 
-  <button id="study-login-close">×</button>
+  <button id="study-login-close" type="button" aria-label="Close profile">×</button>
 
-  <h3>Welcome to Study_Hub</h3>
-  <p>Login to your student account</p>
+  <div class="sh-profile-heading">
+    <span class="sh-profile-kicker">STUDY_HUB ACCOUNT</span>
+    <h3 id="sh-profile-title">Your Student Profile</h3>
+    <p id="sh-profile-subtitle">Sign in to access your learning profile.</p>
+  </div>
 
-  <div id="study-login-status">
+  <div id="sh-profile-card" class="sh-profile-card" style="display:none">
+    <img id="sh-profile-photo" class="sh-profile-photo" src="" alt="Student profile photo">
+    <div class="sh-profile-identity">
+      <strong id="sh-profile-name">Student</strong>
+      <span id="sh-profile-email"></span>
+      <span class="sh-profile-verified">✓ Google account connected</span>
+    </div>
+  </div>
+
+  <div id="study-login-status" class="sh-profile-status">
     Please login with Google.
   </div>
 
-  <button id="study-google-login">
+  <div id="sh-profile-actions" class="sh-profile-actions" style="display:none">
+    <a href="#classes" class="sh-profile-action">📚 Explore Notes</a>
+    <a href="#sh-quiz-section" class="sh-profile-action">🏆 Take a Quiz</a>
+    <a href="#sh-bookmark-float" class="sh-profile-action">⭐ My Bookmarks</a>
+  </div>
+
+  <button id="study-google-login" type="button">
     🌐 Continue with Google
   </button>
 
-  <button id="study-google-logout">
-    Logout
+  <button id="study-google-logout" type="button">
+    ↪ Logout
   </button>
+
+  <p class="sh-profile-privacy">Your Google profile details are shown only in your signed-in session.</p>
 
 </div>
 
